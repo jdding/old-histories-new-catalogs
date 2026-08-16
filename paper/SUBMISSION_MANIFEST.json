@@ -3,14 +3,14 @@
   "compile_root": "wsdm2027_target_reachability_short.tex",
   "files": [
     {
-      "bytes": 22048,
+      "bytes": 22190,
       "path": "wsdm2027_target_reachability_short.tex",
-      "sha256": "ef021c38e94ea7aa570a17d10bd7319dcff483a0bf4bea6f1289c28e136c9bd6"
+      "sha256": "52f427da7f53431d8729b27d6c0a566efcf13804d5a496b6a8a2558dc5588d04"
     },
     {
-      "bytes": 1608844,
+      "bytes": 1609060,
       "path": "wsdm2027_target_reachability_short.pdf",
-      "sha256": "13e0917ff53875957606d6502b67c037996e14d66441702d3857a8c2bdc999a5"
+      "sha256": "49280dd956b620908ba77148d65f10a374294813205bdaba288f679bea501fd8"
     },
     {
       "bytes": 22360,

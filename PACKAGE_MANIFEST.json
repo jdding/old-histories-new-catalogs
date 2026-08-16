@@ -25,8 +25,8 @@
     },
     {
       "path": "artifacts/wsdm2027_short_submission.zip",
-      "bytes": 2845632,
-      "sha256": "c092e1c82a50e7d26ab46c3e2da9b88ff9a733ba4ecd9e8dbe624ec11bbbb538"
+      "bytes": 2845990,
+      "sha256": "c84c866ab09f2ab06e8b1553989084a06945e18520b67a3511650fd05cc55207"
     },
     {
       "path": "experiments/anchor_inclusive_rebuild/PAPER_DIAGNOSTICS_RESULT_TO_CLAIM.md",
@@ -125,8 +125,8 @@
     },
     {
       "path": "paper/COMPILE_REPORT.json",
-      "bytes": 1373,
-      "sha256": "b0bf6578468bc6b137ad9df7a1eba2f00b8b853b8039f29f8dbe8443157b8ded"
+      "bytes": 1365,
+      "sha256": "9d428e432f95d18ea00d1e554c40fed9919e6e700d94e16d2869ccb1ed8dc13a"
     },
     {
       "path": "paper/FIGURE_QA.md",
@@ -146,7 +146,7 @@
     {
       "path": "paper/SUBMISSION_MANIFEST.json",
       "bytes": 1156,
-      "sha256": "6cbbbf2f277c2352e79736426fa5a4992bba4c58f338d6142279d016f7d1ce33"
+      "sha256": "69d39fcbb28daaa9012b8892aa6fc2b170a5079519189f759ca1387fccec1bd2"
     },
     {
       "path": "paper/figures/FIGURE_QA.json",
@@ -190,13 +190,13 @@
     },
     {
       "path": "paper/wsdm2027_target_reachability_short.pdf",
-      "bytes": 1608844,
-      "sha256": "13e0917ff53875957606d6502b67c037996e14d66441702d3857a8c2bdc999a5"
+      "bytes": 1609060,
+      "sha256": "49280dd956b620908ba77148d65f10a374294813205bdaba288f679bea501fd8"
     },
     {
       "path": "paper/wsdm2027_target_reachability_short.tex",
-      "bytes": 22048,
-      "sha256": "ef021c38e94ea7aa570a17d10bd7319dcff483a0bf4bea6f1289c28e136c9bd6"
+      "bytes": 22190,
+      "sha256": "52f427da7f53431d8729b27d6c0a566efcf13804d5a496b6a8a2558dc5588d04"
     },
     {
       "path": "requirements.txt",
