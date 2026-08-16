@@ -1,0 +1,254 @@
+{
+  "schema": "hm_air01_fixed_gru_rebuild.v1",
+  "run_scope": "full",
+  "device": "cpu",
+  "manifest": "<external-source>/manifest.json",
+  "manifest_sha256": "bd2f9933e4ca8fb40c33a88f2307991970cd4d95b45eb23ee1e3b62376e26537",
+  "embedding_manifest_sha256": "91eb70835ce1dbc18eb9666c41522ef4d45f64b46ab9e873ad76cd4ec5d97454",
+  "model_py_sha256": "a541a19daa515521618a1622a0dce74fa4fb74f5b2b1931cb9ec790f30a220d7",
+  "score_comparison": "round to 1e-6, then score descending and catalog index ascending",
+  "seeds": {
+    "42": {
+      "training_receipt": "<external-source>/gru4rec_sbert_seed42.json",
+      "training_receipt_sha256": "48eeb79e0f389874f90214f3dd3570be91091ebd01835dabb0bd0de36ffe72b9",
+      "checkpoint": "<external-source>/gru4rec_sbert_seed42.pt",
+      "checkpoint_sha256": "77250f8f258c131e7260bfad9a5b587f4f3d0439cd940a401d11a736b1bea097",
+      "selected_epoch": 9,
+      "training_history_contract": "strict t<g_u calibration histories",
+      "evaluation_history_contract": "last 50 ordered t<=g_u events",
+      "windows": {
+        "2020-05": {
+          "window": "2020-05",
+          "n_eval": 18437,
+          "n_catalog": 39260,
+          "run_scope": "full",
+          "receipt": "learned/learned_seed42_2020-05.npz",
+          "receipt_sha256": "e7108f7c16f80b6b4808f02f6441bf333c0f2ed8a07ed12ad60764efe6bb4ea6",
+          "direct": {
+            "hit10": 0.006671367359114823,
+            "ndcg10": 0.0033299271258778805
+          },
+          "matched_knn_pop": {
+            "hit10": 0.022942995064272928,
+            "ndcg10": 0.01222175558979087
+          },
+          "cdp_dominance": {
+            "1": 0.9740738731897814,
+            "5": 0.93138796984325,
+            "10": 0.9002006834083636,
+            "20": 0.8591961815913652
+          },
+          "elapsed_seconds": 39.14996166527271
+        },
+        "2020-07": {
+          "window": "2020-07",
+          "n_eval": 27774,
+          "n_catalog": 37834,
+          "run_scope": "full",
+          "receipt": "learned/learned_seed42_2020-07.npz",
+          "receipt_sha256": "7c7a80b69c5b3fcf108eb64c0e91be993949dfad85dd3ce39d8710299da26917",
+          "direct": {
+            "hit10": 0.00608482753654497,
+            "ndcg10": 0.0028939080183115105
+          },
+          "matched_knn_pop": {
+            "hit10": 0.020450781306257652,
+            "ndcg10": 0.010700563154468322
+          },
+          "cdp_dominance": {
+            "1": 0.9734643911571974,
+            "5": 0.9333189313746669,
+            "10": 0.9034708720385972,
+            "20": 0.8597969323828041
+          },
+          "elapsed_seconds": 57.258597776293755
+        },
+        "2020-09": {
+          "window": "2020-09",
+          "n_eval": 30511,
+          "n_catalog": 40860,
+          "run_scope": "full",
+          "receipt": "learned/learned_seed42_2020-09.npz",
+          "receipt_sha256": "e4a5ad741febd10b45ad3897938c29929efdadbcf50307a7a9c31efdf1755a74",
+          "direct": {
+            "hit10": 0.005702861263150995,
+            "ndcg10": 0.0028676342861300593
+          },
+          "matched_knn_pop": {
+            "hit10": 0.019665038838451707,
+            "ndcg10": 0.00974012620667188
+          },
+          "cdp_dominance": {
+            "1": 0.977319655206319,
+            "5": 0.9399888564779916,
+            "10": 0.9126872275572744,
+            "20": 0.8704073940546032
+          },
+          "elapsed_seconds": 75.36249706149101
+        }
+      }
+    },
+    "43": {
+      "training_receipt": "<external-source>/gru4rec_sbert_seed43.json",
+      "training_receipt_sha256": "6b44aec81fe88bcb2c39f4a58b8c97b9031f4d42e78371050e77632ce8108b65",
+      "checkpoint": "<external-source>/gru4rec_sbert_seed43.pt",
+      "checkpoint_sha256": "aef1a0f3c8ece21f65ab7746fb42300fa1bda6eee45fcdca67104670dbd0f32e",
+      "selected_epoch": 20,
+      "training_history_contract": "strict t<g_u calibration histories",
+      "evaluation_history_contract": "last 50 ordered t<=g_u events",
+      "windows": {
+        "2020-05": {
+          "window": "2020-05",
+          "n_eval": 18437,
+          "n_catalog": 39260,
+          "run_scope": "full",
+          "receipt": "learned/learned_seed43_2020-05.npz",
+          "receipt_sha256": "4c547bf960932f6354be14f44a33f234d886cab0d9e20d75bd3dd94f81088ff8",
+          "direct": {
+            "hit10": 0.007539187503389923,
+            "ndcg10": 0.003919010466207345
+          },
+          "matched_knn_pop": {
+            "hit10": 0.0214785485708087,
+            "ndcg10": 0.011759168190082846
+          },
+          "cdp_dominance": {
+            "1": 0.9737484406356782,
+            "5": 0.9300862396268373,
+            "10": 0.8979768942886587,
+            "20": 0.8567554374355915
+          },
+          "elapsed_seconds": 37.02903988212347
+        },
+        "2020-07": {
+          "window": "2020-07",
+          "n_eval": 27774,
+          "n_catalog": 37834,
+          "run_scope": "full",
+          "receipt": "learned/learned_seed43_2020-07.npz",
+          "receipt_sha256": "7d9fd5cad3d838b225bef9162c658c3ea8d2a7fe128f3dde5e85acc6817ab600",
+          "direct": {
+            "hit10": 0.006588896089868222,
+            "ndcg10": 0.0031425842954734095
+          },
+          "matched_knn_pop": {
+            "hit10": 0.01911860012961763,
+            "ndcg10": 0.01026443033264635
+          },
+          "cdp_dominance": {
+            "1": 0.974364513573846,
+            "5": 0.9337149852379923,
+            "10": 0.9032188377619357,
+            "20": 0.8594368834161445
+          },
+          "elapsed_seconds": 58.03636337816715
+        },
+        "2020-09": {
+          "window": "2020-09",
+          "n_eval": 30511,
+          "n_catalog": 40860,
+          "run_scope": "full",
+          "receipt": "learned/learned_seed43_2020-09.npz",
+          "receipt_sha256": "63b914de772202001bcc19258cbff5886d29560460a48e6908497ed615d17af4",
+          "direct": {
+            "hit10": 0.0057356363278817475,
+            "ndcg10": 0.002839014616588688
+          },
+          "matched_knn_pop": {
+            "hit10": 0.019796139097374717,
+            "ndcg10": 0.010151410830734718
+          },
+          "cdp_dominance": {
+            "1": 0.9772213300121267,
+            "5": 0.9397594310248762,
+            "10": 0.9112778997738521,
+            "20": 0.8696207925010652
+          },
+          "elapsed_seconds": 69.5505540445447
+        }
+      }
+    },
+    "44": {
+      "training_receipt": "<external-source>/gru4rec_sbert_seed44.json",
+      "training_receipt_sha256": "8e1b471805ee45305ca18dd67ffe3a9a7cdc5065f7e212b562918ee94b9339bc",
+      "checkpoint": "<external-source>/gru4rec_sbert_seed44.pt",
+      "checkpoint_sha256": "d3a00cb0c6f4c949305feb4e88ded59dfcd987bd7079d125f60dd5ac574fbf18",
+      "selected_epoch": 9,
+      "training_history_contract": "strict t<g_u calibration histories",
+      "evaluation_history_contract": "last 50 ordered t<=g_u events",
+      "windows": {
+        "2020-05": {
+          "window": "2020-05",
+          "n_eval": 18437,
+          "n_catalog": 39260,
+          "run_scope": "full",
+          "receipt": "learned/learned_seed44_2020-05.npz",
+          "receipt_sha256": "2bbf6253f55e4d9ff91b558d2fddeb0ad6ad55fd2e206d5168e0f8325bcdf94e",
+          "direct": {
+            "hit10": 0.0067256061181320175,
+            "ndcg10": 0.003524245738926979
+          },
+          "matched_knn_pop": {
+            "hit10": 0.022726040028204154,
+            "ndcg10": 0.011986810763550933
+          },
+          "cdp_dominance": {
+            "1": 0.9748874545750393,
+            "5": 0.9306828659760265,
+            "10": 0.8993328632640886,
+            "20": 0.8557249010142648
+          },
+          "elapsed_seconds": 36.638632871210575
+        },
+        "2020-07": {
+          "window": "2020-07",
+          "n_eval": 27774,
+          "n_catalog": 37834,
+          "run_scope": "full",
+          "receipt": "learned/learned_seed44_2020-07.npz",
+          "receipt_sha256": "b046a4214a81dd452a72ddef536f34b9702637eb136e261426bbd64fe344f9bf",
+          "direct": {
+            "hit10": 0.00619284222654281,
+            "ndcg10": 0.0030571770607446236
+          },
+          "matched_knn_pop": {
+            "hit10": 0.020018722546266292,
+            "ndcg10": 0.010600412783050387
+          },
+          "cdp_dominance": {
+            "1": 0.9750126017138331,
+            "5": 0.9345070929646432,
+            "10": 0.9043709944552459,
+            "20": 0.8615251674227695
+          },
+          "elapsed_seconds": 55.24409984797239
+        },
+        "2020-09": {
+          "window": "2020-09",
+          "n_eval": 30511,
+          "n_catalog": 40860,
+          "run_scope": "full",
+          "receipt": "learned/learned_seed44_2020-09.npz",
+          "receipt_sha256": "d2c69fc624b50285bbbf3d57f4f41eda63470da3147f95b5ac56295f6559dc8f",
+          "direct": {
+            "hit10": 0.005965061780997018,
+            "ndcg10": 0.0029387657054306153
+          },
+          "matched_knn_pop": {
+            "hit10": 0.01887843728491364,
+            "ndcg10": 0.00939497628577618
+          },
+          "cdp_dominance": {
+            "1": 0.977712955983088,
+            "5": 0.9411359837435679,
+            "10": 0.9142276555996198,
+            "20": 0.8743404018222936
+          },
+          "elapsed_seconds": 69.80414178222418
+        }
+      }
+    }
+  },
+  "claim_boundary": "Fixed-checkpoint intervention replay only; a positive result authorizes but does not replace matched anchor-inclusive retraining.",
+  "september_used_for_model_or_checkpoint_selection": false
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "wsdm2027.short.figure_manifest.v1",
+  "date": "2026-08-14",
+  "risk_profile": "final",
+  "traceability_policy": "prospective_v1",
+  "paper_facing": true,
+  "figures": [
+    {
+      "id": "fig:reachability",
+      "path": "figures/fig1_target_reachability.png",
+      "paper_role": "scientific_overview",
+      "reader_takeaway": "History and catalog evidence form three candidate coordinates; a full-catalog dominance count certifies when monotone fusion cannot place the target in top-K.",
+      "source": "figures/ai_generated/fig1_image2_brief.md and figures/ai_generated/review_log.json",
+      "sha256": "c1ceea0bb5ec906dff716f25fb0b412ab553658aed0955106f8e2b49f97969a6"
+    },
+    {
+      "id": "fig:response",
+      "path": "figures/fig2_reachability_response.pdf",
+      "paper_role": "mechanism_response",
+      "reader_takeaway": "Learned geometry reduces blocked share, and Hit gains concentrate among targets crossing the reachability boundary.",
+      "source": "figures/source_data/fig2_target_reachability_intervention.csv and figures/source_data/fig2_reachability_response.csv",
+      "design_reference": "figures/ai_generated/fig2_image2_brief.md; Image 2 drafts are retained as rejected numeric QA artifacts, not paper evidence.",
+      "sha256": "c3455e2fffb9253c119d2f312ef3d5bd91b87af2170e6d6043b9af4ce196221a"
+    }
+  ],
+  "generator": {
+    "path": "figures/generate_short_figures.py",
+    "scope": "Figure 2 only; Figure 1 is an Image 2 conceptual illustration with retained prompt and review lineage.",
+    "sha256": "d90548c23b91046b39bb038765d1bec1238b814107055bf1ce691e7a3969e00a"
+  },
+  "source_visual_plan": [
+    "figures/ai_generated/fig1_image2_brief.md",
+    "figures/ai_generated/fig2_image2_brief.md",
+    "figures/ai_generated/review_log.json",
+    "figures/ai_generated/verify.json"
+  ],
+  "source_visual_plan_reason": "Figure 1 uses Image 2 for conceptual composition; Figure 2 remains data-bound and deterministic."
+}

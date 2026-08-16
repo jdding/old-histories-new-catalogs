@@ -1,0 +1,37 @@
+{
+  "anonymous": true,
+  "compile_root": "wsdm2027_target_reachability_short.tex",
+  "files": [
+    {
+      "bytes": 22048,
+      "path": "wsdm2027_target_reachability_short.tex",
+      "sha256": "ef021c38e94ea7aa570a17d10bd7319dcff483a0bf4bea6f1289c28e136c9bd6"
+    },
+    {
+      "bytes": 1608844,
+      "path": "wsdm2027_target_reachability_short.pdf",
+      "sha256": "13e0917ff53875957606d6502b67c037996e14d66441702d3857a8c2bdc999a5"
+    },
+    {
+      "bytes": 22360,
+      "path": "references.bib",
+      "sha256": "8af7243573793dd2b466318374abde5916683e0e216b3bc3f4b02a69287968ab"
+    },
+    {
+      "bytes": 1164236,
+      "path": "figures/fig1_target_reachability.png",
+      "sha256": "c1ceea0bb5ec906dff716f25fb0b412ab553658aed0955106f8e2b49f97969a6"
+    },
+    {
+      "bytes": 25538,
+      "path": "figures/fig2_reachability_response.pdf",
+      "sha256": "c3455e2fffb9253c119d2f312ef3d5bd91b87af2170e6d6043b9af4ce196221a"
+    },
+    {
+      "bytes": 270,
+      "path": "SUBMISSION_README.md",
+      "sha256": "9f750efd26194dc1f38f4078214ccfeb6ac3f4e9b09f31f99070efea9e347ded"
+    }
+  ],
+  "schema": "wsdm2027.short.submission_manifest.v1"
+}

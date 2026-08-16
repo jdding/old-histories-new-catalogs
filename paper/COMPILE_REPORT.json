@@ -1,0 +1,30 @@
+{
+  "schema": "wsdm2027.short.compile_report.v1",
+  "date": "2026-08-15",
+  "status": "PASS",
+  "compile_root": "paper/wsdm2027_short/wsdm2027_target_reachability_short.tex",
+  "output_pdf": "paper/wsdm2027_short/wsdm2027_target_reachability_short.pdf",
+  "document_class": "sigconf,anonymous,review",
+  "total_physical_pages": 5,
+  "counted_body_pages": 4,
+  "conclusion_ends_on_page": 4,
+  "ethical_considerations_starts_on_page": 4,
+  "references_start_on_page": 4,
+  "official_counted_limit": 4,
+  "body_boundary_verified_before_ethics": true,
+  "overfull_boxes": 0,
+  "undefined_citations": 0,
+  "undefined_references": 0,
+  "float_only_pages": 0,
+  "fonts_embedded": true,
+  "nonblocking_warnings": [
+    "BibTeX reports incomplete publisher/address fields for some conference entries"
+  ],
+  "independent_package_compile": "PASS",
+  "tex_sha256": "ef021c38e94ea7aa570a17d10bd7319dcff483a0bf4bea6f1289c28e136c9bd6",
+  "pdf_sha256": "13e0917ff53875957606d6502b67c037996e14d66441702d3857a8c2bdc999a5",
+  "bibliography_sha256": "8af7243573793dd2b466318374abde5916683e0e216b3bc3f4b02a69287968ab",
+  "figure_1_sha256": "c1ceea0bb5ec906dff716f25fb0b412ab553658aed0955106f8e2b49f97969a6",
+  "figure_2_sha256": "c3455e2fffb9253c119d2f312ef3d5bd91b87af2170e6d6043b9af4ce196221a",
+  "submission_zip_sha256": "c092e1c82a50e7d26ab46c3e2da9b88ff9a733ba4ecd9e8dbe624ec11bbbb538"
+}

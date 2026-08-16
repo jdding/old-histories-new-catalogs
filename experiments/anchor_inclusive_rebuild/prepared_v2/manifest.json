@@ -1,0 +1,94 @@
+{
+  "schema": "hm_anchor_inclusive_rebuild_input.v1",
+  "protocol": {
+    "history": "ordered mapped transaction events with t_dat <= g_u; duplicates retained",
+    "full_history_use": "zero-training scorer screen",
+    "last50_use": "matched reachability and GRU intervention",
+    "candidate_catalog": "mapped items purchased in the fixed 90-day half-open window",
+    "target": "first raw transaction row on the return day"
+  },
+  "sources": {
+    "anchor_manifest": "<external-source>/manifest.json",
+    "anchor_manifest_sha256": "794199dcef63908444d6045b6a6f20db78293e2487b9f8b1118aa851ab0c3713",
+    "users_tsv": "<external-source>/extracted_users.tsv",
+    "users_tsv_sha256": "155a96b850c801dad98f359c7ce24ab0f2b02d7f11739a9f8f964e036ec6e940",
+    "catalog_tsv": "<external-source>/extracted_catalog.tsv",
+    "catalog_tsv_sha256": "bc4db4242f5f26e8581acc1dde3dbb0119f5804e300e29eb0a00acd0fb98fc95",
+    "hm_phase2_data": "<external-source>/hm_phase2_data.pkl",
+    "hm_phase2_data_sha256": "a9f50a69c6dd5dcf10c48386b8bcb86e3c14074b9542f3c290d32e7ac8de9210",
+    "embeddings": "<external-source>/r006_rich_reserialized_embeddings.npy",
+    "embeddings_sha256": "be2835e3491b207e6b01da479118069d5678bda382fca31027a910294612da42",
+    "embedding_manifest": "<external-source>/r006_rich_reserialized_embeddings.json",
+    "embedding_manifest_sha256": "91eb70835ce1dbc18eb9666c41522ef4d45f64b46ab9e873ad76cd4ec5d97454",
+    "transactions": "<external-source>/transactions_train.csv",
+    "transactions_sha256": "fff5e3b35c1b26016aa0bf2231be9525bc766eed32c94f1653420b465aef84fa",
+    "extractor_source": "<external-source>/extract_anchor_inclusive.cpp",
+    "extractor_source_sha256": "2759d922e197a49213183ff2f59a1206c4c2937d3e9746458bae0519577c546e",
+    "extract_summary": "<external-source>/extract_summary.json",
+    "extract_summary_sha256": "1191ad977268a015d72573246cdbd9dbbd17ae661241f7dad4afca23f3889c60",
+    "extract_rows_per_pass": 31788324,
+    "extract_malformed_rows_per_pass": 0
+  },
+  "windows": {
+    "2020-05": {
+      "bundle": "air01_2020-05.npz",
+      "bundle_sha256": "1417a5e80651571be6acbca972b7b2cf0388926b40ac13e35c747425788631f4",
+      "source_bundle_sha256": "1358ab9e8ea84ee9de26900d0de9452bfe48d7f557386d9a0f953dafa55b3491",
+      "n_eval": 18437,
+      "n_catalog": 39260,
+      "eval_uids_sha256": "199593707a39598023fd554db2a05692e0353d95bd1ce5d43bb03c3a445bc55d",
+      "target_articles_sha256": "7f055ff08cf20868696c66bfafdf0e8788937cbce90bc7d7725284c1aec199ce",
+      "catalog_articles_sha256": "03b7f75fc6d008d324d3f3e925f4f2c4bc6927c6f5b292ad180cd0e1cd42dcc1",
+      "full_history_events": 103997,
+      "last50_history_events": 103379,
+      "ordered_full_history_sha256": "bbb37715e54d99a40c389fcd05780d2f3dfd4ca5d7bf90cbbb9dd41d8f4c0b4c",
+      "users_with_duplicate_events": 5195,
+      "duplicate_event_occurrences": 14130,
+      "history_length": {
+        "mean": 5.640668221511092,
+        "p95": 17.0,
+        "max": 174
+      }
+    },
+    "2020-07": {
+      "bundle": "air01_2020-07.npz",
+      "bundle_sha256": "f514e891ec8a7329bead3f5d3cfd4ffa966db0f9e43bfd092917e867b1c4bcef",
+      "source_bundle_sha256": "ca744e941c9ff2addd1dc3477347d20b6ce099a7ab55e1e8164d51f170572a7a",
+      "n_eval": 27774,
+      "n_catalog": 37834,
+      "eval_uids_sha256": "eea1aad8017d3a63e0dfabf2966b7e9258b2e373f703cd2f14e0ddc158a6a64f",
+      "target_articles_sha256": "d862bf0290e6bed7ca21e69f8c8cfbc46b5f6c6d7a6b37a40988fb237aadabef",
+      "catalog_articles_sha256": "1df17972d3115565ccc81a1fbfd78e71d4299144f0426e26d6a780feb9b12d0e",
+      "full_history_events": 187757,
+      "last50_history_events": 185404,
+      "ordered_full_history_sha256": "ee4ed975e78c867ae4b86c7bfb90115d1e39a4843c12a202c2b99012966f8c5e",
+      "users_with_duplicate_events": 8642,
+      "duplicate_event_occurrences": 25127,
+      "history_length": {
+        "mean": 6.76017138330813,
+        "p95": 21.0,
+        "max": 241
+      }
+    },
+    "2020-09": {
+      "bundle": "air01_2020-09.npz",
+      "bundle_sha256": "d76cc40600e72dc111e25267afb530aeb58cf31d493e37f9614bb6f6938ea297",
+      "source_bundle_sha256": "66dfe9003e17faff993748ed27c49e850779894e05cafc689ea08cd3af890be3",
+      "n_eval": 30511,
+      "n_catalog": 40860,
+      "eval_uids_sha256": "671a4d56d5dd62f7578a30886eb6a90a91e69195f84a886ac3879f84bd7d95d0",
+      "target_articles_sha256": "0442d51fba247af4a4bb680f42e20c1f942b0ee0d6280e6f71cf061909ae9f53",
+      "catalog_articles_sha256": "68326c52b6fdf861c6b44b4fff3d3a3af832a3308b1add764b31dd86f4e98d79",
+      "full_history_events": 252111,
+      "last50_history_events": 246468,
+      "ordered_full_history_sha256": "46f151db72d62fce8e0d9e4f1bf82d8628bb1ed718f6fd6b6540ad68449dbc8c",
+      "users_with_duplicate_events": 10438,
+      "duplicate_event_occurrences": 33639,
+      "history_length": {
+        "mean": 8.26295434433483,
+        "p95": 25.0,
+        "max": 257
+      }
+    }
+  }
+}

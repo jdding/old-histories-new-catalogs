@@ -1,0 +1,18 @@
+{
+  "schema": "wsdm2027.short.figure_qa.v1",
+  "date": "2026-08-14",
+  "status": "PASS",
+  "checks": {
+    "final_size_legibility": "PASS",
+    "text_overlap": "PASS",
+    "clipping": "PASS",
+    "target_inside_current_catalog": "PASS",
+    "dormant_gap_contains_no_events": "PASS",
+    "metric_direction": "PASS",
+    "numeric_point_fidelity": "PASS_DETERMINISTIC_FIGURE_2",
+    "source_traceability": "PASS",
+    "caption_alignment": "PASS",
+    "figure_internal_notes": "NONE",
+    "page_level_pdf_review": "PASS"
+  }
+}
