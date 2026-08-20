@@ -28,7 +28,7 @@
 \raggedbottom
 
 \begin{abstract}
-When a user returns after a long absence, recommendation must transfer an old purchase history into a later catalog. Aggregate accuracy conflates two failure modes: the evidence may leave the target within scoring reach, or many candidates may already dominate it in every evidence coordinate. We formalize this distinction as target reachability. If at least ten candidates dominate a target in centroid similarity, anchor-density similarity, and popularity, no positive monotone fusion of these coordinates can retrieve it in the top ten. Across three full-catalog \hm windows, this certificate blocks 92.05--92.96\% of targets. The reachable minority contains 97.92--99.38\% of observed kNN hits, yet 74.33--81.80\% of reachable targets still miss. Within this minority, popularity rather than semantic proximity separates hits from misses. With retrieval held fixed, replacing frozen rich embeddings with learned item geometry reduces the blocked share by 2.14--2.32 percentage points; ranking gains concentrate among targets that cross the boundary. These findings separate the modeling priorities: blocked targets require a new item order or evidence, whereas reachable misses retain scoring headroom.
+A returning user may bring only purchases from at least a year earlier, while the target is the first item bought from a later catalog. We ask whether that target is within reach before another scorer is tuned. Our diagnostic is a coordinatewise dominance certificate over centroid similarity, anchor-density similarity, and popularity: if ten catalog items dominate the target in all three coordinates, no positive monotone additive fusion of them can rank the target in the top ten. Across three full-catalog \hm windows, 92.05--92.96\% of targets are blocked. The reachable 7.04--7.95\% contains 97.92--99.38\% of observed kNN hits, but 74.33--81.80\% of reachable targets still miss; within that set, popularity rather than semantic proximity separates hits from misses. Replacing frozen rich embeddings with learned item geometry lowers blockage by 2.14--2.32 percentage points, and \hitk gains concentrate almost entirely on targets that cross below ten dominators. Target reachability is therefore a family-specific diagnostic to report beside \hitk: blocked targets ask for a changed item order or new evidence, while reachable misses ask for better scoring.
 \end{abstract}
 
 \begin{CCSXML}
@@ -60,7 +60,15 @@ A miss has two possible structures. The available evidence may place the target 
 
 We ask: \emph{can old purchases still place the first return item within reach of the top ten, and what does a model improvement change?} We answer with an exact coordinatewise certificate over centroid similarity, anchor-density similarity, and popularity. More than 92\% of targets are blocked, while the small reachable set contains almost every observed hit. Replacing frozen rich embeddings with learned item geometry moves both the certificate and retrieval, with gains concentrated among targets crossing the boundary.
 
-Together, the certificate and representation intervention establish a target-level decomposition for dormant recommendation. They identify targets that require a different item order or additional evidence, quantify the scoring headroom among reachable targets, and distinguish gains that change coordinate order from gains that exploit the existing order.
+Our contribution is a diagnostic protocol rather than another scorer:
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\item an exact target-level certificate for positive monotone fusion over declared evidence coordinates;
+\item a full-catalog finding that the reachable minority contains nearly all observed hits, while most reachable targets still miss;
+\item an intervention test showing that learned item geometry moves the certificate and that retrieval gains concentrate on boundary-crossing targets.
+\end{itemize}
+Together, these results distinguish targets that need a different item order or additional evidence from reachable targets that retain scoring headroom.
 
 \noindent\textbf{Artifact.} The anonymous artifact is available at \url{https://anonymous.4open.science/r/old-histories-new-catalogs-EB20/}.
 
@@ -84,7 +92,7 @@ Temporal splits and leakage controls determine what historical evidence and futu
 \centering
 \includegraphics[width=.99\textwidth,trim=20 70 20 45,clip]{figures/fig1_target_reachability.png}
 \Description{An old history and a current-catalog candidate supply semantic and popularity evidence. Centroid, anchor-density, and popularity coordinates form a full-catalog matrix. A binary mask identifies candidates that weakly exceed the target in every coordinate and strictly exceed it in at least one; summing the mask yields the dominator count and the top-K reachability certificate.}
-\caption{From old-history evidence to a full-catalog reachability certificate.}
+\caption{From dormant-return evidence to a full-catalog reachability certificate. The certificate is a dominance count over declared coordinates; Table~\ref{tab:reachability} shows that the obstruction blocks more than 92\% of \hm return targets while the reachable minority captures almost all observed hits.}
 \label{fig:reachability}
 \end{figure*}
 
@@ -117,7 +125,7 @@ Let $\mathcal{J}=\{C,D,P\}$. A candidate $z$ dominates target $y$ when $j(u,z)\g
 d(y)\geq K\quad\Longrightarrow\quad \operatorname{rank}_{F}(y)>K.
 \label{eq:certificate}
 \end{equation}
-Every dominator scores above the target, which proves Eq.~\eqref{eq:certificate}. The certificate is exact for positive monotone additive fusion over $C,D,P$ and invariant to its weights and monotone recalibration. kNN, cross-coordinate nonlinearities, and additional evidence lie outside this family.
+Every dominator scores above the target, which proves Eq.~\eqref{eq:certificate}. The count uses the same order primitive as skyline or Pareto-dominance queries~\cite{borzsonyi2001skyline}, but here it serves as an impossibility certificate for a declared scorer family. The certificate is exact for positive monotone additive fusion over $C,D,P$ and invariant to its weights and monotone recalibration. kNN, cross-coordinate nonlinearities, and additional evidence lie outside this family.
 
 \section{What Reachability Reveals}
 
@@ -125,7 +133,7 @@ The blocked share counts targets with $d(y)\geq10$. Hit capture is the share of 
 
 \begin{table}[!t]
 \centering
-\caption{Frozen-geometry reachability at $K=10$.}
+\caption{Reachability decomposes frozen-geometry full-catalog outcomes at $K=10$. Blocked targets have at least ten dominators; hit capture is the share of external kNN--popularity hits inside the reachable set, and reachable miss is the miss rate within that set.}
 \label{tab:reachability}
 \small
 \setlength{\tabcolsep}{2.4pt}
@@ -162,18 +170,21 @@ A learned item geometry provides a direct test of whether the certificate respon
 
 \begin{table}[!h]
 \centering
-\caption{Matched-scorer results for frozen (F) and learned (L) geometry.}
+\caption{Matched-scorer results by geometry. $\Delta$Hit and confidence intervals compare learned geometry with frozen geometry in the same window.}
 \label{tab:intervention}
 \small
-\setlength{\tabcolsep}{1.2pt}
-\renewcommand{\arraystretch}{1.11}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\setlength{\tabcolsep}{1.0pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
-Window & Blocked F/L (\%) & Hit@10 F/L & $\Delta$Hit pp & 95\% CI \\
+Window & Geom. & Blocked & Hit@10 & $\Delta$Hit & 95\% CI \\
 \midrule
-2020-05 & \shortstack{92.05 \\ 89.92} & \shortstack{.0208 \\ .0224} & $+.155$ & $[-.031,.327]$ \\
-2020-07 & \shortstack{92.68 \\ 90.37} & \shortstack{.0173 \\ .0199} & $+.258$ & $[.101,.401]$ \\
-2020-09 & \shortstack{92.96 \\ 90.76} & \shortstack{.0130 \\ .0195} & $+.657$ & $[.516,.801]$ \\
+2020-05 & Frozen & 92.05\% & .0208 & -- & -- \\
+        & Learned & 89.92\% & .0224 & $+.155$ & $[-.031,.327]$ \\
+2020-07 & Frozen & 92.68\% & .0173 & -- & -- \\
+        & Learned & 90.37\% & .0199 & $+.258$ & $[.101,.401]$ \\
+2020-09 & Frozen & 92.96\% & .0130 & -- & -- \\
+        & Learned & 90.76\% & .0195 & $+.657$ & $[.516,.801]$ \\
 \bottomrule
 \end{tabular*}
 \end{table}

@@ -1,6 +1,6 @@
 {
   "schema": "ohnc.reviewer_artifact.repro_check.v1",
-  "date": "2026-08-16",
+  "date": "2026-08-20",
   "paper_compile": {
     "command": "cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error wsdm2027_target_reachability_short.tex",
     "status": "PASS",
@@ -20,4 +20,3 @@
     "sidecar_files": 0
   }
 }
-

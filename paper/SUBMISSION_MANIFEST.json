@@ -3,19 +3,19 @@
   "compile_root": "wsdm2027_target_reachability_short.tex",
   "files": [
     {
-      "bytes": 22190,
+      "bytes": 23237,
       "path": "wsdm2027_target_reachability_short.tex",
-      "sha256": "52f427da7f53431d8729b27d6c0a566efcf13804d5a496b6a8a2558dc5588d04"
+      "sha256": "922fe24983fa234e7d7ac5784075ce43b0da5f9a0e2ce18d168809bb2ea99e0a"
     },
     {
-      "bytes": 1609060,
+      "bytes": 1611652,
       "path": "wsdm2027_target_reachability_short.pdf",
-      "sha256": "49280dd956b620908ba77148d65f10a374294813205bdaba288f679bea501fd8"
+      "sha256": "f46599e077eff5678aa108fac353fd244718688f4cf3ca60fea9c25fd4483054"
     },
     {
-      "bytes": 22360,
+      "bytes": 22699,
       "path": "references.bib",
-      "sha256": "8af7243573793dd2b466318374abde5916683e0e216b3bc3f4b02a69287968ab"
+      "sha256": "0859e117a9e4022c67873aa78ed6a33ae8de9c5e135a38b75c35bc0aa9df011a"
     },
     {
       "bytes": 1164236,

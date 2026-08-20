@@ -1,6 +1,6 @@
 # WSDM 2027 Short Paper Claim Audit
 
-Date: 2026-08-14
+Date: 2026-08-20
 
 Verdict: `DETERMINISTIC_PASS`
 
@@ -17,6 +17,8 @@ Verdict: `DETERMINISTIC_PASS`
   retraining or a broad neural baseline comparison.
 - The exact certificate is limited to positive-weight monotone fusion of the
   measured centroid, anchor-density, and popularity coordinates.
+- The rewritten abstract, contribution list, and table captions preserve the
+  same numeric ranges, scorer-family boundary, and intervention scope.
 - The user-level response is described as an association, not causal
   mediation.
 - The exactly-one-distinct-item, coordinate/cutoff, and as-of-return checks

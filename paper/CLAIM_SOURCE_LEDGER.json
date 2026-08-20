@@ -1,52 +1,76 @@
 {
-  "schema": "wsdm2027.short.claim_source_ledger.v1",
-  "date": "2026-08-14",
+  "schema": "axiomdesk.claim_source_ledger.v1",
+  "date": "2026-08-20",
   "claims": [
     {
-      "id": "S-C01",
-      "claim": "At K=10, 92.05--92.96 percent of targets are blocked; the reachable set captures 97.92--99.38 percent of frozen-rich kNN+Pop hits while 74.33--81.80 percent of reachable targets miss.",
-      "sources": [
-        "experiments/anchor_inclusive_rebuild/results/remote_20260813/results/headroom_decision.json"
-      ]
+      "claim_id": "S-C01",
+      "claim_text": "At K=10, 92.05--92.96 percent of targets are blocked; the reachable set captures 97.92--99.38 percent of frozen-rich kNN+Pop hits while 74.33--81.80 percent of reachable targets miss.",
+      "source_type": "experiment_result",
+      "source_artifacts": [
+        "experiments/anchor_inclusive_rebuild/results/headroom_decision.json"
+      ],
+      "evidence_status": "verified",
+      "verification_route": "paper-claim-audit",
+      "paper_facing": true
     },
     {
-      "id": "S-C02",
-      "claim": "Within CDP-reachable targets, popularity predicts matched frozen-rich kNN+Pop Hit@10 with AUC 0.939--0.944, while centroid and density coordinates have AUC 0.315--0.361.",
-      "sources": [
-        "experiments/anchor_inclusive_rebuild/results/remote_20260813/results/reachable_coordinate_profile.json",
+      "claim_id": "S-C02",
+      "claim_text": "Within CDP-reachable targets, popularity predicts matched frozen-rich kNN+Pop Hit@10 with AUC 0.939--0.944, while centroid and density coordinates have AUC 0.315--0.361.",
+      "source_type": "experiment_result",
+      "source_artifacts": [
+        "experiments/anchor_inclusive_rebuild/results/reachable_coordinate_profile.json",
         "experiments/anchor_inclusive_rebuild/REACHABLE_COORDINATE_PROFILE_RESULT_TO_CLAIM.md"
-      ]
+      ],
+      "evidence_status": "verified",
+      "verification_route": "paper-claim-audit",
+      "paper_facing": true
     },
     {
-      "id": "S-C03",
-      "claim": "Fixed learned geometry reduces the blocked share by 2.14--2.32 percentage points and improves matched kNN retrieval.",
-      "sources": [
-        "experiments/anchor_inclusive_rebuild/results/remote_20260813/results/headroom_decision.json"
-      ]
+      "claim_id": "S-C03",
+      "claim_text": "Fixed learned geometry reduces the blocked share by 2.14--2.32 percentage points and improves matched kNN retrieval.",
+      "source_type": "experiment_result",
+      "source_artifacts": [
+        "experiments/anchor_inclusive_rebuild/results/headroom_decision.json"
+      ],
+      "evidence_status": "verified",
+      "verification_route": "paper-claim-audit",
+      "paper_facing": true
     },
     {
-      "id": "S-C04",
-      "claim": "Dominator-count reduction correlates with rank response, and gains concentrate among targets crossing the K=10 boundary.",
-      "sources": [
-        "experiments/anchor_inclusive_rebuild/results/remote_20260813/results/paper_diagnostics.json",
+      "claim_id": "S-C04",
+      "claim_text": "Dominator-count reduction correlates with rank response, and gains concentrate among targets crossing the K=10 boundary.",
+      "source_type": "experiment_result",
+      "source_artifacts": [
+        "experiments/anchor_inclusive_rebuild/results/paper_diagnostics.json",
         "experiments/anchor_inclusive_rebuild/PAPER_DIAGNOSTICS_RESULT_TO_CLAIM.md"
-      ]
+      ],
+      "evidence_status": "verified",
+      "verification_route": "paper-claim-audit",
+      "paper_facing": true
     },
     {
-      "id": "S-C05",
-      "claim": "The reachability result persists on exactly-one-distinct-item return days and across CP, DP, and CDP coordinate sets and K cutoffs.",
-      "sources": [
+      "claim_id": "S-C05",
+      "claim_text": "The reachability result persists on exactly-one-distinct-item return days and across CP, DP, and CDP coordinate sets and K cutoffs.",
+      "source_type": "experiment_result",
+      "source_artifacts": [
         "experiments/reviewer_sensitivity_closure/results/target_day_sensitivity.json",
         "experiments/reviewer_sensitivity_closure/results/certificate_reachable_sensitivity.json"
-      ]
+      ],
+      "evidence_status": "verified",
+      "verification_route": "paper-claim-audit",
+      "paper_facing": true
     },
     {
-      "id": "S-C06",
-      "claim": "The as-of-return purchase-event proxy retains 98.0--98.4 percent of targets and preserves a 92.16--92.50 percent blocked rate.",
-      "sources": [
+      "claim_id": "S-C06",
+      "claim_text": "The as-of-return purchase-event proxy retains 98.0--98.4 percent of targets and preserves a 92.16--92.50 percent blocked rate.",
+      "source_type": "experiment_result",
+      "source_artifacts": [
         "experiments/temporal_validity_audit/prepared/candidate_time_availability_audit.json",
         "experiments/temporal_validity_audit/results/temporal_validity_claim_gate_v4.json"
-      ]
+      ],
+      "evidence_status": "verified",
+      "verification_route": "paper-claim-audit",
+      "paper_facing": true
     }
   ]
 }

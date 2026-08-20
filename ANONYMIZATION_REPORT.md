@@ -1,6 +1,6 @@
 # Anonymization Report
 
-Date: 2026-08-16
+Date: 2026-08-20
 
 Status: `PASS_WITH_EXPECTED_BIBLIOGRAPHIC_NAMES`
 

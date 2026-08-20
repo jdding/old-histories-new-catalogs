@@ -1,6 +1,6 @@
 {
   "schema": "wsdm2027.short.compile_report.v1",
-  "date": "2026-08-16",
+  "date": "2026-08-20",
   "status": "PASS",
   "compile_root": "paper/wsdm2027_short/wsdm2027_target_reachability_short.tex",
   "output_pdf": "paper/wsdm2027_short/wsdm2027_target_reachability_short.pdf",
@@ -19,10 +19,10 @@
   "fonts_embedded": true,
   "nonblocking_warnings": ["BibTeX reports incomplete publisher/address fields for some conference entries"],
   "independent_package_compile": "PASS",
-  "tex_sha256": "52f427da7f53431d8729b27d6c0a566efcf13804d5a496b6a8a2558dc5588d04",
-  "pdf_sha256": "49280dd956b620908ba77148d65f10a374294813205bdaba288f679bea501fd8",
-  "bibliography_sha256": "8af7243573793dd2b466318374abde5916683e0e216b3bc3f4b02a69287968ab",
+  "tex_sha256": "922fe24983fa234e7d7ac5784075ce43b0da5f9a0e2ce18d168809bb2ea99e0a",
+  "pdf_sha256": "f46599e077eff5678aa108fac353fd244718688f4cf3ca60fea9c25fd4483054",
+  "bibliography_sha256": "0859e117a9e4022c67873aa78ed6a33ae8de9c5e135a38b75c35bc0aa9df011a",
   "figure_1_sha256": "c1ceea0bb5ec906dff716f25fb0b412ab553658aed0955106f8e2b49f97969a6",
   "figure_2_sha256": "c3455e2fffb9253c119d2f312ef3d5bd91b87af2170e6d6043b9af4ce196221a",
-  "submission_zip_sha256": "c84c866ab09f2ab06e8b1553989084a06945e18520b67a3511650fd05cc55207"
+  "submission_zip_sha256": "4a8a4f9d72e1176fc171119130baf6497134c9283725222a96eb2a9dafd9bad4"
 }

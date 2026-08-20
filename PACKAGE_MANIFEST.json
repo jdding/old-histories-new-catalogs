@@ -1,7 +1,7 @@
 {
   "schema": "ohnc.wsdm2027.reviewer_artifact.v1",
-  "date": "2026-08-16",
-  "file_count": 41,
+  "date": "2026-08-20",
+  "file_count": 45,
   "files": [
     {
       "path": ".gitignore",
@@ -11,22 +11,22 @@
     {
       "path": "ANONYMIZATION_REPORT.md",
       "bytes": 678,
-      "sha256": "71994a04ad658c36dde40d2099002e70787b397b75fe97dbb566f7ee68221547"
+      "sha256": "6506dfc00b9f750c0e4d87a84254c7a88c8a93977791ceec844fcbc50a7e7d8d"
     },
     {
       "path": "README.md",
-      "bytes": 1545,
-      "sha256": "2d3e6fe445cf98136415dcfb25b233facdd56a1ce9dc2fea8b495560e122be7a"
+      "bytes": 1785,
+      "sha256": "54e57fc7c04ecf819c61d968a5c76362b6df5aa3a793fdef92a09ec56c019ae3"
     },
     {
       "path": "REPRO_CHECK.json",
-      "bytes": 728,
-      "sha256": "3485f5e7d10b974b24b8d9e5d145546e71fce46395c40b3a6fa66314b04cab14"
+      "bytes": 727,
+      "sha256": "1c8738e95f3682c558cff9df1d432103d8d89fa96284d6968460591dc38bcd63"
     },
     {
       "path": "artifacts/wsdm2027_short_submission.zip",
-      "bytes": 2845990,
-      "sha256": "c84c866ab09f2ab06e8b1553989084a06945e18520b67a3511650fd05cc55207"
+      "bytes": 2849968,
+      "sha256": "4a8a4f9d72e1176fc171119130baf6497134c9283725222a96eb2a9dafd9bad4"
     },
     {
       "path": "experiments/anchor_inclusive_rebuild/PAPER_DIAGNOSTICS_RESULT_TO_CLAIM.md",
@@ -114,19 +114,39 @@
       "sha256": "a541a19daa515521618a1622a0dce74fa4fb74f5b2b1931cb9ec790f30a220d7"
     },
     {
+      "path": "experiments/reviewer_sensitivity_closure/results/certificate_reachable_sensitivity.json",
+      "bytes": 88573,
+      "sha256": "5d2f5ff0bd772837ea2d6a266ac6e267fc2f9870b47fff87a652e1803295ff9f"
+    },
+    {
+      "path": "experiments/reviewer_sensitivity_closure/results/target_day_sensitivity.json",
+      "bytes": 18664,
+      "sha256": "6ded735989a3cc4edb7be8aec4b2274d5b751b1043cd37c4917c2bd8c3016499"
+    },
+    {
+      "path": "experiments/temporal_validity_audit/prepared/candidate_time_availability_audit.json",
+      "bytes": 3752,
+      "sha256": "afd797db679dab10898c1aede93b8951904b1dad142749ff05023ad9eabf16f9"
+    },
+    {
+      "path": "experiments/temporal_validity_audit/results/temporal_validity_claim_gate_v4.json",
+      "bytes": 11566,
+      "sha256": "f56780d7b4cf51555af32a7af4ebddb1da498c3146120256104cea13f46bcffa"
+    },
+    {
       "path": "paper/CITATION_AUDIT.md",
-      "bytes": 1104,
-      "sha256": "6eeb67de1a97613d6c0bdbf7636d55bb3d03e9613a174a2fdc0cb902b70b6fb1"
+      "bytes": 1157,
+      "sha256": "7fe8f3dda1709d22f551e22e69ad90d16a9257e86eae2c6501b26387fbad18c6"
     },
     {
       "path": "paper/CLAIM_SOURCE_LEDGER.json",
-      "bytes": 2395,
-      "sha256": "1d7361c291a4dd0209e31c0c21ec3a6aac371c34ba0e1a29104326d7f3d2fca1"
+      "bytes": 3350,
+      "sha256": "27eaa63ba55c33ff64fa6a2ea58064e416c5aabe46c65ee500f4a0541315b30e"
     },
     {
       "path": "paper/COMPILE_REPORT.json",
       "bytes": 1365,
-      "sha256": "9d428e432f95d18ea00d1e554c40fed9919e6e700d94e16d2869ccb1ed8dc13a"
+      "sha256": "bd82e24a3bf8bd9f1d4534ece2e33a662993b6ab2e1f58b0a6269f539c667e83"
     },
     {
       "path": "paper/FIGURE_QA.md",
@@ -140,13 +160,13 @@
     },
     {
       "path": "paper/PAPER_CLAIM_AUDIT.md",
-      "bytes": 1816,
-      "sha256": "5789f029aacd7f15e0b7daac278cf148bb89fc5502baa4f704be5472170a1e85"
+      "bytes": 1964,
+      "sha256": "00737acd00641f6eaae9ee32ccecb2777106e077c33ea0a5752dba2049fb0f09"
     },
     {
       "path": "paper/SUBMISSION_MANIFEST.json",
       "bytes": 1156,
-      "sha256": "69d39fcbb28daaa9012b8892aa6fc2b170a5079519189f759ca1387fccec1bd2"
+      "sha256": "6e26d8c1b9cfa8ddd4916ab7702743722421546a4974930640c9093a07785852"
     },
     {
       "path": "paper/figures/FIGURE_QA.json",
@@ -185,18 +205,18 @@
     },
     {
       "path": "paper/references.bib",
-      "bytes": 22360,
-      "sha256": "8af7243573793dd2b466318374abde5916683e0e216b3bc3f4b02a69287968ab"
+      "bytes": 22699,
+      "sha256": "0859e117a9e4022c67873aa78ed6a33ae8de9c5e135a38b75c35bc0aa9df011a"
     },
     {
       "path": "paper/wsdm2027_target_reachability_short.pdf",
-      "bytes": 1609060,
-      "sha256": "49280dd956b620908ba77148d65f10a374294813205bdaba288f679bea501fd8"
+      "bytes": 1611652,
+      "sha256": "f46599e077eff5678aa108fac353fd244718688f4cf3ca60fea9c25fd4483054"
     },
     {
       "path": "paper/wsdm2027_target_reachability_short.tex",
-      "bytes": 22190,
-      "sha256": "52f427da7f53431d8729b27d6c0a566efcf13804d5a496b6a8a2558dc5588d04"
+      "bytes": 23237,
+      "sha256": "922fe24983fa234e7d7ac5784075ce43b0da5f9a0e2ce18d168809bb2ea99e0a"
     },
     {
       "path": "requirements.txt",
