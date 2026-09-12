@@ -12,6 +12,11 @@
       "sha256": "7e19eb44b4a552703a11258d7cd17955e4dcaece0614acbfc1fac494d8fc7e08"
     },
     {
+      "path": "artifacts/wsdm2027_short_submission.zip",
+      "bytes": 3086227,
+      "sha256": "cd1caf39402fdf3ff21af9ab58f715de2559c0ca5d0c40fa057700ee9ad32f67"
+    },
+    {
       "bytes": 909,
       "path": "experiments/anchor_inclusive_neural_retrain_20260912/README.md",
       "sha256": "c0507db6bd7b38aa56af00a82f7ffbbe6078de91358dcea92efbf02dafc9d675"
@@ -242,11 +247,6 @@
       "sha256": "c192fcb2e3046d418f63b58ec4937d60a1f1887444e27b8c9ff1414ada294510"
     },
     {
-      "bytes": 18211,
-      "path": "paper/wsdm2027_target_reachability_short.bbl",
-      "sha256": "14773f4d42e2c22bd56960a71f65dfa947fd8d69103ac736407b13cec1eda15d"
-    },
-    {
       "bytes": 1776605,
       "path": "paper/wsdm2027_target_reachability_short.pdf",
       "sha256": "cc6663abdfb29d08f44803b3b2f5db347f83d0a6de77ab99bae0fc754da6c5a8"
@@ -267,7 +267,7 @@
       "sha256": "10ef57e6a385ddc181eed06e9ee33f31ab1426a01e8d99728e273aa7478f1a4d"
     }
   ],
-  "generated_at": "2026-09-12T12:36:50Z",
+  "generated_at": "2026-09-12T12:40:33Z",
   "package_dir": ".",
   "package_name": "old-histories-new-catalogs",
   "source": ".",
