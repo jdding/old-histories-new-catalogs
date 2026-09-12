@@ -1,0 +1,186 @@
+{
+  "schema": "ohnc.matched_dormancy_public_summary.v1",
+  "primary_pairing_seed": 20260912,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20260912,
+  "inference_scope": "exact-matched returns conditional on fixed catalogs; observational",
+  "windows": {
+    "2020-05": {
+      "dormant_cohort_n": 18437,
+      "pairings": {
+        "20260912": {
+          "n": 4762,
+          "blocked_long_percent": 90.82318353632928,
+          "blocked_short_percent": 76.01847963040738,
+          "delta_pp": 14.804703905921881,
+          "paired_bootstrap_ci95_pp": [
+            13.565728685426294,
+            16.04367912641747
+          ],
+          "discordant_long_only": 875,
+          "discordant_short_only": 170,
+          "concordant": 3717,
+          "retained_long_fraction": 0.25828497043987636,
+          "mean_return_day_difference": -0.05753884922301554,
+          "max_abs_return_day_difference": 6,
+          "blocked_long_n": 4325,
+          "blocked_short_n": 3620
+        },
+        "20260913": {
+          "n": 4762,
+          "blocked_long_percent": 90.82318353632928,
+          "blocked_short_percent": 76.03947921041579,
+          "delta_pp": 14.783704325913483,
+          "paired_bootstrap_ci95_pp": [
+            13.565203695926082,
+            16.022679546409073
+          ],
+          "discordant_long_only": 874,
+          "discordant_short_only": 170,
+          "concordant": 3718,
+          "retained_long_fraction": 0.25828497043987636,
+          "mean_return_day_difference": -0.04745905081898362,
+          "max_abs_return_day_difference": 6,
+          "blocked_long_n": 4325,
+          "blocked_short_n": 3621
+        },
+        "20260914": {
+          "n": 4762,
+          "blocked_long_percent": 90.82318353632928,
+          "blocked_short_percent": 75.9764804703906,
+          "delta_pp": 14.846703065938682,
+          "paired_bootstrap_ci95_pp": [
+            13.60772784544309,
+            16.08567828643427
+          ],
+          "discordant_long_only": 871,
+          "discordant_short_only": 164,
+          "concordant": 3727,
+          "retained_long_fraction": 0.25828497043987636,
+          "mean_return_day_difference": -0.058168836623267536,
+          "max_abs_return_day_difference": 6,
+          "blocked_long_n": 4325,
+          "blocked_short_n": 3618
+        }
+      }
+    },
+    "2020-07": {
+      "dormant_cohort_n": 27774,
+      "pairings": {
+        "20260912": {
+          "n": 6816,
+          "blocked_long_percent": 91.31455399061032,
+          "blocked_short_percent": 78.65316901408451,
+          "delta_pp": 12.661384976525822,
+          "paired_bootstrap_ci95_pp": [
+            11.693075117370892,
+            13.6443661971831
+          ],
+          "discordant_long_only": 1092,
+          "discordant_short_only": 229,
+          "concordant": 5495,
+          "retained_long_fraction": 0.2454093756750918,
+          "mean_return_day_difference": 0.11443661971830986,
+          "max_abs_return_day_difference": 6,
+          "blocked_long_n": 6224,
+          "blocked_short_n": 5361
+        },
+        "20260913": {
+          "n": 6816,
+          "blocked_long_percent": 91.31455399061032,
+          "blocked_short_percent": 78.6825117370892,
+          "delta_pp": 12.632042253521128,
+          "paired_bootstrap_ci95_pp": [
+            11.678036971830986,
+            13.586047535211264
+          ],
+          "discordant_long_only": 1080,
+          "discordant_short_only": 219,
+          "concordant": 5517,
+          "retained_long_fraction": 0.2454093756750918,
+          "mean_return_day_difference": 0.11751760563380281,
+          "max_abs_return_day_difference": 6,
+          "blocked_long_n": 6224,
+          "blocked_short_n": 5363
+        },
+        "20260914": {
+          "n": 6816,
+          "blocked_long_percent": 91.31455399061032,
+          "blocked_short_percent": 78.75586854460094,
+          "delta_pp": 12.55868544600939,
+          "paired_bootstrap_ci95_pp": [
+            11.59037558685446,
+            13.541666666666666
+          ],
+          "discordant_long_only": 1083,
+          "discordant_short_only": 227,
+          "concordant": 5506,
+          "retained_long_fraction": 0.2454093756750918,
+          "mean_return_day_difference": 0.11296948356807512,
+          "max_abs_return_day_difference": 6,
+          "blocked_long_n": 6224,
+          "blocked_short_n": 5368
+        }
+      }
+    },
+    "2020-09": {
+      "dormant_cohort_n": 19444,
+      "pairings": {
+        "20260912": {
+          "n": 3786,
+          "blocked_long_percent": 93.23824617010037,
+          "blocked_short_percent": 83.04278922345483,
+          "delta_pp": 10.195456946645535,
+          "paired_bootstrap_ci95_pp": [
+            9.033280507131538,
+            11.436872688853672
+          ],
+          "discordant_long_only": 492,
+          "discordant_short_only": 106,
+          "concordant": 3188,
+          "retained_long_fraction": 0.1947130220119317,
+          "mean_return_day_difference": 0.18357105124141573,
+          "max_abs_return_day_difference": 6,
+          "blocked_long_n": 3530,
+          "blocked_short_n": 3144
+        },
+        "20260913": {
+          "n": 3786,
+          "blocked_long_percent": 93.23824617010037,
+          "blocked_short_percent": 82.93713681986266,
+          "delta_pp": 10.301109350237718,
+          "paired_bootstrap_ci95_pp": [
+            9.138932910723717,
+            11.516111991547808
+          ],
+          "discordant_long_only": 497,
+          "discordant_short_only": 107,
+          "concordant": 3182,
+          "retained_long_fraction": 0.1947130220119317,
+          "mean_return_day_difference": 0.17194928684627575,
+          "max_abs_return_day_difference": 6,
+          "blocked_long_n": 3530,
+          "blocked_short_n": 3140
+        },
+        "20260914": {
+          "n": 3786,
+          "blocked_long_percent": 93.23824617010037,
+          "blocked_short_percent": 82.67300581088219,
+          "delta_pp": 10.565240359218173,
+          "paired_bootstrap_ci95_pp": [
+            9.376650818806127,
+            11.806656101426308
+          ],
+          "discordant_long_only": 503,
+          "discordant_short_only": 103,
+          "concordant": 3180,
+          "retained_long_fraction": 0.1947130220119317,
+          "mean_return_day_difference": 0.17379820390913894,
+          "max_abs_return_day_difference": 6,
+          "blocked_long_n": 3530,
+          "blocked_short_n": 3130
+        }
+      }
+    }
+  }
+}

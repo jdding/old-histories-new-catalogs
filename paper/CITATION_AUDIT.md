@@ -17,4 +17,5 @@ card and SBERT attribution, the GRU4Rec citation, and the Skyline author
 diacritics. All active keys resolve exactly once. No citation keys or
 bibliography entries changed during the final protocol-matched result update.
 
-Detailed audit: `.aris/final_submission_check_20260912/CITATION_AUDIT.json`.
+The current revision preserves the cited keys and bibliography byte-for-byte;
+compilation reports no unresolved citation. See `CITATION_AUDIT.json`.

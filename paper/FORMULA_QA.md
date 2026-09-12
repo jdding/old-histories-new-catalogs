@@ -9,7 +9,7 @@ Status: `PASS`
 - September 12 submission correction: Figure 1's malformed centroid expression
   is replaced by `C(u,z)`. Its cosine-of-mean body definition, the density
   equation and the certificate equation are unchanged. The revised schematic
-  is separately checked in `.aris/submission_fixes_20260912/ISSUE3_RECHECK.json`.
+  agrees with the full centroid definition in the manuscript.
 - September 12 clarification: the dominance relation and exact positive
   fusion guarantee both use coordinates rounded to `1e-6`. Rounded dominance
   need not imply dominance of unrounded coordinates; the text now makes the

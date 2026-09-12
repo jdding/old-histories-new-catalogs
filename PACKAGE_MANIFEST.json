@@ -1,15 +1,15 @@
 {
-  "file_count": 49,
+  "file_count": 53,
   "files": [
     {
-      "bytes": 2233,
+      "bytes": 2892,
       "path": "ARTIFACT_QUICKSTART.md",
-      "sha256": "8d0c5dcd9b64b947b07f89d2e744950e2ee7c074814f604f508777e485029b8a"
+      "sha256": "90ec874722979cf38b7e22aef53aaeb730abf2cb0990a125a22a5dcf190e4d93"
     },
     {
-      "bytes": 2365,
+      "bytes": 2805,
       "path": "README.md",
-      "sha256": "024515a363498007470680882f90e3d2593a9cf1eedccf94418c1d865a653702"
+      "sha256": "e0a09636dc3fe25201bd0db58e63a325b90cb81c34a2f747f5ec49d826c3db34"
     },
     {
       "bytes": 909,
@@ -52,9 +52,9 @@
       "sha256": "7b46a17a4cb8a9d75899fdb4d7862daffdcaa7385d555591a030c2ecdb181d3f"
     },
     {
-      "bytes": 3971,
+      "bytes": 8021,
       "path": "experiments/anchor_inclusive_neural_retrain_20260912/results/paper_results.json",
-      "sha256": "a40406ca5ac5514ead5d143cdf3a0f980f5260352c0e61ba2a6af73e1906c46f"
+      "sha256": "3440ce6dda1de4401416401485a78c2e21dc511d90ffe39c3169f4d118dc043b"
     },
     {
       "bytes": 2546,
@@ -102,54 +102,74 @@
       "sha256": "2c633ab6507e8ec7b42ca7872dccb39a6eadaf3ede384d680a65b9319bb6e200"
     },
     {
-      "bytes": 501,
+      "bytes": 2586,
+      "path": "experiments/matched_dormancy/README.md",
+      "sha256": "4ebf35f08e326a114998bb357fbb3f33c13435387832b6f463b8266f62c4996d"
+    },
+    {
+      "bytes": 2079,
+      "path": "experiments/matched_dormancy/check_summary.py",
+      "sha256": "8d0bd5f4d3955a47095cf359f44fe8009579be61dd18dcb4434a1e5b6d22b286"
+    },
+    {
+      "bytes": 6442,
+      "path": "experiments/matched_dormancy/matched_summary.json",
+      "sha256": "c2ebdd8ada12d2ce067a8e261bd7599f107f39d0a6038bd95516f27af947da48"
+    },
+    {
+      "bytes": 767,
+      "path": "experiments/matched_dormancy/test_summary.py",
+      "sha256": "3f1239a28f0c6eab112485f3c86f4fe9e386287c2ef48322b877c1217a36d359"
+    },
+    {
+      "bytes": 529,
       "path": "paper/CITATION_AUDIT.json",
-      "sha256": "0bc12e32cfdaed8b70abb203a29c4b0931832913c1b558eb7a9f3affaa2ea09e"
+      "sha256": "85fbb7f26331478a4e1d31657dcccb2bd8d91109f9d186e5f3f3b8a2fc61ebf7"
     },
     {
-      "bytes": 781,
+      "bytes": 853,
       "path": "paper/CITATION_AUDIT.md",
-      "sha256": "b102ab73c1f18babe2dfa91cec25ae35866d572a2dd72f8256287e4eec01fb6c"
+      "sha256": "ee15109e5711b173d4e47279e09669dabdcb5032aee89f38a3c348de3282c7c0"
     },
     {
-      "bytes": 4620,
+      "bytes": 5765,
       "path": "paper/CLAIM_SOURCE_LEDGER.json",
-      "sha256": "a90fae9cc6752e8cac38dad6459192428c8d35e20e56089fc65c852f4bca9195"
+      "sha256": "1e67c8e33a1e8d85d116c5a0cb882da71970cc61a648f0696ae780a0f1fff782"
     },
     {
-      "bytes": 2942,
+      "bytes": 1039,
       "path": "paper/COMPILE_REPORT.json",
-      "sha256": "1ae1c66b834253d94f85a893a6e697229a0ff585a21773e2fdf9d743a8090488"
+      "sha256": "b7d90896653cc0213e037a1225f8220c32c77e171d939dc5c51b7877cc24f6e3"
     },
     {
-      "bytes": 5246,
+      "bytes": 1266,
       "path": "paper/FIGURE_QA.md",
-      "sha256": "6600b439c170b52b5a86b20fb5647b1d2dd66d9622150f6d9dd9a5be8e9dda1d"
+      "sha256": "4a50a5e5b1c0e6d0c60bb7fd35deaa288602cc08287e91450f0abe138e76fc75"
     },
     {
-      "bytes": 2224,
+      "bytes": 2204,
       "path": "paper/FORMULA_QA.md",
-      "sha256": "78d9f6107db49ef67cf11a9690912daec58b1bb27dc9ce527a9094597322b4cb"
+      "sha256": "ec3de0853ddd3ea4676ce555281ae963b4cc4297c9df8857d81d0b0921447c8e"
     },
     {
-      "bytes": 1459,
+      "bytes": 3520,
       "path": "paper/PAPER_CLAIM_AUDIT.json",
-      "sha256": "1c71ff10f7836c04399be05338cecafff08afb338ecefe243d6152e33f9523da"
+      "sha256": "17012078270070d0a8b90192cdaf00bb9ad95eba3007d608b8d0a17a86772ac0"
     },
     {
-      "bytes": 2142,
+      "bytes": 2706,
       "path": "paper/PAPER_CLAIM_AUDIT.md",
-      "sha256": "90a35f8c754cbd5e4ac12da8ac8ba658e94806d99cfa1371a83248895ba2a46e"
+      "sha256": "14b8510c86eba3030aaedbbf31b2b5fb0bd9c44fd40d8e867ddf2f7c97adb6db"
     },
     {
       "bytes": 1326,
       "path": "paper/SUBMISSION_MANIFEST.json",
-      "sha256": "f1abb40fcfbb103d448e346180facedcc27c4646e24057fdb4fe304475426a58"
+      "sha256": "b1817892487a5dfd6d6378c7bf1ed73f89b7143e5499b23999e4ee14bd9eb88b"
     },
     {
-      "bytes": 5591,
+      "bytes": 6797,
       "path": "paper/SUBMISSION_README.md",
-      "sha256": "e304496b2b3a66da6562517b0271314d80e35ac293e7b3fee2e4b338a1dcc94a"
+      "sha256": "6a4c6d156a530b8083c725dc855b4ea111c1cf121ef2c6e983bc275f681c818c"
     },
     {
       "bytes": 769,
@@ -162,9 +182,9 @@
       "sha256": "100e375c94738b829a2dc6a165576fa13bf1afeb66e1209679dedf2ad268d8bb"
     },
     {
-      "bytes": 3731,
+      "bytes": 2329,
       "path": "paper/figures/TABLE_FIGURE_MANIFEST.json",
-      "sha256": "9e0b717f3e641c2e0b7242c79ea710ed2249e4116419e7d59a9d3d6dc615ffd5"
+      "sha256": "d522a767efb11ceff10e9735f1b118140c48424e0a59452b5781aeaccccb1d0e"
     },
     {
       "bytes": 12281,
@@ -227,14 +247,14 @@
       "sha256": "14773f4d42e2c22bd56960a71f65dfa947fd8d69103ac736407b13cec1eda15d"
     },
     {
-      "bytes": 1776476,
+      "bytes": 1776605,
       "path": "paper/wsdm2027_target_reachability_short.pdf",
-      "sha256": "ff587a5b793ff39f3a251e33bda15f3ce70ede80a5db642269842dd22d141701"
+      "sha256": "cc6663abdfb29d08f44803b3b2f5db347f83d0a6de77ab99bae0fc754da6c5a8"
     },
     {
-      "bytes": 23337,
+      "bytes": 23056,
       "path": "paper/wsdm2027_target_reachability_short.tex",
-      "sha256": "b109935b770bf0688e2c40c49abaeaeb74ea2fa6f060872202850af428623de3"
+      "sha256": "ad149681f005d80c5e88ce72068bebb6245cae741c09e66bda6d8cc813a7ee5c"
     },
     {
       "bytes": 63,
@@ -247,9 +267,9 @@
       "sha256": "10ef57e6a385ddc181eed06e9ee33f31ab1426a01e8d99728e273aa7478f1a4d"
     }
   ],
-  "generated_at": "2026-09-12T11:25:12Z",
-  "package_dir": "/private/tmp/ohnc_github_audit_20260912_r5/package",
-  "package_name": "old_histories_new_catalogs",
-  "source": "/private/tmp/ohnc_final_check_20260912/github_repo",
-  "zip": "/private/tmp/ohnc_github_audit_20260912_r5/old_histories_new_catalogs.zip"
+  "generated_at": "2026-09-12T12:32:03Z",
+  "package_dir": ".",
+  "package_name": "old-histories-new-catalogs",
+  "source": ".",
+  "zip": "artifacts/wsdm2027_short_submission.zip"
 }

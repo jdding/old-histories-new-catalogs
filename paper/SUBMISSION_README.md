@@ -85,6 +85,28 @@ intervention benefits retrieval; unchanged group membership does not imply
 unchanged candidate order. The external kNN scorer is outside the certified
 additive family, so blocked groups can contain hits.
 
+In September, all three seeds improve Hit@10 (+0.735 / +0.766 / +0.710
+percentage points), and R->R contributes more than B->R in each seed.
+
+## Matched Dormancy Comparison
+
+Compare >=365-day with 1--30-day returns under the frozen geometry, pairing
+users one-to-one within window by capped mapped-history length (at most 50),
+target catalog purchase count, and return week. Matching precedes blockage
+evaluation. The primary pairing seed is 20260912; 20260913/14 are sensitivity
+pairings, not independent replications. September controls exclude the union
+of selected May/July control users across these seeds.
+
+| Window | Pairs | Dormant coverage | Long blocked | Short blocked | Difference (pp) | Paired 95% CI |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| May | 4,762 | 25.83% | 90.82% | 76.02% | +14.80 | [13.57,16.04] |
+| July | 6,816 | 24.54% | 91.31% | 78.65% | +12.66 | [11.69,13.64] |
+| September | 3,786 | 19.47% | 93.24% | 83.04% | +10.20 | [9.03,11.44] |
+
+Intervals use 2,000 whole-pair bootstrap draws, conditional on the selected
+pairs and fixed catalog. These are associations within matched returns;
+they do not estimate a causal inactivity effect or outcomes for unmatched users.
+
 ## Popularity-Conditioned Comparison
 
 Within each reporting window, group targets by exact catalog purchase count.

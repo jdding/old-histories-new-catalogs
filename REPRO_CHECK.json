@@ -2,17 +2,59 @@
   "schema": "ohnc.reviewer_artifact.repro_check.v1",
   "date": "2026-09-12",
   "status": "PASS",
-  "commands": [
-    "python3 -m unittest discover experiments/anchor_inclusive_rebuild -p 'test_*.py'",
-    "python3 -m unittest discover experiments/anchor_inclusive_neural_retrain_20260912 -p 'test_*.py'"
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "experiments/anchor_inclusive_rebuild",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "output": "{\"phase\": \"air01_frozen\", \"window\": \"test\", \"users\": 4, \"total\": 4, \"elapsed_s\": 0.14}\n{\"phase\": \"air01_frozen\", \"window\": \"test\", \"users\": 4, \"total\": 4, \"elapsed_s\": 0.01}\n......\n----------------------------------------------------------------------\nRan 6 tests in 0.223s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "experiments/anchor_inclusive_neural_retrain_20260912",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.021s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "experiments/matched_dormancy",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.008s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "experiments/matched_dormancy/check_summary.py"
+      ],
+      "returncode": 0,
+      "output": "PASS: 9 aggregate matched comparisons; intervals agree at paper precision\n"
+    }
   ],
-  "results": {
-    "frozen_reachability_tests": 6,
-    "protocol_matched_geometry_tests": 6,
-    "failures": 0,
-    "errors": 0
-  },
-  "strict_anonymization_scan": "PASS_WITH_NAMING_WARNINGS",
-  "blocking_findings": 0,
+  "synthetic_tests": 15,
+  "matched_comparisons": 9,
+  "aggregate_interval_precision": "two decimal places as reported in paper; full-precision originals retained",
+  "strict_scan_blocking_findings": 0,
+  "naming_warnings": 8,
   "package_manifest": "PACKAGE_MANIFEST.json"
 }

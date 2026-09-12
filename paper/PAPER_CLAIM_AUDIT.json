@@ -1,14 +1,18 @@
 {
   "schema": "wsdm2027.short.paper_claim_audit.v1",
   "date": "2026-09-12",
-  "status": "PASS_MATCHED_PROTOCOL",
+  "status": "PASS_MATCHED_PROTOCOL_AND_MATCHED_DORMANCY_OBSERVATION",
   "protocol": "ordered mapped histories through t<=g_u with duplicates retained",
-  "seeds": [42, 43, 44],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
   "verified_claims": {
     "blocked_reduction_pp": {
       "2020-05": 2.2798358442255866,
       "2020-07": 2.669163029536952,
-      "2020-09": 2.6726324862808803
+      "2020-09": 2.67263248628088
     },
     "hit10_delta_pp": {
       "2020-05": 0.08678201442751164,
@@ -20,13 +24,69 @@
       "B_to_R": 0.20057601316601523,
       "R_to_B": -0.0051429746965644925,
       "R_to_R": 0.5417266680381266
-    }
+    },
+    "matched_dormancy_primary": {
+      "2020-05": {
+        "n": 4762,
+        "blocked_long_percent": 90.82318353632928,
+        "blocked_short_percent": 76.01847963040738,
+        "delta_pp": 14.804703905921881,
+        "paired_bootstrap_ci95_pp": [
+          13.565728685426294,
+          16.04367912641747
+        ],
+        "discordant_long_only": 875,
+        "discordant_short_only": 170,
+        "concordant": 3717,
+        "retained_long_fraction": 0.25828497043987636,
+        "mean_return_day_difference": -0.05753884922301554,
+        "max_abs_return_day_difference": 6,
+        "blocked_long_n": 4325,
+        "blocked_short_n": 3620
+      },
+      "2020-07": {
+        "n": 6816,
+        "blocked_long_percent": 91.31455399061032,
+        "blocked_short_percent": 78.65316901408451,
+        "delta_pp": 12.661384976525822,
+        "paired_bootstrap_ci95_pp": [
+          11.693075117370892,
+          13.6443661971831
+        ],
+        "discordant_long_only": 1092,
+        "discordant_short_only": 229,
+        "concordant": 5495,
+        "retained_long_fraction": 0.2454093756750918,
+        "mean_return_day_difference": 0.11443661971830986,
+        "max_abs_return_day_difference": 6,
+        "blocked_long_n": 6224,
+        "blocked_short_n": 5361
+      },
+      "2020-09": {
+        "n": 3786,
+        "blocked_long_percent": 93.23824617010037,
+        "blocked_short_percent": 83.04278922345483,
+        "delta_pp": 10.195456946645535,
+        "paired_bootstrap_ci95_pp": [
+          9.033280507131538,
+          11.436872688853672
+        ],
+        "discordant_long_only": 492,
+        "discordant_short_only": 106,
+        "concordant": 3188,
+        "retained_long_fraction": 0.1947130220119317,
+        "mean_return_day_difference": 0.18357105124141573,
+        "max_abs_return_day_difference": 6,
+        "blocked_long_n": 3530,
+        "blocked_short_n": 3144
+      }
+    },
+    "september_R_to_R_larger_in_each_seed": true
   },
   "evidence": {
-    "experiment_review": "../../experiments/anchor_inclusive_neural_retrain_20260912/EXPERIMENT_RESULT_REVIEW.json",
-    "independent_review": "../../experiments/anchor_inclusive_neural_retrain_20260912/INDEPENDENT_RESULT_REVIEW.md",
-    "final_claim_review": ".aris/final_freeze_20260912/FINAL_MATCHED_CLAIM_REVIEW.json",
-    "freeze_checks": ".aris/final_freeze_20260912/FREEZE_CHECKS.json"
+    "frozen": "experiments/anchor_inclusive_rebuild/results/frozen_reachability_summary.json",
+    "geometry": "experiments/anchor_inclusive_neural_retrain_20260912/results/paper_results.json",
+    "matched_dormancy": "experiments/matched_dormancy/matched_summary.json"
   },
   "numeric_contradictions": 0,
   "scope_violations": 0,
@@ -36,5 +96,7 @@
     "single public dataset",
     "purchase-derived candidate proxy",
     "diagnostic and mechanism intervention rather than broad method comparison"
-  ]
+  ],
+  "source_tex_sha256": "ad149681f005d80c5e88ce72068bebb6245cae741c09e66bda6d8cc813a7ee5c",
+  "source_pdf_sha256": "cc6663abdfb29d08f44803b3b2f5db347f83d0a6de77ab99bae0fc754da6c5a8"
 }

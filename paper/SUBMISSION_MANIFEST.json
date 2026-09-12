@@ -3,14 +3,14 @@
   "compile_root": "wsdm2027_target_reachability_short.tex",
   "files": [
     {
-      "bytes": 23337,
+      "bytes": 23056,
       "path": "wsdm2027_target_reachability_short.tex",
-      "sha256": "b109935b770bf0688e2c40c49abaeaeb74ea2fa6f060872202850af428623de3"
+      "sha256": "ad149681f005d80c5e88ce72068bebb6245cae741c09e66bda6d8cc813a7ee5c"
     },
     {
-      "bytes": 1776476,
+      "bytes": 1776605,
       "path": "wsdm2027_target_reachability_short.pdf",
-      "sha256": "ff587a5b793ff39f3a251e33bda15f3ce70ede80a5db642269842dd22d141701"
+      "sha256": "cc6663abdfb29d08f44803b3b2f5db347f83d0a6de77ab99bae0fc754da6c5a8"
     },
     {
       "bytes": 22975,
@@ -33,9 +33,9 @@
       "sha256": "dc66da754eaccc2e5fb4b835cfdb08fddd7eac2a29b620890caddfd340165dc5"
     },
     {
-      "bytes": 5591,
+      "bytes": 6797,
       "path": "SUBMISSION_README.md",
-      "sha256": "e304496b2b3a66da6562517b0271314d80e35ac293e7b3fee2e4b338a1dcc94a"
+      "sha256": "6a4c6d156a530b8083c725dc855b4ea111c1cf121ef2c6e983bc275f681c818c"
     }
   ],
   "schema": "wsdm2027.short.submission_manifest.v1"

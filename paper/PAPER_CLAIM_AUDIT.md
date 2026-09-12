@@ -2,7 +2,17 @@
 
 Date: 2026-09-12
 
-Verdict: `PASS_MATCHED_PROTOCOL`
+Verdict: `PASS_MATCHED_PROTOCOL_AND_MATCHED_DORMANCY_OBSERVATION`
+
+The current revision adds a conditional exact-matched comparison of >=365-day
+and 1--30-day returns. All-window coverage and differences, September's 3,786
+pairs and interval, and the three-seed contributor ordering were independently
+reconstructed from saved outputs. Aggregate matched reconstruction is available
+in `experiments/matched_dormancy/`; its claims apply to matched returns.
+
+The frozen/learned profile scope, density similarity scale and popularity's
+scoring role were checked against the manuscript definitions. Existing table
+values, formulas, citations and figure assets remain unchanged.
 
 The manuscript's learned-geometry results now use protocol-matched histories
 through the gap-start event (`t <= g_u`), with duplicate events retained.
@@ -27,14 +37,12 @@ trained and evaluated against the same frozen full-catalog scorer.
 
 ## Evidence
 
-- Experiment result review:
-  `../../experiments/anchor_inclusive_neural_retrain_20260912/EXPERIMENT_RESULT_REVIEW.json`
-- Independent review narrative:
-  `../../experiments/anchor_inclusive_neural_retrain_20260912/INDEPENDENT_RESULT_REVIEW.md`
-- Final paper-to-evidence review:
-  `.aris/final_freeze_20260912/FINAL_MATCHED_CLAIM_REVIEW.json`
-- Deterministic freeze checks:
-  `.aris/final_freeze_20260912/FREEZE_CHECKS.json`
+- Geometry values and seed-wise gain accounting:
+  `../experiments/anchor_inclusive_neural_retrain_20260912/results/paper_results.json`
+- Matched dormancy counts and paired intervals:
+  `../experiments/matched_dormancy/matched_summary.json`
+- Claim-to-result map: `CLAIM_SOURCE_LEDGER.json`.
+- Current source/PDF compilation: `COMPILE_REPORT.json`.
 
 ## Residual Scope
 

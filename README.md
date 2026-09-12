@@ -15,9 +15,12 @@ For positive monotone fusion over centroid similarity, anchor-density
 similarity, and popularity, the paper gives an exact coordinatewise dominance
 certificate. Across three full-catalog H&M windows, 92.05--92.96% of targets
 are blocked, while the reachable minority contains 97.92--99.38% of observed
-kNN--popularity hits. Protocol-matched learned geometry lowers blockage by
+kNN--popularity hits. Within exactly matched returns, blockage after
+>=365-day gaps exceeds that after 1--30-day gaps by 10.20--14.80 percentage
+points; matched coverage is 19.47--25.83% of dormant users.
+Protocol-matched learned geometry lowers blockage by
 2.28--2.67 percentage points. In selection-disjoint September, it improves
-Hit@10 by 0.737 points through both newly reachable targets and better ranking
+Hit@10 by 0.737 percentage points through both newly reachable targets and better ranking
 among targets that remain reachable.
 
 ## Contents
@@ -27,19 +30,23 @@ among targets that remain reachable.
   implementation with synthetic unit tests.
 - `experiments/anchor_inclusive_neural_retrain_20260912/`: protocol-matched
   projection training, full-catalog evaluation, analysis, and compact results.
+- `experiments/matched_dormancy/`: matched-comparison aggregates, paired
+  interval reconstruction, and synthetic tests.
 - `artifacts/wsdm2027_short_submission.zip`: verified minimal paper-source ZIP.
 - `ARTIFACT_QUICKSTART.md`: setup, checks, expected output, and data boundary.
 
 Raw transactions, user-level arrays, text embeddings, and model checkpoints
 are omitted for licensing, privacy, and repository-size reasons. The compact
-result JSON retains every paper-facing learned-geometry value and confidence
-interval; the included tests use synthetic data only.
+JSON files retain the paper-facing geometry and matched comparison values
+and intervals; the unit tests use synthetic data only.
 
 ## Quick Check
 
 ```bash
 python3 -m unittest discover experiments/anchor_inclusive_rebuild -p 'test_*.py'
 python3 -m unittest discover experiments/anchor_inclusive_neural_retrain_20260912 -p 'test_*.py'
+python3 experiments/matched_dormancy/check_summary.py
+python3 -m unittest discover experiments/matched_dormancy -p 'test_*.py'
 
 cd paper
 latexmk -pdf -interaction=nonstopmode -halt-on-error \
