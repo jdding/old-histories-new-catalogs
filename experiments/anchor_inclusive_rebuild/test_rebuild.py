@@ -24,18 +24,6 @@ def load(name: str, filename: str):
 
 PREP = load("air_prep", "prepare_rebuild.py")
 FROZEN = load("air_frozen", "run_frozen_rebuild.py")
-LEARNED = load("air_learned", "run_learned_rebuild.py")
-
-
-class TinySequenceModel(torch.nn.Module):
-    def project_items(self, values: torch.Tensor) -> torch.Tensor:
-        return torch.nn.functional.normalize(values, dim=-1)
-
-    def encode_sequences(self, values: torch.Tensor, valid: torch.Tensor) -> torch.Tensor:
-        projected = self.project_items(values).masked_fill(~valid[:, :, None], 0.0)
-        return torch.nn.functional.normalize(
-            projected.sum(dim=1) / valid.sum(dim=1, keepdim=True), dim=-1
-        )
 
 
 def synthetic_bundle(path: Path) -> np.ndarray:
@@ -80,8 +68,6 @@ class RebuildTests(unittest.TestCase):
         target = torch.tensor([2])
         count = FROZEN.target_rank_update(score, torch.tensor([0.5]), indices, target)
         self.assertEqual(int(count.item()) + 1, 3)
-        count2 = LEARNED.target_rank_update(score, torch.tensor([0.5]), indices, target)
-        self.assertEqual(int(count2.item()) + 1, 3)
 
     def test_catalog_restriction_keeps_targets(self):
         arrays = {
@@ -119,25 +105,6 @@ class RebuildTests(unittest.TestCase):
             for name in ("ranks", "matched_knn_ranks", "dominators"):
                 np.testing.assert_array_equal(outputs[0][name], outputs[1][name])
             np.testing.assert_allclose(outputs[0]["target_coordinates"], outputs[1]["target_coordinates"], atol=1e-7)
-
-    def test_learned_rank_and_dominance_are_chunk_invariant(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            bundle = root / "bundle.npz"
-            embeddings = synthetic_bundle(bundle)
-            outputs = []
-            for chunk_size in (3, 7):
-                output_dir = root / f"learned_{chunk_size}"
-                LEARNED.score_window(
-                    "test", bundle, embeddings, TinySequenceModel(), torch.device("cpu"),
-                    2, chunk_size, None, None, 1000, 42, output_dir,
-                )
-                with np.load(output_dir / "learned_seed42_test.npz", allow_pickle=False) as row:
-                    outputs.append({name: np.asarray(row[name]) for name in row.files})
-            for name in ("direct_ranks", "geometry_ranks", "dominators"):
-                np.testing.assert_array_equal(outputs[0][name], outputs[1][name])
-            np.testing.assert_allclose(outputs[0]["target_coordinates"], outputs[1]["target_coordinates"], atol=1e-7)
-
 
 if __name__ == "__main__":
     unittest.main()

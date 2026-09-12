@@ -1,3 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
 *.aux
 *.bbl
 *.blg
@@ -6,7 +9,5 @@
 *.log
 *.out
 *.synctex.gz
-__pycache__/
-.pytest_cache/
+.DS_Store
 ._*
-

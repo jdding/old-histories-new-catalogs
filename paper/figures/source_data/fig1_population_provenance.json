@@ -1,0 +1,36 @@
+{
+  "source": "figures/source_data/fig1_population_partition.csv",
+  "sha256": "a3917baa44e92cb38bc8b885c46082fa833dac722b1e3e11955945ca0f14d877",
+  "generator_sha256": "20616e48a1f4ed01b4273bde350b6950a741fc765f5a05e60ac9ee2d5092067d",
+  "rows": [
+    {
+      "window": "2020-05",
+      "n": 18437,
+      "blocked": 16972,
+      "reachable_miss": 1089,
+      "reachable_hit": 376,
+      "blocked_hit": 8,
+      "all_hits": 384
+    },
+    {
+      "window": "2020-07",
+      "n": 27774,
+      "blocked": 25742,
+      "reachable_miss": 1555,
+      "reachable_hit": 477,
+      "blocked_hit": 3,
+      "all_hits": 480
+    },
+    {
+      "window": "2020-09",
+      "n": 19444,
+      "blocked": 18076,
+      "reachable_miss": 1119,
+      "reachable_hit": 249,
+      "blocked_hit": 3,
+      "all_hits": 252
+    }
+  ],
+  "all_categories_sum_to_n": true,
+  "note": "Reviewer-package aggregate derived from the audited population result; blocked is a certificate category, not an external-scorer miss category."
+}

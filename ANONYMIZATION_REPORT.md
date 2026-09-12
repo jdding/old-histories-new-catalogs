@@ -1,14 +1,18 @@
 # Anonymization Report
 
-Date: 2026-08-20
+Date: 2026-09-12
 
-Status: `PASS_WITH_EXPECTED_BIBLIOGRAPHIC_NAMES`
+Verdict: `PASS_WITH_NAMING_WARNINGS`
 
-Checks performed:
+- Files scanned and packaged: 49
+- Blocking identity, private-path, secret, credential, or tool-trace findings: 0
+- Reproducibility smoke: pass
+- Remaining warnings: eight uppercase JSON contract filenames under `paper/`
 
-- No repository internals, local tool metadata, prompt traces, cloud logs, raw data, NPZ arrays, embeddings, or checkpoints are included.
-- Local and AutoDL absolute paths in JSON manifests/results are replaced with `<external-source>/...`.
-- AppleDouble `._*` sidecar files are absent.
-- Text scan found one expected category: author names inside `paper/references.bib` for cited published papers.
+The uppercase names are retained because they are stable manuscript and figure
+audit contracts referenced by the reviewer documentation. They do not expose
+identity or private infrastructure. Raw transactions, user-level arrays,
+embeddings, checkpoints, logs, and hidden workflow metadata are excluded.
 
-The repository contents are intended for anonymous artifact review. The hosting account and repository visibility should also satisfy the venue's double-blind policy.
+The strict scan ran against the exact file set fingerprinted by
+`PACKAGE_MANIFEST.json`.

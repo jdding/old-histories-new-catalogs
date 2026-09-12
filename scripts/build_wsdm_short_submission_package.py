@@ -10,13 +10,14 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 REPO = Path(__file__).resolve().parents[1]
-PAPER = REPO / "paper" / "wsdm2027_short"
-OUTPUT = PAPER / "submission" / "wsdm2027_short_submission.zip"
+PAPER = REPO / "paper"
+OUTPUT = REPO / "artifacts" / "wsdm2027_short_submission.zip"
 FILES = [
     "wsdm2027_target_reachability_short.tex",
     "wsdm2027_target_reachability_short.pdf",
     "references.bib",
     "figures/fig1_target_reachability.png",
+    "figures/fig1_population_panel.pdf",
     "figures/fig2_reachability_response.pdf",
     "SUBMISSION_README.md",
 ]

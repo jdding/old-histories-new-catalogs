@@ -51,7 +51,7 @@ def intervention_figure() -> None:
         csv.DictReader((SOURCE / "fig2_target_reachability_intervention.csv").open())
     )
     response_rows = list(
-        csv.DictReader((SOURCE / "fig2_reachability_response.csv").open())
+        csv.DictReader((SOURCE / "fig2_transition_contributions.csv").open())
     )
     windows = ["2020-05", "2020-07", "2020-09"]
     labels = ["May", "Jul", "Sep"]
@@ -60,7 +60,7 @@ def intervention_figure() -> None:
         2,
         1,
         figsize=(3.35, 3.30),
-        gridspec_kw={"height_ratios": [0.90, 1.20], "hspace": 0.68},
+        gridspec_kw={"height_ratios": [0.90, 1.20], "hspace": 0.82},
     )
 
     y = np.arange(3)[::-1]
@@ -136,69 +136,47 @@ def intervention_figure() -> None:
         pad=12,
     )
 
-    crossed = []
-    stayed = []
-    for window in windows:
-        current = [row for row in response_rows if row["window"] == window]
-        crossed.append([float(row["crossed_hit_delta_pp"]) for row in current])
-        stayed.append([float(row["stay_dominated_hit_delta_pp"]) for row in current])
-
-    x = np.array([0.0, 1.20, 2.40])
-    offsets = np.array([-0.055, 0.0, 0.055])
-    for seed_index in range(3):
-        bottom.scatter(
-            x - 0.13 + offsets[seed_index],
-            [crossed[w][seed_index] for w in range(3)],
-            s=19,
-            marker="o",
-            color=BLUE,
-            edgecolor="white",
-            linewidth=0.35,
-            zorder=3,
-        )
-        bottom.scatter(
-            x + 0.13 + offsets[seed_index],
-            [stayed[w][seed_index] for w in range(3)],
-            s=18,
-            marker="s",
-            color=GRAY,
-            edgecolor="white",
-            linewidth=0.35,
-            zorder=3,
-        )
+    x = np.arange(3)
+    styles = [("B->B", GRAY, "s"), ("B->R", BLUE, "o"),
+              ("R->B", "#A24C64", "v"), ("R->R", "#327D58", "D")]
+    for offset, (group, color, marker) in zip([-0.24, -0.08, 0.08, 0.24], styles):
+        rows = [next(r for r in response_rows if r["window"] == w and r["group"] == group) for w in windows]
+        values = np.array([float(r["contribution_pp"]) for r in rows])
+        low = np.array([float(r["ci_low_pp"]) for r in rows])
+        high = np.array([float(r["ci_high_pp"]) for r in rows])
+        bottom.errorbar(x + offset, values, yerr=[values - low, high - values],
+                        fmt=marker, markersize=3.5, color=color, capsize=2,
+                        linewidth=0.8, markeredgewidth=0.6,
+                        label=group.replace("->", r"$\to$"), zorder=3)
     bottom.set_xticks(x, labels)
-    bottom.set_ylabel(r"$\Delta$ Hit@10 (pp)")
-    bottom.set_xlim(-0.42, 2.82)
-    bottom.set_ylim(-0.18, 5.85)
+    bottom.set_ylabel(r"Contribution to $\Delta$ Hit@10 (pp)")
+    bottom.set_xlim(-0.48, 2.48)
+    bottom.set_ylim(-0.30, 0.72)
+    bottom.axhline(0, color="#444444", linewidth=0.65, zorder=2)
     bottom.grid(axis="y", color=GRID, linestyle="--", linewidth=0.55, zorder=0)
     bottom.spines[["top", "right"]].set_visible(False)
-    bottom.scatter([], [], s=19, marker="o", color=BLUE, label="crossed boundary")
-    bottom.scatter([], [], s=18, marker="s", color=GRAY, label="remained blocked")
     bottom.legend(
-        frameon=True,
-        facecolor="white",
-        edgecolor="none",
-        framealpha=0.92,
-        ncol=2,
-        loc="center",
-        bbox_to_anchor=(0.52, 0.49),
-        columnspacing=0.75,
+        frameon=False,
+        ncol=4,
+        loc="lower center",
+        bbox_to_anchor=(0.50, 1.0),
+        columnspacing=0.8,
         handletextpad=0.30,
     )
     bottom.text(
         -0.16,
-        1.12,
+        1.27,
         "(b)",
         transform=bottom.transAxes,
         fontsize=6.7,
         fontweight="bold",
     )
     bottom.set_title(
-        "Boundary crossing predicts Hit@10 gains",
+        "Gain contributions by reachability transition",
         loc="left",
         fontsize=6.5,
         fontweight="bold",
-        pad=12,
+        pad=20,
     )
 
     save_pdf(fig, "fig2_reachability_response.pdf")

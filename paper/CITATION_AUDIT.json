@@ -1,0 +1,14 @@
+{
+  "schema": "wsdm2027.short.citation_audit.v1",
+  "date": "2026-09-12",
+  "status": "PASS",
+  "cited_works": 27,
+  "citation_commands": 13,
+  "bibliography_entries": 54,
+  "missing_cited_keys": 0,
+  "duplicate_cited_keys": 0,
+  "undefined_citations_after_compile": 0,
+  "bibliography_sha256": "c192fcb2e3046d418f63b58ec4937d60a1f1887444e27b8c9ff1414ada294510",
+  "detailed_audit": ".aris/final_submission_check_20260912/CITATION_AUDIT.json",
+  "citation_set_changed_by_final_result_update": false
+}

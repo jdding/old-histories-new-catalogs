@@ -1,40 +1,45 @@
 # WSDM 2027 Short Paper Claim Audit
 
-Date: 2026-08-20
+Date: 2026-09-12
 
-Verdict: `DETERMINISTIC_PASS`
+Verdict: `PASS_MATCHED_PROTOCOL`
 
-## Checked claims
+The manuscript's learned-geometry results now use protocol-matched histories
+through the gap-start event (`t <= g_u`), with duplicate events retained.
+Training and validation users are disjoint; return targets and September
+outcomes are excluded from training and checkpoint selection. Three seeds were
+trained and evaluated against the same frozen full-catalog scorer.
 
-- Frozen and learned blocked rates, hit capture, reachable miss, confidence
-  intervals, cutoff sensitivity, cohort-component sensitivity, and exact
-  repeat rates agree with the rebuilt decision and diagnostics artifacts.
-- The reachable-set coordinate profile agrees with
-  `reachable_coordinate_profile.json`: popularity AUC is 0.939--0.944 and
-  centroid/density AUC is 0.315--0.361 for matched frozen-rich kNN+Pop hits.
-- The representation experiment is described as a fixed item-order
-  intervention trained under the former strict cohorts, not protocol-matched
-  retraining or a broad neural baseline comparison.
-- The exact certificate is limited to positive-weight monotone fusion of the
-  measured centroid, anchor-density, and popularity coordinates.
-- The rewritten abstract, contribution list, and table captions preserve the
-  same numeric ranges, scorer-family boundary, and intervention scope.
-- The user-level response is described as an association, not causal
-  mediation.
-- The exactly-one-distinct-item, coordinate/cutoff, and as-of-return checks
-  agree with their reviewer-sensitivity and temporal-validity artifacts. The
-  as-of-return candidate set remains a purchase-event proxy, not inventory.
+## Verified Paper Claims
 
-## Residual scientific risks
+- Learned geometry reduces the blocked-target share by 2.28--2.67 percentage
+  points in all three windows; every paired confidence interval excludes zero.
+- Hit@10 changes by +0.087, +0.260, and +0.737 percentage points in May, July,
+  and the selection-disjoint September cohort. The July and September intervals
+  exclude zero; the May interval does not, as shown by the table emphasis.
+- NDCG@10 rises from .0103 to .0117, .0085 to .0105, and .0066 to .0107.
+- Four-way transition accounting exactly reconstructs each aggregate Hit@10
+  change. In September, newly reachable targets contribute +0.201 points and
+  persistently reachable targets +0.542 points; the latter is the larger
+  positive contribution.
+- Figure 2 source tables, Table 2, the abstract, Sections 4--5, and the
+  conclusion use the same protocol-matched values and scope.
 
-1. External validity is limited to one public fashion purchase log and three
-   overlapping calendar windows.
-2. Purchase-derived candidate sets cannot reconstruct user-time inventory.
-3. The fixed learned checkpoints validate sensitivity to item order but do not
-   establish a new method.
-4. A reviewer may value the exact diagnostic less than a new recommender, even
-   in the short-paper track.
+## Evidence
 
-No additional experiment is required to support the current short-paper
-claims. A new dataset or protocol-matched retraining would constitute a new
-scope decision rather than completion of this manuscript.
+- Experiment result review:
+  `../../experiments/anchor_inclusive_neural_retrain_20260912/EXPERIMENT_RESULT_REVIEW.json`
+- Independent review narrative:
+  `../../experiments/anchor_inclusive_neural_retrain_20260912/INDEPENDENT_RESULT_REVIEW.md`
+- Final paper-to-evidence review:
+  `.aris/final_freeze_20260912/FINAL_MATCHED_CLAIM_REVIEW.json`
+- Deterministic freeze checks:
+  `.aris/final_freeze_20260912/FREEZE_CHECKS.json`
+
+## Residual Scope
+
+The empirical evidence comes from one public fashion purchase log and three
+overlapping calendar windows. Purchase-derived catalogs are an observation
+proxy rather than user-time inventory. The learned projection is a controlled
+geometry intervention supporting the diagnostic mechanism, not a claim of a
+new recommender or broad neural superiority.

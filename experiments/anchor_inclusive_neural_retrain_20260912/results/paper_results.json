@@ -1,0 +1,39 @@
+{
+  "schema": "ohnc.reviewer.protocol_matched_geometry.v1",
+  "history_boundary": "ordered mapped transaction events with t_dat <= g_u; duplicates retained",
+  "training": {
+    "return_targets_used": false,
+    "september_outcomes_used": false,
+    "train_validation_user_intersection": 0,
+    "train_users": 28518,
+    "validation_users": 3195,
+    "train_examples": 86117,
+    "validation_examples": 9704,
+    "seeds": [42, 43, 44],
+    "selected_epochs": [24, 23, 25]
+  },
+  "units": {"rates": "fraction", "deltas_and_intervals": "fraction unless key ends with _pp"},
+  "windows": {
+    "2020-05": {
+      "scope": "full", "users": 18437,
+      "blocked": {"frozen": 0.9205402180398112, "learned_mean": 0.8977418596662509, "delta": -0.022798358373560416, "ci95": [-0.025908951203196477, -0.019561660429209385]},
+      "hit10": {"frozen": 0.020827683462602376, "learned_mean": 0.021695503606877473, "delta": 0.0008678201442750984, "ci95": [-0.0010318923903021103, 0.0025677532498056435]},
+      "ndcg10": {"frozen": 0.010313426079916614, "learned_mean": 0.011681603221602724, "delta": 0.0013681771416861111, "ci95": [0.0004643671259463612, 0.0023042805091714504]},
+      "transitions": {"B->B": {"population_percent": 88.13979136157366, "within_delta_pp": 0.01435867982195237, "contribution_pp": 0.012655710437345194}, "B->R": {"population_percent": 3.914230442407477, "within_delta_pp": 4.480369515011548, "contribution_pp": 0.17537198748892627}, "R->B": {"population_percent": 1.6343946050514364, "within_delta_pp": -0.44247787610619466, "contribution_pp": -0.007231834535625824}, "R->R": {"population_percent": 6.311583590967439, "within_delta_pp": -1.4895445431108563, "contribution_pp": -0.09401384896313573}}
+    },
+    "2020-07": {
+      "scope": "full", "users": 27774,
+      "blocked": {"frozen": 0.9268380499747966, "learned_mean": 0.9001464199131082, "delta": -0.02669163006168839, "ci95": [-0.02932028755910804, -0.024147284030628168]},
+      "hit10": {"frozen": 0.017282350399654353, "learned_mean": 0.019886704591824487, "delta": 0.0026043541921701345, "ci95": [0.0009601305777585748, 0.00405655169102998]},
+      "ndcg10": {"frozen": 0.008450030838211425, "learned_mean": 0.010511986181219039, "delta": 0.0020619553430076152, "ci95": [0.0012636717751270106, 0.002864064100420516]},
+      "transitions": {"B->B": {"population_percent": 88.44362833345333, "within_delta_pp": 0.014926790875659832, "contribution_pp": 0.013201795444180408}, "B->R": {"population_percent": 4.240176664026308, "within_delta_pp": 4.840079252759694, "contribution_pp": 0.20522791099589544}, "R->B": {"population_percent": 1.5710136578574685, "within_delta_pp": -0.2291825821237586, "contribution_pp": -0.0036004896665946568}, "R->R": {"population_percent": 5.745181344662875, "within_delta_pp": 0.7938165865886775, "contribution_pp": 0.04560620244353233}}
+    },
+    "2020-09": {
+      "scope": "selection_disjoint", "users": 19444,
+      "blocked": {"frozen": 0.9296441061509977, "learned_mean": 0.9029177809778509, "delta": -0.02672632517314682, "ci95": [-0.02974396557635604, -0.023726256600150864]},
+      "hit10": {"frozen": 0.012960296235342523, "learned_mean": 0.020331893300418295, "delta": 0.007371597065075773, "ci95": [0.0058115614071178765, 0.008846345059315641]},
+      "ndcg10": {"frozen": 0.006626698538381059, "learned_mean": 0.010712749464379617, "delta": 0.004086050925998558, "ci95": [0.0033640843263220174, 0.004835448474378168]},
+      "transitions": {"B->B": {"population_percent": 88.84660220805047, "within_delta_pp": 0.0, "contribution_pp": 0.0}, "B->R": {"population_percent": 4.117808407049304, "within_delta_pp": 4.870940882597836, "contribution_pp": 0.20057601316601523}, "R->B": {"population_percent": 1.4451758897346225, "within_delta_pp": -0.35587188612099646, "contribution_pp": -0.0051429746965644925}, "R->R": {"population_percent": 5.5904134951656035, "within_delta_pp": 9.690279055504446, "contribution_pp": 0.5417266680381266}}
+    }
+  }
+}

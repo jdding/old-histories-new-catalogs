@@ -1,0 +1,40 @@
+{
+  "schema": "wsdm2027.short.paper_claim_audit.v1",
+  "date": "2026-09-12",
+  "status": "PASS_MATCHED_PROTOCOL",
+  "protocol": "ordered mapped histories through t<=g_u with duplicates retained",
+  "seeds": [42, 43, 44],
+  "verified_claims": {
+    "blocked_reduction_pp": {
+      "2020-05": 2.2798358442255866,
+      "2020-07": 2.669163029536952,
+      "2020-09": 2.6726324862808803
+    },
+    "hit10_delta_pp": {
+      "2020-05": 0.08678201442751164,
+      "2020-07": 0.26043500756102955,
+      "2020-09_selection_disjoint": 0.7371597065075773
+    },
+    "september_transition_contribution_pp": {
+      "B_to_B": 0.0,
+      "B_to_R": 0.20057601316601523,
+      "R_to_B": -0.0051429746965644925,
+      "R_to_R": 0.5417266680381266
+    }
+  },
+  "evidence": {
+    "experiment_review": "../../experiments/anchor_inclusive_neural_retrain_20260912/EXPERIMENT_RESULT_REVIEW.json",
+    "independent_review": "../../experiments/anchor_inclusive_neural_retrain_20260912/INDEPENDENT_RESULT_REVIEW.md",
+    "final_claim_review": ".aris/final_freeze_20260912/FINAL_MATCHED_CLAIM_REVIEW.json",
+    "freeze_checks": ".aris/final_freeze_20260912/FREEZE_CHECKS.json"
+  },
+  "numeric_contradictions": 0,
+  "scope_violations": 0,
+  "new_method_claim": false,
+  "protocol_matched_neural_claim": true,
+  "residual_risks": [
+    "single public dataset",
+    "purchase-derived candidate proxy",
+    "diagnostic and mechanism intervention rather than broad method comparison"
+  ]
+}

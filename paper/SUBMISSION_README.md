@@ -1,0 +1,104 @@
+# WSDM 2027 Short Paper Source
+
+Compile with:
+
+```bash
+latexmk -pdf -interaction=nonstopmode -halt-on-error \
+  wsdm2027_target_reachability_short.tex
+```
+
+The source uses the ACM `sigconf,anonymous,review` format. The included PDF is
+the compiled anonymous manuscript.
+
+## Matched Experiment
+
+- Task: first raw source-row purchase on a return day after a gap of at
+  least 365 days, retained when the target belongs to the mapped catalog and
+  the gap-start date contains a mapped purchase. Evaluation histories retain duplicates and source order,
+  include the gap-start event, and use the most recent 50 events.
+- Candidate catalogs: mapped articles purchased in [2020-02-01, 2020-05-01),
+  [2020-04-01, 2020-07-01), and [2020-06-03, 2020-09-01): 90 / 91 / 90 days;
+  sizes 39,260 / 37,834 / 40,860. Return-date intervals have the same start
+  and end dates but include both endpoints.
+- Evaluation users: 18,437 / 27,774 / 19,444. September excludes all users
+  appearing in either May/July checkpoint-selection cohort.
+- Item input: normalized 384-dimensional MiniLM embeddings of 13 product
+  text/categorical fields. Frozen centroid and anchor-density coordinates
+  use these embeddings; density bandwidth is 0.25.
+- External matched scorer in Tables 1--3 and Figure 2:
+  `0.5 * max_history_cosine + 0.5 * count / max_catalog_count`.
+  This is one-nearest-anchor similarity, not a tuned blend or the GRU user
+  score. Popularity, candidate catalogs, and history limits stay fixed when
+  item geometry changes. The certificate uses log-scaled purchase count;
+  it induces the same popularity order.
+- Score comparisons and dominance coordinates are rounded at precision
+  1e-6. Full-catalog rank ties use ascending catalog index (article-ID order).
+  Coordinate ties are weak comparisons with at least one strictly greater
+  coordinate required for dominance. The mathematical certificate applies
+  to the declared coordinates and strictly increasing, positive-weight fusion.
+
+## Fixed Projection Training
+
+The three GRU4Rec-SBERT checkpoints use seeds 42, 43, and 44. Each learns a
+shared item projection from 384 to 128 dimensions, followed by LayerNorm and
+L2 normalization. Sequence training uses one GRU layer, dropout 0.2, and
+normalized user-item logits at temperature 0.1.
+
+Training examples are next-item prefixes drawn from ordered histories through
+each user's gap-start event (`t <= g`) in the May/July calibration cohorts;
+duplicates are retained. At most four examples per user are retained. The 10%
+validation split uses a deterministic hash of the user ID, keeping users
+disjoint: 28,518 training users / 86,117 examples and 3,195 validation users /
+9,704 examples. Return targets and
+September outcomes are excluded from training and checkpoint selection.
+
+Loss: in-batch cross-entropy, with other unique target items in the minibatch
+as negatives and the first occurrence retained for duplicate target items.
+Optimizer: AdamW, learning rate 0.001, weight decay 0.0001, batch size 256,
+gradient-norm clipping 5. Maximum 100 epochs, patience 10. Checkpoint selection
+uses NDCG@10, then Hit@10, then mean rank against 1,000 fixed uniformly sampled
+negative items; exact ties retain the earliest epoch. These validation
+candidates are separate from the full-catalog paper evaluation.
+
+The saved item projection is applied to both catalog and inclusive-history
+embeddings. It is a fixed geometry intervention, not retraining on the
+inclusive evaluation cohorts.
+
+## Four-Way Gain Accounting
+
+At K=10, B means at least ten C/D/P dominators and R means fewer than ten.
+Group labels indicate frozen-to-learned status. For each seed, compute gained
+minus lost hits within each group, divide by all users in that window, and
+average across the three seeds. The four contributions exhaust the overall
+matched Hit@10 change, in percentage points:
+
+| Window | B->B | B->R | R->B | R->R | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| May | +0.012656 | +0.175372 | -0.007232 | -0.094014 | +0.086782 |
+| July | +0.013202 | +0.205228 | -0.003600 | +0.045606 | +0.260435 |
+| September | 0.000000 | +0.200576 | -0.005143 | +0.541727 | +0.737160 |
+
+Figure 2 intervals resample users after seed averaging, with 2,000 resamples.
+Counts are seed means, not distinct users pooled
+across seeds. Group contributions describe where the fixed representation
+intervention benefits retrieval; unchanged group membership does not imply
+unchanged candidate order. The external kNN scorer is outside the certified
+additive family, so blocked groups can contain hits.
+
+## Popularity-Conditioned Comparison
+
+Within each reporting window, group targets by exact catalog purchase count.
+Keep strata with both blocked and reachable targets and average reachable-minus-
+blocked Hit@10 differences with weights `n_R*n_B/(n_R+n_B)`. Common support is
+42.95% / 43.77% / 37.43% of users; weighted differences are +5.921 / +5.831 /
++3.667 percentage points. Exact target-article strata are the fixed sensitivity
+analysis, not an alternative selected after seeing the outcome.
+
+Significance uses 9,999 fixed-margin within-stratum hypergeometric draws,
+absolute-statistic two-sided tails, and plus-one Monte Carlo correction
+(seed 20260909); each reported p is below .001. This is a retrospective
+conditional association on common support, not a causal or population-wide
+effect. The optional descriptive bootstrap is not used as a calibrated CI.
+
+This source ZIP contains no raw transactions, user-level outputs, embeddings,
+or model checkpoints. The anonymous code artifact is linked in the manuscript.

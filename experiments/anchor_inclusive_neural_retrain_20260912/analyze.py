@@ -64,6 +64,14 @@ def paired_interval(values: np.ndarray, seed: int, n_boot: int = 1000) -> dict[s
     }
 
 
+def interval_strictly_positive(result: dict[str, Any]) -> bool:
+    return float(result["ci95"][0]) > 0.0
+
+
+def interval_strictly_negative(result: dict[str, Any]) -> bool:
+    return float(result["ci95"][1]) < 0.0
+
+
 def select_baselines(frozen: dict[str, dict[str, Any]]) -> dict[str, Any]:
     method_names = frozen[SELECTION_WINDOWS[0]]["method_names"]
     families = ("mean", "knn", "kde", "ckernel")
@@ -196,7 +204,9 @@ def main() -> None:
         }
         direct_hit = np.mean([metric_arrays(direct[:, index])[0] for index in range(direct.shape[1])], axis=0)
         direct_ndcg = np.mean([metric_arrays(direct[:, index])[1] for index in range(direct.shape[1])], axis=0)
-        learned_reduces = paired["learned_minus_frozen_cdp_ge_10"]["mean"] < 0
+        learned_reduces = interval_strictly_negative(
+            paired["learned_minus_frozen_cdp_ge_10"]
+        )
         learned_reduces_all &= learned_reduces
         all_frozen_bottleneck &= frozen_dominance["10"] > 0.80
         all_retrieval_headroom &= reachable_miss > 0.50
@@ -229,25 +239,25 @@ def main() -> None:
 
     september = report[TEST_WINDOW]["paired"]
     september_retrieval_positive = (
-        september["geometry_minus_frozen_hit10"]["mean"] > 0
-        and september["geometry_minus_frozen_ndcg10"]["mean"] > 0
+        interval_strictly_positive(september["geometry_minus_frozen_hit10"])
+        and interval_strictly_positive(september["geometry_minus_frozen_ndcg10"])
     )
     retrain_warranted = learned_reduces_all and september_retrieval_positive
     if all_frozen_bottleneck and all_retrieval_headroom and retrain_warranted:
-        verdict = "HEADROOM_CONFIRMED_MATCHED_RETRAIN_WARRANTED"
+        verdict = "MATCHED_RETRAIN_POSITIVE"
     elif all_frozen_bottleneck and all_retrieval_headroom:
-        verdict = "HEADROOM_CONFIRMED_NO_LEARNED_PROMOTION"
+        verdict = "MATCHED_RETRAIN_NO_PROMOTION"
     else:
-        verdict = "HEADROOM_NOT_STABLE_FREEZE_METHOD_WORK"
+        verdict = "FROZEN_DIAGNOSTIC_NOT_STABLE"
     payload = {
-        "schema": "hm_air01_headroom_decision.v1",
+        "schema": "ohnc_aigru02_decision.v1",
         "verdict": verdict,
         "checks": {
             "representation_headroom": all_frozen_bottleneck,
             "retrieval_headroom": all_retrieval_headroom,
-            "fixed_gru_reduces_dominance_all_windows": learned_reduces_all,
-            "fixed_gru_selection_disjoint_september_retrieval_positive": september_retrieval_positive,
-            "matched_retrain_warranted": retrain_warranted,
+            "matched_gru_reduces_dominance_all_windows_ci95_below_zero": learned_reduces_all,
+            "matched_gru_selection_disjoint_september_retrieval_ci95_above_zero": september_retrieval_positive,
+            "paper_admission_gate": retrain_warranted,
         },
         "selection": selections,
         "windows": report,
@@ -257,7 +267,7 @@ def main() -> None:
             "learned_summary": str(learned_summary_path),
             "learned_summary_sha256": sha256_file(learned_summary_path),
         },
-        "claim_boundary": "The fixed GRU replay is an intervention probe. Even when positive, a paper-facing learned comparison requires anchor-inclusive retraining and validation under a separately frozen gate.",
+        "claim_boundary": "This fixed-family anchor-inclusive retraining supports a paper-facing geometry intervention only when the paper-admission gate passes; it is not a new method or a broad neural comparison.",
     }
     atomic_json(Path(args.output).resolve(), payload)
     print(json.dumps(payload, indent=2))

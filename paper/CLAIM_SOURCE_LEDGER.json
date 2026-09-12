@@ -1,14 +1,22 @@
 {
   "schema": "axiomdesk.claim_source_ledger.v1",
-  "date": "2026-08-20",
+  "date": "2026-09-12",
   "claims": [
+    {
+      "claim_id": "S-C08",
+      "claim_text": "On common-support strata covering 37.4--43.8 percent of each cohort, exact purchase-count-conditioned reachable-minus-blocked external Hit@10 is +3.67--5.92 pp. Exact article-ID strata give +4.39--7.23 pp on 19.8--24.0 percent support. Two-sided fixed-margin Monte Carlo p<.001 in each window and stratification.",
+      "source_type": "experiment_result",
+      "source_artifacts": ["experiments/anchor_inclusive_rebuild/results/frozen_reachability_summary.json"],
+      "evidence_status": "verified",
+      "verification_route": "Independent per-user dictionary counts, rational arithmetic, separately seeded fixed-margin simulation",
+      "scope": "Retrospective conditional association on common support, not causal or population-wide effect; not a successful scoring-intervention claim. Foregrounded in abstract and contributions on September 12.",
+      "paper_facing": true
+    },
     {
       "claim_id": "S-C01",
       "claim_text": "At K=10, 92.05--92.96 percent of targets are blocked; the reachable set captures 97.92--99.38 percent of frozen-rich kNN+Pop hits while 74.33--81.80 percent of reachable targets miss.",
       "source_type": "experiment_result",
-      "source_artifacts": [
-        "experiments/anchor_inclusive_rebuild/results/headroom_decision.json"
-      ],
+      "source_artifacts": ["experiments/anchor_inclusive_rebuild/results/frozen_reachability_summary.json"],
       "evidence_status": "verified",
       "verification_route": "paper-claim-audit",
       "paper_facing": true
@@ -17,57 +25,43 @@
       "claim_id": "S-C02",
       "claim_text": "Within CDP-reachable targets, popularity predicts matched frozen-rich kNN+Pop Hit@10 with AUC 0.939--0.944, while centroid and density coordinates have AUC 0.315--0.361.",
       "source_type": "experiment_result",
-      "source_artifacts": [
-        "experiments/anchor_inclusive_rebuild/results/reachable_coordinate_profile.json",
-        "experiments/anchor_inclusive_rebuild/REACHABLE_COORDINATE_PROFILE_RESULT_TO_CLAIM.md"
-      ],
+      "source_artifacts": ["experiments/anchor_inclusive_rebuild/results/frozen_reachability_summary.json"],
       "evidence_status": "verified",
       "verification_route": "paper-claim-audit",
       "paper_facing": true
     },
     {
       "claim_id": "S-C03",
-      "claim_text": "Fixed learned geometry reduces the blocked share by 2.14--2.32 percentage points and improves matched kNN retrieval.",
+      "claim_text": "Protocol-matched learned geometry reduces the blocked share by 2.28--2.67 percentage points and improves matched NDCG; paired intervals for both outcomes exclude zero in all three windows. Hit@10 improves reliably in July and selection-disjoint September.",
       "source_type": "experiment_result",
-      "source_artifacts": [
-        "experiments/anchor_inclusive_rebuild/results/headroom_decision.json"
-      ],
+      "source_artifacts": ["experiments/anchor_inclusive_neural_retrain_20260912/results/paper_results.json"],
       "evidence_status": "verified",
-      "verification_route": "paper-claim-audit",
+      "verification_route": "Independent receipt/hash/result reconstruction plus paper-claim audit",
       "paper_facing": true
     },
     {
       "claim_id": "S-C04",
-      "claim_text": "Dominator-count reduction correlates with rank response, and gains concentrate among targets crossing the K=10 boundary.",
+      "claim_text": "Complete four-way accounting recovers the matched Hit@10 deltas. Newly reachable targets contribute +.175/+.205/+.201 pp across May/July/September. In selection-disjoint September, persistently reachable targets contribute +.542 pp; the two groups occupy 4.12 and 5.59 percent of users and improve by 4.87 and 9.69 within-group Hit@10 points.",
       "source_type": "experiment_result",
-      "source_artifacts": [
-        "experiments/anchor_inclusive_rebuild/results/paper_diagnostics.json",
-        "experiments/anchor_inclusive_rebuild/PAPER_DIAGNOSTICS_RESULT_TO_CLAIM.md"
-      ],
+      "source_artifacts": ["experiments/anchor_inclusive_neural_retrain_20260912/results/paper_results.json"],
       "evidence_status": "verified",
-      "verification_route": "paper-claim-audit",
+      "verification_route": "Independent four-way receipt reconstruction and current Table 2 reconciliation",
       "paper_facing": true
     },
     {
       "claim_id": "S-C05",
-      "claim_text": "The reachability result persists on exactly-one-distinct-item return days and across CP, DP, and CDP coordinate sets and K cutoffs.",
+      "claim_text": "On the current reporting users and frozen-rich embeddings, blockage is 88.34--98.40 percent across K in {1,5,20}, and 92.05--93.49 percent across CP/DP/CDP at K=10.",
       "source_type": "experiment_result",
-      "source_artifacts": [
-        "experiments/reviewer_sensitivity_closure/results/target_day_sensitivity.json",
-        "experiments/reviewer_sensitivity_closure/results/certificate_reachable_sensitivity.json"
-      ],
+      "source_artifacts": ["experiments/anchor_inclusive_rebuild/results/frozen_reachability_summary.json"],
       "evidence_status": "verified",
-      "verification_route": "paper-claim-audit",
+      "verification_route": "Current-cohort per-user dominance-count reconstruction in the September 12 paper-claim audit; older single-item-day evidence remains internal and is not part of this claim.",
       "paper_facing": true
     },
     {
-      "claim_id": "S-C06",
-      "claim_text": "The as-of-return purchase-event proxy retains 98.0--98.4 percent of targets and preserves a 92.16--92.50 percent blocked rate.",
+      "claim_id": "S-C07",
+      "claim_text": "Blocked rates remain 91.93--92.98 percent across the two anchor-inclusive history compositions and differ by at most 0.33 percentage points within a window; exact article-ID repeats account for only 0.380--0.442 percent of targets.",
       "source_type": "experiment_result",
-      "source_artifacts": [
-        "experiments/temporal_validity_audit/prepared/candidate_time_availability_audit.json",
-        "experiments/temporal_validity_audit/results/temporal_validity_claim_gate_v4.json"
-      ],
+      "source_artifacts": ["experiments/anchor_inclusive_rebuild/results/frozen_reachability_summary.json"],
       "evidence_status": "verified",
       "verification_route": "paper-claim-audit",
       "paper_facing": true

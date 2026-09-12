@@ -16,6 +16,7 @@
 \newcommand{\hitk}{Hit@10\xspace}
 \newcommand{\ndcgk}{NDCG@10\xspace}
 \newcommand{\hm}{H\&M\xspace}
+\newcommand{\tablebodyfont}{\small}
 
 \title{Old Histories, New Catalogs: Target Reachability in Dormant Recommendation}
 
@@ -28,7 +29,7 @@
 \raggedbottom
 
 \begin{abstract}
-A returning user may bring only purchases from at least a year earlier, while the target is the first item bought from a later catalog. We ask whether that target is within reach before another scorer is tuned. Our diagnostic is a coordinatewise dominance certificate over centroid similarity, anchor-density similarity, and popularity: if ten catalog items dominate the target in all three coordinates, no positive monotone additive fusion of them can rank the target in the top ten. Across three full-catalog \hm windows, 92.05--92.96\% of targets are blocked. The reachable 7.04--7.95\% contains 97.92--99.38\% of observed kNN hits, but 74.33--81.80\% of reachable targets still miss; within that set, popularity rather than semantic proximity separates hits from misses. Replacing frozen rich embeddings with learned item geometry lowers blockage by 2.14--2.32 percentage points, and \hitk gains concentrate almost entirely on targets that cross below ten dominators. Target reachability is therefore a family-specific diagnostic to report beside \hitk: blocked targets ask for a changed item order or new evidence, while reachable misses ask for better scoring.
+A returning user may bring only purchases from at least a year earlier, while the target is the first item bought from a later catalog. We diagnose which targets the old evidence rules out before scorer tuning begins. A coordinatewise dominance certificate combines centroid similarity, anchor-density similarity, and popularity: if ten catalog items dominate the target in all three coordinates, no positive monotone additive fusion of them can rank the target in the top ten. Across three full-catalog \hm windows, about 92\% of targets are blocked. The remaining 8\% contains about 98\% of observed kNN--popularity hits. This outcome separation persists within equal-purchase-count and same-item comparison groups. Learned item geometry lowers blockage by 2.28--2.67 percentage points. In selection-disjoint September, it raises \hitk by 0.74 points through both newly reachable targets and better ranking among targets that remain reachable. Reported beside \hitk, target reachability and transition-specific net gains show which target populations benefit from a model change.
 \end{abstract}
 
 \begin{CCSXML}
@@ -58,84 +59,72 @@ Users returning after a long absence bring preferences learned in an earlier cat
 
 A miss has two possible structures. The available evidence may place the target near the top while the scoring rule fails to promote it. Alternatively, many candidates may already look at least as good in every input to the scorer; then changing weights or monotonically calibrating those inputs cannot recover the target. Aggregate Hit@10 combines the two structures and leaves the responsible model component unclear.
 
-We ask: \emph{can old purchases still place the first return item within reach of the top ten, and what does a model improvement change?} We answer with an exact coordinatewise certificate over centroid similarity, anchor-density similarity, and popularity. More than 92\% of targets are blocked, while the small reachable set contains almost every observed hit. Replacing frozen rich embeddings with learned item geometry moves both the certificate and retrieval, with gains concentrated among targets crossing the boundary.
+We ask: \emph{can old purchases still place the first return item within reach of the top ten, and what changes when a model improves?} We answer with an exact coordinatewise certificate over centroid similarity, anchor-density similarity, and popularity. More than 92\% of targets are blocked, while the small reachable set contains almost every observed kNN--popularity hit. Reachable targets retain higher hit rates within equal-popularity and same-item comparison groups. In September, learned geometry improves retrieval both by opening blocked targets and by improving ranks among persistently reachable targets, which contribute most of the gain.
 
-Our contribution is a diagnostic protocol rather than another scorer:
+Our contribution is a three-part diagnostic protocol:
 \begin{itemize}
 \setlength{\itemsep}{0pt}
 \setlength{\parsep}{0pt}
 \item an exact target-level certificate for positive monotone fusion over declared evidence coordinates;
-\item a full-catalog finding that the reachable minority contains nearly all observed hits, while most reachable targets still miss;
-\item an intervention test showing that learned item geometry moves the certificate and that retrieval gains concentrate on boundary-crossing targets.
+\item full-catalog evidence that reachability separates external kNN--popularity outcomes, including equal-popularity and same-item comparisons on common support;
+\item a complete transition decomposition that separates the retrieval contribution of newly reachable targets from that of targets remaining reachable under learned geometry.
 \end{itemize}
-Together, these results distinguish targets that need a different item order or additional evidence from reachable targets that retain scoring headroom.
+The protocol distinguishes evidence-order obstructions from misses below the certificate threshold and identifies which populations benefit from a representation change.
 
 \noindent\textbf{Artifact.} The anonymous artifact is available at \url{https://anonymous.4open.science/r/old-histories-new-catalogs-EB20/}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.99\textwidth,trim=20 70 20 45,clip]{figures/fig1_target_reachability.png}
+\includegraphics[width=.99\textwidth]{figures/fig1_population_panel.pdf}
+\Description{Steps 1 to 4 construct centroid, density, and popularity coordinates, count joint dominators, and certify a top-K obstruction. Step 5 partitions each full reporting cohort into blocked targets, reachable misses, and reachable hits. Over 92 percent are blocked, while reachable targets contain 97.92 to 99.38 percent of external kNN-popularity hits.}
+\caption{From old-history evidence to population diagnosis. Steps 1--4 certify a top-$K$ obstruction for positive monotone fusion. Step 5 shows that more than 92\% of \hm return targets are blocked; reachable targets contain almost all external kNN--popularity hits, but mostly remain misses. Bars partition all users; the hit/miss split applies to reachable targets.}
+\label{fig:reachability}
+\end{figure*}
 
 \section{Related Work}
 
 \paragraph{Return behavior.}
-Temporal recommenders model changing preferences through time-dependent factors, recurrent states, or attention~\cite{koren2009temporal,wu2017rrn,kang2018sasrec,sun2019bert4rec}. Repeat-aware recommendation decides whether a next action revisits a consumed item~\cite{ren2019repeatnet}. Zero-observation reactivation has been formulated as using the inactivity gap to select a user state before return~\cite{ding2026zeroobservation}. The present task begins after a qualifying return is observed and asks whether old purchases can rank its first item in the later catalog.
+Temporal recommenders model changing preferences through time-dependent factors, recurrent states, or attention~\cite{koren2009temporal,wu2017rrn,kang2018sasrec,sun2019bert4rec}. Repeat-aware recommendation decides whether a next action revisits a consumed item~\cite{ren2019repeatnet}. Zero-observation reactivation uses the elapsed inactivity gap to recalibrate a pre-gap user representation when the user returns, before the next item is known~\cite{ding2026zeroobservation}. We study the complementary target-level question: whether old purchases place that first return item within reach in the later catalog.
 
 \paragraph{Catalog shift.}
 Continual and invariant representation learning addresses temporal distribution shift~\cite{liao2025invariance,choi2025ditto}, while popularity dynamics can support zero-shot transfer across sequence domains~\cite{wang2024preprec}. Dormant return combines these changes: the user state is old, the candidate catalog is later, and item exposure has shifted during the gap.
 
 \paragraph{Transferable representations.}
-Content and transfer methods reduce dependence on persistent item IDs through side information, language models, or transferable semantic codes~\cite{volkovs2017dropoutnet,hou2022unisrec,hou2023vqrec,li2023recformer,liu2025ccfrec}. These methods offer candidate representations, while aggregate accuracy leaves open whether an improvement changes item order or exploits evidence already available to the scorer.
+Content and transfer methods reduce dependence on persistent item IDs through side information, language models, or transferable semantic codes~\cite{volkovs2017dropoutnet,hou2022unisrec,hou2023vqrec,li2023recformer,liu2025ccfrec}. These methods provide item representations, while aggregate accuracy leaves open whether an improvement changes item order or exploits evidence already available to the scorer.
 
 \paragraph{Temporal evaluation.}
 Temporal splits and leakage controls determine what historical evidence and future interactions are observable~\cite{meng2020splitting,ji2023critical,gusak2025time,volodkevich2026splitlight}. Candidate sampling and implementation choices can likewise change model comparisons~\cite{krichene2020sampled,sun2020rigorous,dacrema2019progress}. We retain full current catalogs and a declared history boundary, then complement aggregate metrics with a target-level question: whether the measured evidence family can support a top-$K$ result at all.
 
 \section{Evaluation and Target Reachability}
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=.99\textwidth,trim=20 70 20 45,clip]{figures/fig1_target_reachability.png}
-\Description{An old history and a current-catalog candidate supply semantic and popularity evidence. Centroid, anchor-density, and popularity coordinates form a full-catalog matrix. A binary mask identifies candidates that weakly exceed the target in every coordinate and strictly exceed it in at least one; summing the mask yields the dominator count and the top-K reachability certificate.}
-\caption{From dormant-return evidence to a full-catalog reachability certificate. The certificate is a dominance count over declared coordinates; Table~\ref{tab:reachability} shows that the obstruction blocks more than 92\% of \hm return targets while the reachable minority captures almost all observed hits.}
-\label{fig:reachability}
-\end{figure*}
+Figure~\ref{fig:reachability} summarizes the dormant-return task, evidence coordinates, and reachability certificate.
 
 \paragraph{Returns and current catalogs.}
-We use the public \hm Personalized Fashion Recommendations data~\cite{hm2022kaggle}: 31.8M transactions over 105,542 articles and about 1.36M users from September 2018 to September 2020. For windows ending on May 1, July 1, and September 1, 2020, the candidate set $\mathcal{C}_T$ contains mapped articles purchased by any user in the preceding 90 days. The three catalogs contain 39,260, 37,834, and 40,860 items. This purchase-derived set approximates the current catalog; it is not an inventory snapshot.
+We use the public \hm Personalized Fashion Recommendations data~\cite{hm2022kaggle}: 31.8M transactions over 105,542 articles and about 1.36M users from September 2018 to September 2020. The catalog intervals are [February 1, May 1), [April 1, July 1), and [June 3, September 1) in 2020, spanning 90, 91, and 90 days. Each candidate set $\mathcal{C}_T$ contains mapped articles purchased by any user in its interval: 39,260, 37,834, and 40,860 items, respectively.
 
-For user $u$, $g_u$ is the last purchase date before an observed gap and $r_u$ the next purchase date. We require $r_u-g_u\geq365$ days and $r_u$ within the candidate window. The target $y_u$ is the first mapped source row on $r_u$, using source order rather than an assumed within-day chronology. The observable history is
+For user $u$, $g_u$ is the last purchase date before an observed gap and $r_u$ the next purchase date. We require $r_u-g_u\geq365$ days; return dates range from the catalog interval's start through its end date, inclusive. The target $y_u$ is the first raw source row on $r_u$, retained when its article belongs to the mapped catalog. Each retained user has a mapped purchase on $g_u$. Source order resolves same-day purchases without assuming within-day chronology. The observable history is
 \[
 \mathcal{H}^{+}_u=\{(a_i,x_i,t_i):t_i\leq g_u\}.
 \]
-Events preserve source order and duplicates. At this threshold, the two-year log permits at most one qualifying return per user. The protocol is retrospective because the completed trajectory identifies the gap and the purchase-derived catalog can include events after an individual's return.
+Events preserve source order and duplicates. Before the final reporting cutoff, each user can have at most one qualifying return. The evaluation is retrospective: the completed trajectory identifies the qualifying gap, and one fixed window-level catalog supports comparable full-catalog ranking across users.
 
 \paragraph{Measured evidence.}
-Products use normalized 384-dimensional MiniLM embeddings of 13 text and categorical fields~\cite{reimers2019sbert}. Over the most recent $n_u\leq50$ history embeddings, centroid similarity is $C(u,y)=\cos(n_u^{-1}\sum_i x_i,e_y)$. Let $c_T(y)$ be candidate $y$'s purchase count in the catalog window. Ranking uses max-scaled popularity $p_T(y)=c_T(y)/\max_{z\in\mathcal{C}_T}c_T(z)$, while the reachability coordinate is $P_T(y)=\log(1+c_T(y))/\log(1+\max_z c_T(z))$. These transforms induce the same candidate order. The density coordinate maps the average Gaussian vote of the same history anchors back to cosine distance:
+Products use normalized 384-dimensional \texttt{all-MiniLM-L6-v2} embeddings of 13 text and categorical fields~\cite{reimers2019sbert,allminilm2021modelcard}. Over the most recent $n_u\leq50$ history embeddings, centroid similarity is $C(u,y)=\cos(n_u^{-1}\sum_i x_i,e_y)$. Let $c_T(y)$ be candidate $y$'s purchase count in the catalog window. Ranking uses max-scaled popularity $p_T(y)=c_T(y)/\max_{z\in\mathcal{C}_T}c_T(z)$, while the reachability coordinate is $P_T(y)=\log(1+c_T(y))/\log(1+\max_z c_T(z))$. These transforms induce the same candidate order. The density coordinate maps the average Gaussian vote of the same history anchors back to cosine distance:
 \begin{equation}
 D(u,y)=1-\sigma\sqrt{-2\log\!\left(\frac{1}{n_u}\sum_i
 e^{-(1-\cos(x_i,e_y))^2/(2\sigma^2)}\right)},
 \label{eq:density}
 \end{equation}
-Equation~\eqref{eq:density} uses $\sigma=0.25$. All ranking is over $\mathcal{C}_T$ and evaluated with \hitk and \ndcgk~\cite{jarvelin2002ndcg}.
+with $\sigma=0.25$. For dominance and its fusion guarantee, $C,D,P$ denote coordinates rounded to $10^{-6}$. All ranking is over $\mathcal{C}_T$ and evaluated with \hitk and \ndcgk~\cite{jarvelin2002ndcg}.
 
-The aggregate comparison includes popularity, MeanPool, kNN, KDE, and centroid-first Gaussian aggregation. Each semantic score $s_m$ is blended with popularity as $S_m=\alpha_m s_m+(1-\alpha_m)p_T$. We select $\alpha_m\in\{0.25,0.5,0.6,0.75,0.9\}$ by mean NDCG@10 on May and July, then freeze it. The primary September report excludes users appearing in either selection window, leaving 19,444 users. Paired 95\% confidence intervals are computed over users; for the three-seed representation probe, outcomes are first averaged per user across seeds and then bootstrapped.
-
-The aggregate ordering changes across windows. kNN+Pop leads Hit@10 in May (.0236) and July (.0198), while MeanPool+Pop is marginally higher on selection-disjoint September (.0158 versus .0155). The paired kNN--MeanPool differences are +0.423, +0.266, and $-0.026$ percentage points, respectively, and the September interval $[-0.180,0.129]$ is consistent with parity in the later window. All rows remain well above random ranking over 38--41K candidates, yet their absolute accuracy stays low. This unstable ordering motivates a target-level account of the low accuracy.
-
-\paragraph{Target reachability.}
-
-Let $\mathcal{J}=\{C,D,P\}$. A candidate $z$ dominates target $y$ when $j(u,z)\geq j(u,y)$ for every $j\in\mathcal{J}$, with at least one strict inequality. Let $d(y)$ be the number of dominators. For positive weights and strictly increasing $\phi_j$, define the score of any candidate $z$ as $F(u,z)=\sum_{j\in\mathcal{J}}w_j\phi_j(j(u,z))$. Then
-\begin{equation}
-d(y)\geq K\quad\Longrightarrow\quad \operatorname{rank}_{F}(y)>K.
-\label{eq:certificate}
-\end{equation}
-Every dominator scores above the target, which proves Eq.~\eqref{eq:certificate}. The count uses the same order primitive as skyline or Pareto-dominance queries~\cite{borzsonyi2001skyline}, but here it serves as an impossibility certificate for a declared scorer family. The certificate is exact for positive monotone additive fusion over $C,D,P$ and invariant to its weights and monotone recalibration. kNN, cross-coordinate nonlinearities, and additional evidence lie outside this family.
-
-\section{What Reachability Reveals}
-
-The blocked share counts targets with $d(y)\geq10$. Hit capture is the share of frozen kNN--popularity hits inside the reachable set; reachable miss is the miss rate within that set. We use kNN--popularity as an external ranking outcome because it does not share the certificate's additive form.
+The matched scorer throughout is $s(u,y)=0.5\max_i\cos(x_i,e_y)+0.5p_T(y)$, using the same last 50 history events. The primary September report excludes users appearing in the May/July checkpoint-selection cohorts, leaving 19,444 users. Paired 95\% confidence intervals are computed over users; representation-probe outcomes are averaged per user across seeds before bootstrapping.
 
 \begin{table}[!t]
 \centering
 \caption{Reachability decomposes frozen-geometry full-catalog outcomes at $K=10$. Blocked targets have at least ten dominators; hit capture is the share of external kNN--popularity hits inside the reachable set, and reachable miss is the miss rate within that set.}
 \label{tab:reachability}
-\small
+\tablebodyfont
 \setlength{\tabcolsep}{2.4pt}
 \renewcommand{\arraystretch}{1.08}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -149,88 +138,115 @@ Window & Users & Blocked & Hit capture & Reach. miss \\
 \end{tabular*}
 \end{table}
 
-\paragraph{Reachability separates two target populations.}
-Only 7.04--7.95\% of targets are reachable, yet this minority contains 97.92--99.38\% of observed hits (Table~\ref{tab:reachability}). Because kNN--popularity lies outside the certified family, this concentration is an empirical localization result. Reachability also exposes a distinct scoring problem: 74.33--81.80\% of reachable targets still miss. These targets retain scoring headroom, whereas blocked targets first require a different coordinate order, additional evidence, or interactions outside the certified family.
+Across all windows, full-catalog Hit@10 remains below .024. We examine the missed targets through their order relative to the rest of the catalog.
 
-For a blocked target, every one of its first ten dominators remains ahead after any positive reweighting or strictly monotone calibration of the declared coordinates. Recovery therefore requires a changed coordinate order, new evidence, or interactions outside the additive family. For a reachable target, fewer than ten joint dominators remove this particular obstruction while leaving ranking success open. Hit capture measures how well the certificate localizes empirical success; reachable miss measures the scoring problem that remains.
+\paragraph{Target reachability.}
+
+Let $\mathcal{J}=\{C,D,P\}$. A candidate $z$ dominates target $y$ when $j(u,z)\geq j(u,y)$ for every $j\in\mathcal{J}$, with at least one strict inequality. Let $d(y)$ be the number of dominators. For positive weights and strictly increasing $\phi_j$, define the score of any candidate $z$ as $F(u,z)=\sum_{j\in\mathcal{J}}w_j\phi_j(j(u,z))$. Then
+\begin{equation}
+d(y)\geq K\quad\Longrightarrow\quad \operatorname{rank}_{F}(y)>K.
+\label{eq:certificate}
+\end{equation}
+Every dominator scores above the target, which proves Eq.~\eqref{eq:certificate}. The count uses the same order primitive as skyline or Pareto-dominance queries~\cite{borzsonyi2001skyline}, but here it serves as an impossibility certificate for a declared scorer family. The certificate is exact for positive monotone additive fusion over $C,D,P$ and invariant to positive weight choice and strictly monotone recalibration. kNN, cross-coordinate nonlinearities, and additional evidence lie outside this family.
+
+\section{What Reachability Reveals}
+
+The blocked share counts targets with $d(y)\geq10$. Hit capture is the share of frozen kNN--popularity hits inside the reachable set; reachable miss is the miss rate within that set. We use kNN--popularity as an external ranking outcome because it does not share the certificate's additive form.
+
+\paragraph{Reachability separates two target populations.}
+Only 7.04--7.95\% of targets are reachable, yet this minority contains 97.92--99.38\% of observed hits (Table~\ref{tab:reachability}). The certificate therefore localizes successful retrieval even for the external kNN--popularity scorer. It also identifies a concentrated population of unresolved misses: 74.33--81.80\% of reachable targets are not retrieved.
 
 \paragraph{Reachable misses have a different score profile.}
-Within the reachable set, target popularity predicts kNN--popularity hits with AUC $0.939$--$0.944$ across the three windows. Centroid and density coordinates point in the opposite direction (AUC $0.315$--$0.361$): their medians are higher for reachable misses than for reachable hits. The misses are therefore semantically favorable targets with less popularity support under the matched scorer. Their scoring problem is how to use semantic fit without requiring the same popularity support.
+Within the reachable set, popularity distinguishes kNN--popularity hits from misses with AUC $0.939$--$0.944$ across the three windows (Table~\ref{tab:reachable-profile}). Centroid and density coordinates point in the opposite direction (AUC $0.315$--$0.361$): their medians are higher for reachable misses than for reachable hits. The misses are therefore semantically favorable targets with less popularity support under the same scorer.
 
-\paragraph{The pattern is stable across diagnostic choices.}
-Across windows, blocked rates are 97.91--98.40\% at $K=1$, 94.64--95.53\% at $K=5$, and 88.34--89.77\% at $K=20$. C/P, D/P, and C/D/P projections yield 92.06--94.22\% blocked at $K=10$, and their aligned monotone scorers satisfy the certificate throughout. The high blocked share thus persists across cutoffs and coordinate subsets.
+\paragraph{Reachability persists across diagnostic choices.}
+With the same reporting users and frozen embeddings, the blocked majority remains across cutoffs and coordinate subsets: rates span 88.34--98.40\% for $K\in\{1,5,20\}$ and 92.05--93.49\% across C/P, D/P, and C/D/P at $K=10$.
 
-Target construction and candidate timing preserve the pattern. On return days containing exactly one distinct item, blocked rates remain 93.90--94.30\%. An as-of-return purchase-event proxy retains 98.0--98.4\% of targets and yields 92.16--92.50\% blocked, showing that first appearance after the return event explains little of the observed blockage. The proxy remains purchase-event evidence rather than an inventory record.
-
-The obstruction spans both eligibility cohorts. Splitting users by whether they would remain eligible under the earlier $t<g_u$ boundary gives blocked rates of 92.26 versus 91.93\% in May, 92.65 versus 92.71\% in July, and 92.95 versus 92.98\% in selection-disjoint September. Exact target repeats account for only 0.380--0.442\% of cases, so the result overwhelmingly concerns non-repeat targets.
-
-\paragraph{Changing item geometry moves the boundary.}
-
-A learned item geometry provides a direct test of whether the certificate responds to changed candidate order. Three GRU4Rec-SBERT checkpoints project the rich embeddings into 128 dimensions. We hold the kNN--popularity scorer, candidate catalog, 50-event history limit, and popularity weight fixed. The checkpoints use in-batch contrastive training and were selected over SASRec-SBERT on user-disjoint May/July validation. September is selection-disjoint; intervals below use a paired user bootstrap after averaging each user's outcome across seeds.
-
-\begin{table}[!h]
+\begin{table}[!t]
 \centering
-\caption{Matched-scorer results by geometry. $\Delta$Hit and confidence intervals compare learned geometry with frozen geometry in the same window.}
+\caption{Matched-scorer results by geometry. $\Delta$Hit is reported in percentage points; confidence intervals cover the learned-minus-frozen differences within each window. Bold deltas have intervals excluding zero.}
 \label{tab:intervention}
-\small
+\tablebodyfont
 \setlength{\tabcolsep}{1.0pt}
 \renewcommand{\arraystretch}{1.03}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule
-Window & Geom. & Blocked & Hit@10 & $\Delta$Hit & 95\% CI \\
+Window & Geom. & Blocked & Hit@10 & $\Delta$Hit (pp) & 95\% CI \\
 \midrule
 2020-05 & Frozen & 92.05\% & .0208 & -- & -- \\
-        & Learned & 89.92\% & .0224 & $+.155$ & $[-.031,.327]$ \\
+        & Learned & 89.77\% & .0217 & $+.087$ & $[-.103,.257]$ \\
 2020-07 & Frozen & 92.68\% & .0173 & -- & -- \\
-        & Learned & 90.37\% & .0199 & $+.258$ & $[.101,.401]$ \\
+        & Learned & 90.01\% & .0199 & $\boldsymbol{+.260}$ & $[.096,.406]$ \\
 2020-09 & Frozen & 92.96\% & .0130 & -- & -- \\
-        & Learned & 90.76\% & .0195 & $+.657$ & $[.516,.801]$ \\
+        & Learned & 90.29\% & .0203 & $\boldsymbol{+.737}$ & $[.581,.885]$ \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-Learned geometry reduces the blocked share by 2.14--2.32 percentage points and improves matched NDCG@10 in every window. Hit@10 gains are reliable in July and selection-disjoint September; the May interval crosses zero (Table~\ref{tab:intervention}). The direct GRU sequence scores remain below frozen-rich kNN, so the useful change is the learned item order rather than the sequence ranker.
-
-The matched NDCG@10 changes are .0103 to .0120 in May, .0085 to .0105 in July, and .0066 to .0100 in September. Direct GRU Hit@10 is .0070, .0063, and .0054, below the corresponding frozen-rich kNN values .0208, .0173, and .0130. The learned geometry benefits neighborhood retrieval even though direct sequence scoring remains weak.
-
-The user-level response shows where the aggregate gains occur. Across nine window--seed pairs, reduction in log dominator count correlates with normalized rank improvement (Spearman $0.642$--$0.687$). Targets crossing below ten dominators gain 4.04--5.22 Hit@10 percentage points; targets remaining blocked change by only 0.000--0.024 points. Boundary movement and retrieval improvement therefore occur for the same target population.
-
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig2_reachability_response.pdf}
-\Description{Learned item geometry lowers the blocked-target share in May, July, and selection-disjoint September. Across three seeds, targets crossing below ten dominators gain about four to five Hit@10 percentage points, while targets remaining blocked change by at most 0.024 points.}
-\caption{Learned geometry lowers blockage (a); Hit@10 gains concentrate among targets crossing below ten dominators (b).}
+\Description{Learned geometry lowers the blocked share in all three windows. A four-way decomposition of overall Hit@10 change shows positive contributions from newly reachable targets in every window and the largest September contribution from targets remaining reachable.}
+\caption{Blocked share (a) and complete gain accounting (b). B/R denote blocked/reachable before and after learning. Each group's net hits are divided by all users, so contributions sum to Table~\ref{tab:intervention}'s $\Delta$Hit. Points average three seeds; bars are paired-user 95\% intervals.}
 \label{fig:response}
 \end{figure}
 
-Figure~\ref{fig:response} shows the window-level nuance: May lowers blockage without a reliable Hit@10 gain, whereas July and September improve on both axes.
+\paragraph{The obstruction spans the dormant-return population.}
+Users with purchases before the gap-start event and users whose usable history begins at that observed event have blocked rates of 91.93--92.98\%, differing by at most 0.33 percentage points within a window. Exact article-ID repeats account for only 0.380--0.442\% of targets. The dominant regime is therefore retrieval of different items from the later catalog, and the reachability pattern holds across both history compositions.
 
-The certificate records order rather than score scale. Popularity and the candidate catalog are fixed, while $d(y)$ depends only on the order induced by $C$ and $D$. Lower $d(y)$ therefore requires learned geometry to reverse semantic comparisons so that fewer candidates jointly dominate the target. Boundary transitions establish the representation effect; paired Hit@10 changes show whether the unchanged scorer converts it into retrieval.
+\begin{table}[!t]
+\centering
+\caption{Coordinate profile within reachable targets. AUC distinguishes external kNN--popularity hits from misses; values below $.5$ mean hits tend to have lower coordinate values. The last column gives popularity medians for hits/misses.}
+\label{tab:reachable-profile}
+\tablebodyfont
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Window & $C$ AUC & $D$ AUC & $P$ AUC & $P$ med. H/M \\
+\midrule
+2020-05 & .347 & .328 & .944 & .971/.832 \\
+2020-07 & .333 & .315 & .944 & .961/.843 \\
+2020-09 & .350 & .361 & .939 & .979/.880 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Reachability separates outcomes at equal popularity.}
+We group targets by exact catalog purchase count and retain strata containing both reachable and blocked targets, covering 37.4--43.8\% of users. Averaging within-stratum \hitk differences with overlap weights $n_Rn_B/(n_R+n_B)$, where $n_R,n_B$ are the group sizes, gives reachable targets a 3.67--5.92 percentage-point advantage (9,999 fixed-margin within-stratum permutations; two-sided $p<.001$ in each window). Grouping by exact target article instead gives a 4.39--7.23-point advantage on 19.8--24.0\% common support. Within these comparison populations, the outcome separation persists at matched popularity and even for the same target item.
+
+\paragraph{Changing item geometry moves the boundary.}
+
+A learned item geometry tests whether the certificate responds to a changed candidate order. Three GRU4Rec-SBERT checkpoints~\cite{hidasi2016gru4rec} (seeds 42--44) project frozen content embeddings into 128 dimensions. Training uses next-item prediction with in-batch cross-entropy on ordered May/July calibration histories through the gap-start event ($t\leq g_u$), retaining duplicates. Training and validation users are disjoint, return targets are unused, and September outcomes do not enter checkpoint selection. The fixed projections are then applied to the same inclusive evaluation histories. We hold the kNN--popularity scorer, catalog, and history limit fixed; September users are disjoint from both checkpoint-selection cohorts.
+
+Learned geometry reduces the blocked share by 2.28--2.67 percentage points, with paired intervals excluding zero in every window. It also improves matched NDCG@10 from .0103 to .0117 in May, .0085 to .0105 in July, and .0066 to .0107 in September. Hit@10 improves reliably in July and by $+.737$ points in selection-disjoint September (Table~\ref{tab:intervention}). The learned item order therefore expands target reachability and improves retrieval under the unchanged scorer.
+
+Figure~\ref{fig:response} accounts for all four blocked/reachable transitions. For each group, we divide gained minus lost hits by the full cohort size, then average across seeds. Newly reachable targets contribute $+.175$, $+.205$, and $+.201$ percentage points in May, July, and September. In September, targets remaining reachable contribute a further $+.542$ points; these are the two main positive contributions to the $+.737$-point gain in Table~\ref{tab:intervention}. Opening blocked targets supplies a stable gain across windows, while improved ranking among persistently reachable targets becomes the larger source of gain in September. Both routes arise under the same geometry intervention and fixed scorer.
+
+\paragraph{Most September gains occur within the reachable population.}
+In selection-disjoint September, newly reachable targets account for 4.12\% of users and gain 4.87 within-group Hit@10 points. Targets remaining reachable account for 5.59\% of users and gain 9.69 points. Multiplying each population share by its within-group change recovers contributions of $+.201$ and $+.542$ points to overall Hit@10. The transition accounting turns the aggregate gain into two measured effects: broader reach and better ranking within reach.
 
 \section{From Diagnosis to Model Choice}
 
 \paragraph{Interpreting model gains.}
-Reachability separates three outcomes. A Hit@10 gain with unchanged blocked share uses the existing coordinate order more effectively; a gain with lower blockage accompanies an order change; lower blockage without retrieval gain creates unused ranking opportunity. Blocked share, hit capture, and reachable miss rate distinguish these outcomes.
+The geometry intervention reduces blockage, yet most of its September \hitk gain comes from targets whose reachable label stays unchanged. Blocked share measures boundary movement; the four-way net-gain decomposition in Figure~\ref{fig:response} measures retrieval changes within each population. Reporting both distinguishes boundary opening from improved ranking among persistently reachable targets.
 
-To apply the diagnostic, declare the coordinates consumed by a monotone fusion, count each held-out target's dominators over the full candidate set, and cross-tab reachability with observed hits. Representation or evidence interventions can then be evaluated through boundary transitions and rank changes. This yields an exact family-specific obstruction and shows whether an improvement changes the order or exploits it better.
+For model comparison, declare the coordinates, count held-out targets' dominators over the full catalog, and record each target's reachability and hit status before and after the change. Compute gained-minus-lost hits for all four transitions using the full cohort as denominator. Holding coordinates fixed tests scoring; holding the scoring rule fixed, as here, tests item geometry. The controlled change defines what was altered, and the decomposition locates its retrieval benefit.
 
-\paragraph{Choosing an intervention.}
-The two populations point to different modeling work. The blocked majority requires item representations, evidence, or interactions that reverse candidate order. Reachable misses already clear that obstruction; their high semantic coordinates and weak popularity support motivate user-dependent fusion, calibration, or scoring objectives. A single error pool would hide this distinction.
+\paragraph{Locating remaining misses.}
+The learned geometry leaves 89.77--90.29\% of targets blocked. For the declared fusion family, these targets require a changed coordinate order or additional evidence. Within the reachable set, misses combine high semantic coordinates with weaker popularity support. These profiles identify where to evaluate scoring changes: on whether they recover less popular semantic matches, with gained and lost hits reported separately. The certificate supplies the partition; recovery remains an outcome to measure.
 
-The intervention also shows the scale of the remaining problem: after learning the item geometry, 89.92--90.76\% of targets remain blocked. Item order is a useful lever, while the remaining majority needs broader changes to candidate comparisons. The reachable minority instead provides the appropriate population for scoring objectives that exploit semantic fit with less popularity support.
-
-\paragraph{Evidence and scope.}
-The anonymous artifact includes split and ranking code, sanitized manifests, result summaries, reachability routines, and figure-source tables. With the public H\&M data and regenerated embeddings, these materials expose the protocol and numerical lineage of the results.
-
-The held-out target makes reachability an offline diagnostic, not a test-time router. Our evidence covers one public fashion purchase log and three overlapping windows; purchase-derived catalogs approximate rather than record user-time inventory. The fixed checkpoints isolate representation order, and the certificate covers positive monotone fusion of the measured coordinates. Matched retraining, nonlinear models, additional signals, and cross-domain transfer remain open directions.
+\paragraph{Scope.}
+We establish the diagnostic on one public fashion purchase log across three windows and a fixed-scorer geometry intervention. The coordinatewise computation extends to other declared evidence sets; their blocked shares and intervention responses require domain-specific evaluation.
 
 \section{Conclusion}
 
-Old histories produce two distinct outcomes in a new catalog. Some targets remain reachable and invite better scoring; most are already behind too many candidates in every measured coordinate. Target reachability identifies these populations before another model is tuned. Reporting it beside Hit@10 assigns the next intervention: change representation or evidence for blocked targets, and improve scoring for reachable misses. Learned geometry moves both the boundary and retrieval, connecting a model change to the targets that benefit.
+In dormant recommendation, target reachability separates evidence-order obstructions from misses below the dominance threshold. On \hm, the reachable minority contains almost all observed kNN--popularity hits, and the outcome separation persists within equal-popularity comparisons. September's learned-geometry gain comes from both newly reachable and persistently reachable targets, with the larger contribution from the latter. Reporting target reachability and complete transition accounting beside Hit@10 identifies both the remaining failure populations and the targets that benefit from a model improvement.
 
 \section*{Ethical Considerations}
-This study uses public, deidentified interaction data and does not attempt to infer identities. Purchase-derived candidate sets are retrospective proxies rather than inventory records. Popularity may reinforce exposure concentration if deployed directly; here it is used only for offline diagnosis.
+This study uses public, deidentified interaction data solely for aggregate offline analysis. Purchase-derived candidate sets approximate item availability. Popularity may reinforce exposure concentration in deployment; here it serves only as an offline diagnostic coordinate.
 
+\balance
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 

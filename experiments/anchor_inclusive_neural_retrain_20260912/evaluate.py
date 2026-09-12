@@ -20,8 +20,9 @@ SIGMA = 0.25
 ALPHA = 0.5
 EPSILON = 1e-10
 SCORE_QUANTIZATION = 1_000_000.0
-CHECKPOINT_SCHEMA = "kde_ecir_nb02_checkpoint.v1"
-TRAINING_RECEIPT_SCHEMA = "kde_ecir_nb02_training_receipt.v1"
+EXPERIMENT_ID = "AIGRU-02"
+CHECKPOINT_SCHEMA = "ohnc_aigru02_checkpoint.v1"
+TRAINING_RECEIPT_SCHEMA = "ohnc_aigru02_training_receipt.v1"
 EXPECTED_SEEDS = {42, 43, 44}
 
 
@@ -108,7 +109,7 @@ def validate_training_lineage(
         raise ValueError("unexpected checkpoint schema")
     if receipt.get("schema") != TRAINING_RECEIPT_SCHEMA:
         raise ValueError("unexpected training receipt schema")
-    if checkpoint.get("experiment_id") != "NB-02" or receipt.get("experiment_id") != "NB-02":
+    if checkpoint.get("experiment_id") != EXPERIMENT_ID or receipt.get("experiment_id") != EXPERIMENT_ID:
         raise ValueError("checkpoint or receipt belongs to another experiment")
     for field in ("model_family", "seed", "run_scope"):
         if checkpoint.get(field) != receipt.get(field):
@@ -379,13 +380,15 @@ def main() -> None:
         validate_training_lineage(
             checkpoint, receipt, embedding_manifest_sha256, model_py_sha256, full_requested
         )
-        if receipt.get("model_family") != "gru4rec-sbert" or receipt.get("run_scope") != "full":
-            raise ValueError("AIR-01 requires full GRU4Rec-SBERT checkpoints")
+        if receipt.get("model_family") != "gru4rec-sbert":
+            raise ValueError("AIGRU-02 requires GRU4Rec-SBERT checkpoints")
+        if full_requested and receipt.get("run_scope") != "full":
+            raise ValueError("full AIGRU-02 evaluation requires full training receipts")
         validated.append((receipt_path, receipt, checkpoint_path, checkpoint))
 
     observed_seeds = [int(checkpoint["seed"]) for _, _, _, checkpoint in validated]
     if len(observed_seeds) != len(set(observed_seeds)) or set(observed_seeds) != EXPECTED_SEEDS:
-        raise ValueError(f"AIR-01 requires exact seed set {sorted(EXPECTED_SEEDS)}")
+        raise ValueError(f"AIGRU-02 requires exact seed set {sorted(EXPECTED_SEEDS)}")
 
     for receipt_path, receipt, checkpoint_path, checkpoint in validated:
         model = model_module.build_model(checkpoint["model_family"], **checkpoint["model_config"])
@@ -409,7 +412,7 @@ def main() -> None:
             "checkpoint": str(checkpoint_path),
             "checkpoint_sha256": sha256_file(checkpoint_path),
             "selected_epoch": checkpoint["selected_epoch"],
-            "training_history_contract": "strict t<g_u calibration histories",
+            "training_history_contract": "ordered t<=g_u May/July calibration histories",
             "evaluation_history_contract": "last 50 ordered t<=g_u events",
             "windows": windows,
         }
@@ -422,7 +425,7 @@ def main() -> None:
         for row in seed_row["windows"].values():
             row["receipt"] = os.path.relpath(Path(row["receipt"]), summary_path.parent)
     payload = {
-        "schema": "hm_air01_fixed_gru_rebuild.v1",
+        "schema": "ohnc_aigru02_evaluation.v1",
         "run_scope": "full" if args.max_users is None and args.max_candidates is None else "smoke",
         "device": str(device),
         "manifest": str(manifest_path),
@@ -431,7 +434,7 @@ def main() -> None:
         "model_py_sha256": model_py_sha256,
         "score_comparison": "round to 1e-6, then score descending and catalog index ascending",
         "seeds": seeds,
-        "claim_boundary": "Fixed-checkpoint intervention replay only; a positive result authorizes but does not replace matched anchor-inclusive retraining.",
+        "claim_boundary": "Protocol-matched fixed-family representation intervention; conclusions remain conditional on this geometry, scorer, and dataset.",
         "september_used_for_model_or_checkpoint_selection": False,
     }
     atomic_json(summary_path, payload)

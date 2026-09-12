@@ -1,0 +1,27 @@
+{
+  "schema": "ohnc.reviewer.frozen_reachability.v1",
+  "history_boundary": "ordered mapped transaction events with t_dat <= g_u; duplicates retained",
+  "rank_cutoff": 10,
+  "windows": {
+    "2020-05": {"users": 18437, "catalog_items": 39260, "blocked_fraction": 0.9205402180398112, "hit_capture_fraction": 0.9791666666666666, "reachable_miss_fraction": 0.7433447098976109},
+    "2020-07": {"users": 27774, "catalog_items": 37834, "blocked_fraction": 0.9268380499747966, "hit_capture_fraction": 0.99375, "reachable_miss_fraction": 0.765255905511811},
+    "2020-09": {"users": 19444, "catalog_items": 40860, "scope": "selection_disjoint", "blocked_fraction": 0.9296441061509977, "hit_capture_fraction": 0.9880952380952381, "reachable_miss_fraction": 0.8179824561403509}
+  },
+  "reachable_coordinate_auc": {
+    "2020-05": {"centroid": 0.347, "density": 0.328, "popularity": 0.944, "popularity_median_hit": 0.971, "popularity_median_miss": 0.832},
+    "2020-07": {"centroid": 0.333, "density": 0.315, "popularity": 0.944, "popularity_median_hit": 0.961, "popularity_median_miss": 0.843},
+    "2020-09": {"centroid": 0.350, "density": 0.361, "popularity": 0.939, "popularity_median_hit": 0.979, "popularity_median_miss": 0.880}
+  },
+  "conditional_hit10_difference_pp": {
+    "2020-05": {"purchase_count": {"support_fraction": 0.4294624938981396, "weighted_difference_pp": 5.921408165779125, "permutation_p_two_sided": 0.0001}, "article_id": {"support_fraction": 0.2132125616965884, "weighted_difference_pp": 7.227018639867465, "permutation_p_two_sided": 0.0001}},
+    "2020-07": {"purchase_count": {"support_fraction": 0.4376755238712465, "weighted_difference_pp": 5.831452110426947, "permutation_p_two_sided": 0.0001}, "article_id": {"support_fraction": 0.23982861669187008, "weighted_difference_pp": 6.67015308874183, "permutation_p_two_sided": 0.0001}},
+    "2020-09": {"purchase_count": {"support_fraction": 0.37425426866899814, "weighted_difference_pp": 3.6669567874487496, "permutation_p_two_sided": 0.0001}, "article_id": {"support_fraction": 0.19800452581773298, "weighted_difference_pp": 4.38971635208182, "permutation_p_two_sided": 0.0001}}
+  },
+  "robustness_ranges": {
+    "blocked_fraction_across_k_1_5_20": [0.8834, 0.9840],
+    "blocked_fraction_across_coordinate_subsets_at_k10": [0.9205, 0.9349],
+    "blocked_fraction_across_history_compositions": [0.9193, 0.9298],
+    "maximum_within_window_history_composition_difference_pp": 0.33,
+    "exact_target_repeat_fraction": [0.00380, 0.00442]
+  }
+}

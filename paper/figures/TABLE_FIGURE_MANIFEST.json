@@ -1,6 +1,6 @@
 {
   "schema": "wsdm2027.short.figure_manifest.v1",
-  "date": "2026-08-14",
+  "date": "2026-09-12",
   "risk_profile": "final",
   "traceability_policy": "prospective_v1",
   "paper_facing": true,
@@ -9,24 +9,35 @@
       "id": "fig:reachability",
       "path": "figures/fig1_target_reachability.png",
       "paper_role": "scientific_overview",
-      "reader_takeaway": "History and catalog evidence form three candidate coordinates; a full-catalog dominance count certifies when monotone fusion cannot place the target in top-K.",
-      "source": "figures/ai_generated/fig1_image2_brief.md and figures/ai_generated/review_log.json",
-      "sha256": "c1ceea0bb5ec906dff716f25fb0b412ab553658aed0955106f8e2b49f97969a6"
+      "reader_takeaway": "Steps 1-4 define the certificate; step 5 shows the blocked majority and hit-bearing reachable minority in one visual sequence.",
+      "step_5": {
+        "path": "figures/fig1_population_panel.pdf",
+        "sha256": "f947a0f4d712178d33d9f6ab72f5c778b92f5a4a6519b29455f97e308808ab40",
+        "editable_source": "figures/generate_population_panel.py",
+        "source_data": "figures/source_data/fig1_population_partition.csv",
+        "manifest": "figures/FIG1_PANEL_MANIFEST.json",
+        "delivery_gate": "figures/FIG1_PANEL_DELIVERY.json",
+        "backend_used": "python-matplotlib"
+      },
+      "source": "figures/ai_generated/fig1_image2_brief.md and figures/ai_generated/review_log.json; scoped centroid-label correction in .aris/submission_fixes_20260912/REVISION_SCOPE.md",
+      "sha256": "b09399068fae1b1bcf8cc39fea37b1e340296a13c77c76a6fd7ded0694f685a7",
+      "scoped_recheck": ".aris/submission_fixes_20260912/ISSUE3_RECHECK.json",
+      "revision": "Malformed centroid expression replaced by C(u,z); full definition retained in body. Other schematic semantics visually rechecked; raster pixels are not unchanged."
     },
     {
       "id": "fig:response",
       "path": "figures/fig2_reachability_response.pdf",
       "paper_role": "mechanism_response",
-      "reader_takeaway": "Learned geometry reduces blocked share, and Hit gains concentrate among targets crossing the reachability boundary.",
-      "source": "figures/source_data/fig2_target_reachability_intervention.csv and figures/source_data/fig2_reachability_response.csv",
-      "design_reference": "figures/ai_generated/fig2_image2_brief.md; Image 2 drafts are retained as rejected numeric QA artifacts, not paper evidence.",
-      "sha256": "c3455e2fffb9253c119d2f312ef3d5bd91b87af2170e6d6043b9af4ce196221a"
+      "reader_takeaway": "Learned geometry reduces blocked share. Complete transition accounting locates gains in newly reachable and persistently reachable targets, with the latter providing most September net gain.",
+      "source": "figures/source_data/fig2_target_reachability_intervention.csv and figures/source_data/fig2_transition_contributions.csv",
+      "design_reference": "2026-09-05 deterministic four-way gain-accounting redesign; earlier Image 2 drafts and two-group source CSV are historical only.",
+      "sha256": "dc66da754eaccc2e5fb4b835cfdb08fddd7eac2a29b620890caddfd340165dc5"
     }
   ],
   "generator": {
     "path": "figures/generate_short_figures.py",
-    "scope": "Figure 2 only; Figure 1 is an Image 2 conceptual illustration with retained prompt and review lineage.",
-    "sha256": "d90548c23b91046b39bb038765d1bec1238b814107055bf1ce691e7a3969e00a"
+    "scope": "Figure 2 only; Figure 1 steps 1-4 retain Image 2 lineage. Step 5 uses generate_population_panel.py.",
+    "sha256": "b1e04816350d6f2a6671a57c7345f6d25e3efe89c721273286981b0131dbe6d6"
   },
   "source_visual_plan": [
     "figures/ai_generated/fig1_image2_brief.md",
@@ -34,5 +45,17 @@
     "figures/ai_generated/review_log.json",
     "figures/ai_generated/verify.json"
   ],
-  "source_visual_plan_reason": "Figure 1 uses Image 2 for conceptual composition; Figure 2 remains data-bound and deterministic."
+  "source_visual_plan_reason": "Figure 1 steps 1-4 retain their scientific content with a corrected centroid label; step 5 follows source_visual_plan.json and PLOT_AGGREGATION_PLAN.json. Figure 2 is regenerated from the protocol-matched three-seed source tables.",
+  "figure_deck_narrative": {
+    "schema": "axiomdesk.figure_deck_narrative.v1",
+    "reader_path": "Certificate construction, observed population partition, then geometry-response accounting",
+    "claim_coverage": [
+      "S-C01",
+      "S-C03",
+      "S-C04"
+    ],
+    "redundancy": "Figure 1 step 5 visualizes Table 1 counts for fast reading; Figure 2 explains geometry-intervention gains",
+    "missing_figure_risks": "No scoring-control result admitted to the manuscript or figures without explicit user approval",
+    "final_decision": "Figure 1 retains its audited continuous five-step design. Figure 2 now reports protocol-matched blockage and four-way gain accounting; final rendered recheck is recorded under .aris/final_freeze_20260912/."
+  }
 }
