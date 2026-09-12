@@ -15,8 +15,8 @@ For positive monotone fusion over centroid similarity, anchor-density
 similarity, and popularity, the paper gives an exact coordinatewise dominance
 certificate. Across three full-catalog H&M windows, 92.05--92.96% of targets
 are blocked, while the reachable minority contains 97.92--99.38% of observed
-kNN--popularity hits. Within exactly matched returns, blockage after
->=365-day gaps exceeds that after 1--30-day gaps by 10.20--14.80 percentage
+kNN--popularity hits. Within exactly matched returns, blockage after gaps of
+at least 365 days exceeds that after 1--30-day gaps by 10.20--14.80 percentage
 points; matched coverage is 19.47--25.83% of dormant users.
 Protocol-matched learned geometry lowers blockage by
 2.28--2.67 percentage points. In selection-disjoint September, it improves

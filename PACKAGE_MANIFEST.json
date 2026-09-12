@@ -7,9 +7,9 @@
       "sha256": "90ec874722979cf38b7e22aef53aaeb730abf2cb0990a125a22a5dcf190e4d93"
     },
     {
-      "bytes": 2805,
+      "bytes": 2816,
       "path": "README.md",
-      "sha256": "e0a09636dc3fe25201bd0db58e63a325b90cb81c34a2f747f5ec49d826c3db34"
+      "sha256": "7e19eb44b4a552703a11258d7cd17955e4dcaece0614acbfc1fac494d8fc7e08"
     },
     {
       "bytes": 909,
@@ -267,7 +267,7 @@
       "sha256": "10ef57e6a385ddc181eed06e9ee33f31ab1426a01e8d99728e273aa7478f1a4d"
     }
   ],
-  "generated_at": "2026-09-12T12:32:03Z",
+  "generated_at": "2026-09-12T12:36:50Z",
   "package_dir": ".",
   "package_name": "old-histories-new-catalogs",
   "source": ".",

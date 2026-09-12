@@ -14,7 +14,7 @@
         "test_*.py"
       ],
       "returncode": 0,
-      "output": "{\"phase\": \"air01_frozen\", \"window\": \"test\", \"users\": 4, \"total\": 4, \"elapsed_s\": 0.14}\n{\"phase\": \"air01_frozen\", \"window\": \"test\", \"users\": 4, \"total\": 4, \"elapsed_s\": 0.01}\n......\n----------------------------------------------------------------------\nRan 6 tests in 0.223s\n\nOK\n"
+      "output": "{\"phase\": \"air01_frozen\", \"window\": \"test\", \"users\": 4, \"total\": 4, \"elapsed_s\": 0.05}\n{\"phase\": \"air01_frozen\", \"window\": \"test\", \"users\": 4, \"total\": 4, \"elapsed_s\": 0.01}\n......\n----------------------------------------------------------------------\nRan 6 tests in 0.089s\n\nOK\n"
     },
     {
       "argv": [
@@ -27,7 +27,7 @@
         "test_*.py"
       ],
       "returncode": 0,
-      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.021s\n\nOK\n"
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.019s\n\nOK\n"
     },
     {
       "argv": [
@@ -40,7 +40,7 @@
         "test_*.py"
       ],
       "returncode": 0,
-      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.008s\n\nOK\n"
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.007s\n\nOK\n"
     },
     {
       "argv": [
