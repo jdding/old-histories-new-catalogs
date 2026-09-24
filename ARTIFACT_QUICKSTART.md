@@ -19,20 +19,23 @@ Run the synthetic test suites and aggregate check from the repository root:
 python3 -m unittest discover experiments/anchor_inclusive_rebuild -p 'test_*.py'
 python3 -m unittest discover experiments/anchor_inclusive_neural_retrain_20260912 -p 'test_*.py'
 python3 -m unittest discover experiments/matched_dormancy -p 'test_*.py'
+python3 -m unittest discover experiments/review_robustness_20260923 -p 'test_*.py'
 python3 experiments/matched_dormancy/check_summary.py
 ```
 
-Expected result: the suites finish with `OK` (15 tests total); the summary
+Expected result: the suites finish with `OK`; the summary
 check reports nine passing matched comparisons and intervals. On a CPU laptop, the combined
 runtime is typically under one minute.
 
-Regenerate the aggregate population panel and Figure 2 from their paper-facing
-source tables:
+Regenerate Figure 2 from its paper-facing source tables:
 
 ```bash
-MPLBACKEND=Agg python3 paper/figures/generate_population_panel.py
 MPLBACKEND=Agg python3 paper/figures/generate_short_figures.py
 ```
+
+Figure 1 is the verified raster included with the manuscript. Its plotted
+counts and hit-capture denominators are available in the frozen summary and
+`paper/figures/source_data/`; no source-level regeneration is claimed.
 
 Compile the anonymous paper:
 
@@ -54,8 +57,12 @@ continue on page 5.
   supports Table 2, Figure 2, and the learned-geometry discussion.
 - `experiments/matched_dormancy/matched_summary.json` supports the matched
   long-gap/short-gap paragraph, including coverage and conditional uncertainty.
+- `experiments/review_robustness_20260923/results/within_family_summary.json`
+  supports the within-family zero-blocked-hit check.
+- `experiments/review_robustness_20260923/results/analysis.json` and the two
+  arm summaries support the fixed September bandwidth, scorer, and encoder checks.
 - `paper/figures/source_data/` contains the exact rows consumed by the two
-  deterministic figure generators.
+  Figure 2 generator and the aggregate partition values shown in Figure 1.
 - `paper/CLAIM_SOURCE_LEDGER.json` maps manuscript claims to these public
   reviewer files.
 

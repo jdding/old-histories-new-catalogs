@@ -10,6 +10,35 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error \
 The source uses the ACM `sigconf,anonymous,review` format. The included PDF is
 the compiled anonymous manuscript.
 
+## Fixed Diagnostic Checks
+
+Equal CDP fusion has Hit@10 .019580/.018110/.016869 in May/July/September.
+All five fixed positive CDP weight settings have zero blocked hits. The
+certificate extends to every fusion strictly increasing in each coordinate;
+merely nondecreasing functions can tie dominators and depend on tie-breaking.
+The external scorer uses a maximum history-item similarity absent from CDP.
+
+September sensitivity uses the same 19,444 users, 40,860 candidates, targets,
+inclusive duplicate-retaining last-50 histories, and score/tie conventions.
+The second external scorer replaces maximum cosine with the mean of the top
+min(3, history length) history-item cosine similarities, keeping weights .5/.5.
+
+| Encoder | Sigma | Blocked | Max-sim hit capture | Top3 hit capture |
+| --- | ---: | ---: | ---: | ---: |
+| MiniLM | .125 | 91.20% | 100.00% | 100.00% |
+| MiniLM | .25 | 92.96% | 98.81% | 99.59% |
+| MiniLM | .5 | 93.30% | 98.81% | 99.59% |
+| BGE-small-en-v1.5 | .25 | 93.33% | 99.16% | 99.58% |
+
+Overall Hit@10 for max-sim/top3 is .012960/.012395 with MiniLM and
+.012292/.012137 with BGE. These are fixed robustness checks, not scorer or
+encoder selection. BGE uses the exact same 13-field text serialization,
+384-dimensional normalized vectors, no prefix, and a 512-token maximum.
+Its pinned revision is `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`.
+Between encoders, 332 targets become reachable and 403 become blocked;
+965 remain reachable and 17,744 remain blocked. The population-level pattern
+persists, while reachable membership is representation-specific.
+
 ## Matched Experiment
 
 - Task: first raw source-row purchase on a return day after a gap of at
@@ -23,11 +52,11 @@ the compiled anonymous manuscript.
 - Evaluation users: 18,437 / 27,774 / 19,444. September excludes all users
   appearing in either May/July checkpoint-selection cohort.
 - Item input: normalized 384-dimensional MiniLM embeddings of 13 product
-  text/categorical fields. Frozen centroid and anchor-density coordinates
+  text/categorical fields. Frozen centroid and density coordinates
   use these embeddings; density bandwidth is 0.25.
 - External matched scorer in Tables 1--3 and Figure 2:
   `0.5 * max_history_cosine + 0.5 * count / max_catalog_count`.
-  This is one-nearest-anchor similarity, not a tuned blend or the GRU user
+  This is maximum similarity to a past item, not a tuned blend or the GRU user
   score. Popularity, candidate catalogs, and history limits stay fixed when
   item geometry changes. The certificate uses log-scaled purchase count;
   it induces the same popularity order.

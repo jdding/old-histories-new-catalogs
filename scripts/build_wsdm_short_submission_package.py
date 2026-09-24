@@ -16,8 +16,7 @@ FILES = [
     "wsdm2027_target_reachability_short.tex",
     "wsdm2027_target_reachability_short.pdf",
     "references.bib",
-    "figures/fig1_target_reachability.png",
-    "figures/fig1_population_panel.pdf",
+    "figures/OHNC_WSDM2027_Fig1_20260924_density.png",
     "figures/fig2_reachability_response.pdf",
     "SUBMISSION_README.md",
 ]

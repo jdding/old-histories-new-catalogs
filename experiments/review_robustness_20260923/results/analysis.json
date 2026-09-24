@@ -1,0 +1,166 @@
+{
+  "minilm_summary_sha256": "625ea71f596a5f7a8f174ae5c59e3b2b37a97aa903545620e348bf0131a11169",
+  "arms": [
+    {
+      "sigma": 0.125,
+      "scorer": "max_anchor_pop",
+      "n": 19444,
+      "blocked": 17733,
+      "blocked_share": 0.9120037029417816,
+      "hit10": 0.012960296235342523,
+      "ndcg10": 0.006626698538381059,
+      "hits": 252,
+      "blocked_hits": 0,
+      "hit_capture": 1.0,
+      "reachable_hit10": 0.1472822910578609,
+      "blocked_hit10": 0.0,
+      "reachable_miss": 0.852717708942139
+    },
+    {
+      "sigma": 0.125,
+      "scorer": "top3_anchor_pop",
+      "n": 19444,
+      "blocked": 17733,
+      "blocked_share": 0.9120037029417816,
+      "hit10": 0.012394569018720427,
+      "ndcg10": 0.006333874594319404,
+      "hits": 241,
+      "blocked_hits": 0,
+      "hit_capture": 1.0,
+      "reachable_hit10": 0.14085330216247807,
+      "blocked_hit10": 0.0,
+      "reachable_miss": 0.859146697837522
+    },
+    {
+      "sigma": 0.25,
+      "scorer": "max_anchor_pop",
+      "n": 19444,
+      "blocked": 18076,
+      "blocked_share": 0.9296441061509977,
+      "hit10": 0.012960296235342523,
+      "ndcg10": 0.006626698538381059,
+      "hits": 252,
+      "blocked_hits": 3,
+      "hit_capture": 0.9880952380952381,
+      "reachable_hit10": 0.18201754385964913,
+      "blocked_hit10": 0.00016596592166408496,
+      "reachable_miss": 0.8179824561403509
+    },
+    {
+      "sigma": 0.25,
+      "scorer": "top3_anchor_pop",
+      "n": 19444,
+      "blocked": 18076,
+      "blocked_share": 0.9296441061509977,
+      "hit10": 0.012394569018720427,
+      "ndcg10": 0.006333874594319404,
+      "hits": 241,
+      "blocked_hits": 1,
+      "hit_capture": 0.995850622406639,
+      "reachable_hit10": 0.17543859649122806,
+      "blocked_hit10": 5.532197388802833e-05,
+      "reachable_miss": 0.8245614035087719
+    },
+    {
+      "sigma": 0.5,
+      "scorer": "max_anchor_pop",
+      "n": 19444,
+      "blocked": 18142,
+      "blocked_share": 0.9330384694507303,
+      "hit10": 0.012960296235342523,
+      "ndcg10": 0.006626698538381059,
+      "hits": 252,
+      "blocked_hits": 3,
+      "hit_capture": 0.9880952380952381,
+      "reachable_hit10": 0.1912442396313364,
+      "blocked_hit10": 0.00016536214309337448,
+      "reachable_miss": 0.8087557603686636
+    },
+    {
+      "sigma": 0.5,
+      "scorer": "top3_anchor_pop",
+      "n": 19444,
+      "blocked": 18142,
+      "blocked_share": 0.9330384694507303,
+      "hit10": 0.012394569018720427,
+      "ndcg10": 0.006333874594319404,
+      "hits": 241,
+      "blocked_hits": 1,
+      "hit_capture": 0.995850622406639,
+      "reachable_hit10": 0.18433179723502305,
+      "blocked_hit10": 5.5120714364458166e-05,
+      "reachable_miss": 0.815668202764977
+    }
+  ],
+  "paired": {
+    "0.125": {
+      "n": 19444,
+      "label_agreement": 0.9819481588150586,
+      "reachable_jaccard": 0.79533527696793,
+      "B_to_B": 17729,
+      "B_to_R": 347,
+      "R_to_B": 4,
+      "R_to_R": 1364
+    },
+    "0.25": {
+      "n": 19444,
+      "label_agreement": 1.0,
+      "reachable_jaccard": 1.0,
+      "B_to_B": 18076,
+      "B_to_R": 0,
+      "R_to_B": 0,
+      "R_to_R": 1368
+    },
+    "0.5": {
+      "n": 19444,
+      "label_agreement": 0.9940341493519852,
+      "reachable_jaccard": 0.9167264895908112,
+      "B_to_B": 18051,
+      "B_to_R": 25,
+      "R_to_B": 91,
+      "R_to_R": 1277
+    },
+    "bge": {
+      "n": 19444,
+      "label_agreement": 0.962199135980251,
+      "reachable_jaccard": 0.5676470588235294,
+      "B_to_B": 17744,
+      "B_to_R": 332,
+      "R_to_B": 403,
+      "R_to_R": 965
+    }
+  },
+  "bge_summary_sha256": "5557a5c12599004ef01bdd6a1ae17fb374c9b412f9cf0485133b9adeb7ff032f",
+  "bge_arms": [
+    {
+      "sigma": 0.25,
+      "scorer": "max_anchor_pop",
+      "n": 19444,
+      "blocked": 18147,
+      "blocked_share": 0.9332956181855585,
+      "hit10": 0.012291709524789139,
+      "ndcg10": 0.006192477039559163,
+      "hits": 239,
+      "blocked_hits": 2,
+      "hit_capture": 0.9916317991631799,
+      "reachable_hit10": 0.18272937548188126,
+      "blocked_hit10": 0.00011021105416873313,
+      "reachable_miss": 0.8172706245181187
+    },
+    {
+      "sigma": 0.25,
+      "scorer": "top3_anchor_pop",
+      "n": 19444,
+      "blocked": 18147,
+      "blocked_share": 0.9332956181855585,
+      "hit10": 0.012137420283892203,
+      "ndcg10": 0.006047675791689658,
+      "hits": 236,
+      "blocked_hits": 1,
+      "hit_capture": 0.9957627118644068,
+      "reachable_hit10": 0.18118735543562067,
+      "blocked_hit10": 5.5105527084366565e-05,
+      "reachable_miss": 0.8188126445643793
+    }
+  ]
+}
