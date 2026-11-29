@@ -1,0 +1,124 @@
+{
+  "schema": "ohnc.popularity_dominance_diagnosis.v1",
+  "status": "INTERNAL_DIAGNOSIS_ONLY",
+  "mode": "full",
+  "window": "2020-09",
+  "protocol": "completed-window",
+  "K": 10,
+  "sigma": 0.25,
+  "quantization": 1e-06,
+  "epsilon_primary": 0.001,
+  "batch_size": 16,
+  "chunk_size": 2048,
+  "profile": {
+    "users": 19444,
+    "blocked_users": 18076,
+    "blocked_percent": 92.96441061509977,
+    "dominator_pairs_on_blocked": 34386235,
+    "strict_patterns": {
+      "C": {
+        "pairs": 2,
+        "pair_fraction": 5.816280846100191e-08
+      },
+      "D": {
+        "pairs": 1,
+        "pair_fraction": 2.9081404230500956e-08
+      },
+      "CD": {
+        "pairs": 369842,
+        "pair_fraction": 0.010755524703416935
+      },
+      "P": {
+        "pairs": 553,
+        "pair_fraction": 1.6082016539467027e-05
+      },
+      "CP": {
+        "pairs": 160,
+        "pair_fraction": 4.653024676880153e-06
+      },
+      "DP": {
+        "pairs": 109,
+        "pair_fraction": 3.169873061124604e-06
+      },
+      "CDP": {
+        "pairs": 34015568,
+        "pair_fraction": 0.9892204831380929
+      }
+    },
+    "near_p_advantage": [
+      {
+        "epsilon": 0.0,
+        "interpretation": "exact P-only",
+        "pairs_on_blocked": 553,
+        "pair_fraction_on_blocked": 1.6082016539467027e-05,
+        "mean_per_blocked_target_fraction": 0.0001072948886170303,
+        "blocked_targets_with_any": 466,
+        "blocked_target_fraction_with_any": 0.0257800398318212,
+        "blocked_targets_with_at_least_K": 0,
+        "blocked_target_fraction_with_at_least_K": 0.0,
+        "blocked_targets_below_K_after_removing_these_pairs": 0,
+        "blocked_target_fraction_below_K_after_removal": 0.0
+      },
+      {
+        "epsilon": 0.0001,
+        "interpretation": "P-strict dominators with small nonnegative C/D advantages",
+        "pairs_on_blocked": 4685,
+        "pair_fraction_on_blocked": 0.00013624637881989697,
+        "mean_per_blocked_target_fraction": 0.00030449138123006417,
+        "blocked_targets_with_any": 1977,
+        "blocked_target_fraction_with_any": 0.10937154237663199,
+        "blocked_targets_with_at_least_K": 48,
+        "blocked_target_fraction_with_at_least_K": 0.0026554547466253594,
+        "blocked_targets_below_K_after_removing_these_pairs": 0,
+        "blocked_target_fraction_below_K_after_removal": 0.0
+      },
+      {
+        "epsilon": 0.001,
+        "interpretation": "P-strict dominators with small nonnegative C/D advantages",
+        "pairs_on_blocked": 60809,
+        "pair_fraction_on_blocked": 0.0017684111098525326,
+        "mean_per_blocked_target_fraction": 0.003298780475908151,
+        "blocked_targets_with_any": 9012,
+        "blocked_target_fraction_with_any": 0.49856162867891124,
+        "blocked_targets_with_at_least_K": 1543,
+        "blocked_target_fraction_with_at_least_K": 0.0853618057092277,
+        "blocked_targets_below_K_after_removing_these_pairs": 5,
+        "blocked_target_fraction_below_K_after_removal": 0.0002766098694401416
+      },
+      {
+        "epsilon": 0.01,
+        "interpretation": "P-strict dominators with small nonnegative C/D advantages",
+        "pairs_on_blocked": 1642484,
+        "pair_fraction_on_blocked": 0.04776574114613013,
+        "mean_per_blocked_target_fraction": 0.08421863320388381,
+        "blocked_targets_with_any": 17359,
+        "blocked_target_fraction_with_any": 0.9603341447222837,
+        "blocked_targets_with_at_least_K": 13490,
+        "blocked_target_fraction_with_at_least_K": 0.7462934277495021,
+        "blocked_targets_below_K_after_removing_these_pairs": 140,
+        "blocked_target_fraction_below_K_after_removal": 0.007745076344323965
+      }
+    ]
+  },
+  "baseline_count_mismatches": 7,
+  "baseline_blocked_label_mismatches": 0,
+  "elapsed_seconds": 189.2886932035908,
+  "source_hashes": {
+    "manifest": "bd2f9933e4ca8fb40c33a88f2307991970cd4d95b45eb23ee1e3b62376e26537",
+    "bundle": "d76cc40600e72dc111e25267afb530aeb58cf31d493e37f9614bb6f6938ea297",
+    "embeddings": "be2835e3491b207e6b01da479118069d5678bda382fca31027a910294612da42",
+    "reference": "ba153205002bbb96185e692f7d18652f0ed69f180212ee5f61ad48e14b6e6c60",
+    "diagnose": "60f3f6810ae7a30e4dba211f6f8791b1c077365c3deadd4a8d39794545d21446",
+    "frozen_helper": "5d23adcd00822bdb5a6089054b6922d6336f640b0f1d1c0591901f2a099cd6ce",
+    "popularity_helper": "bd08c332b9fe0f24e33f5ccf63f27bc12735a28759210360f00e14c89594f9ff",
+    "neural_eval_dependency": "fc5306b535888fe4f94c769d6ce22cd782a8880f0d937cd6c71bda9d9fbf0212"
+  },
+  "environment": {
+    "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+    "torch": "2.2.1",
+    "numpy": "1.26.3",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "scope": "Observed frozen September cohort. Fractions describe dominator pairs or blocked targets, not causal popularity effects. Removing specified pairs is certificate accounting, not a new scorer or a no-P ablation. Manuscript admission deferred.",
+  "per_target_sha256": "ef3ff9efe9e05d422ba05a0ba2d9724c6cdb7833db73fedc646afe9693103620"
+}

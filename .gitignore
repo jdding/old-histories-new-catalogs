@@ -11,3 +11,12 @@ __pycache__/
 *.synctex.gz
 .DS_Store
 ._*
+
+.venv/
+outputs/
+transactions_train.csv
+articles.csv
+*.npy
+*.npz
+*.pkl
+*.pt

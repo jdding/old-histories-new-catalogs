@@ -1,18 +1,43 @@
-# Protocol-Matched Geometry Intervention
+# Learning the item representation
 
-The active intervention trains three GRU4Rec-SBERT projections on ordered,
-duplicate-retaining May/July histories through each user's gap-start event
-(`t <= g_u`). Return targets and September outcomes are not used for training
-or checkpoint selection. The fixed item projections are evaluated with the
-same full-catalog kNN--popularity scorer as the frozen geometry.
+The GRU4Rec training objective learns one 384-to-128 projection shared by history and candidate items. Training and checkpoint selection use May/July histories through each user's gap-start event. The learned item vectors are then used by both scoring rules. September reporting excludes every May/July user.
 
-Core files:
+## From rebuilt H&M inputs
 
-- `prepare_sequences.py`: user-disjoint calibration sequences.
-- `model.py` and `train.py`: shared 384-to-128 item projection and training.
-- `evaluate.py`: full-catalog frozen-scorer evaluation.
-- `analyze.py`: paired metrics, confidence intervals, and admission checks.
-- `analyze_transitions.py`: complete B/R transition accounting.
-- `results/paper_results.json`: compact paper-facing three-seed results.
+Run the frozen steps in the [reproduction guide](../../ARTIFACT_QUICKSTART.md) first. Use the same virtual environment, the prepared cohort, and the embeddings from that run.
 
-The retained aggregate summary excludes user-level arrays and checkpoints.
+```sh
+out=outputs/hm
+nn=experiments/anchor_inclusive_neural_retrain_20260912
+python "$nn/prepare_sequences.py" --air-manifest "$out/prepared/manifest.json" \
+    --output-npz "$out/training/sequences.npz" --output-json "$out/training/manifest.json"
+python "$nn/make_validation_candidates.py" --rebuilt-inputs \
+    --prepared-npz "$out/training/sequences.npz" --prepared-manifest "$out/training/manifest.json" \
+    --output-npz "$out/training/validation_candidates.npz" --output-json "$out/training/validation_candidates.json"
+for seed in 42 43 44; do
+    python "$nn/train.py" --rebuilt-inputs --model-family gru4rec-sbert --seed "$seed" \
+        --prepared-npz "$out/training/sequences.npz" --prepared-manifest "$out/training/manifest.json" \
+        --embeddings "$out/embeddings.npy" --embedding-manifest "$out/embeddings.json" \
+        --validation-candidates "$out/training/validation_candidates.npz" --output-dir "$out/train/seed$seed" || exit 1
+done
+python "$nn/evaluate.py" --manifest "$out/prepared/manifest.json" --embeddings "$out/embeddings.npy" \
+    --embedding-manifest "$out/embeddings.json" --model-py "$nn/model.py" \
+    --training-receipt "$out/train/seed42/gru4rec_sbert_seed42.json" \
+    --training-receipt "$out/train/seed43/gru4rec_sbert_seed43.json" \
+    --training-receipt "$out/train/seed44/gru4rec_sbert_seed44.json" \
+    --output-dir "$out/learned" --summary "$out/learned/learned_summary.json"
+python "$nn/analyze.py" --frozen-summary "$out/frozen_summary.json" \
+    --learned-summary "$out/learned/learned_summary.json" --output "$out/geometry.json"
+```
+
+The rebuilt-input check verifies the user split, the numerical contents of the training and validation sequences, and the ordered article texts before training. The checkpoint records the actual embedding and input hashes for this run. The original input checks remain available for replay with the archived files. Training uses 86,117 examples from 28,518 users and validates on 9,704 examples from 3,195 users. Every validation target has 1,000 fixed negatives.
+
+## September gains by scorer
+
+On a CUDA machine, use the frozen receipts, learned checkpoints and purchase prefixes from the commands above.
+
+```sh
+python experiments/temporal_scoring/replay_gains.py --run-dir outputs/hm
+```
+
+This runs the archived evaluators for kNN–popularity and equal fusion, checks each completed-window result against the corresponding reference ranking, and writes the paired analysis to `outputs/hm/time_results/analysis.json`. The September contributions are under `learned_september.window`. Training or text encoding on different hardware can change individual ranks. The [published fixed-checkpoint analysis](../temporal_scoring/results/analysis_complete.json) retains the original per-seed counts and intervals.

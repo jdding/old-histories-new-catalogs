@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
@@ -49,13 +50,15 @@ def bootstrap_auc(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project", default=str(Path(__file__).resolve().parents[2]))
+    parser.add_argument("--receipts", type=Path, help="Directory containing the three frozen_YYYY-MM.npz files")
+    parser.add_argument("--counts-csv", type=Path, help="Export aggregate hit/miss comparisons for Table 3")
     parser.add_argument("--output", required=True)
     parser.add_argument("--bootstrap-resamples", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=20260814)
     args = parser.parse_args()
 
     project = Path(args.project).resolve()
-    root = (
+    root = args.receipts or (
         project
         / "experiments/anchor_inclusive_rebuild/results/remote_20260813/results/frozen"
     )
@@ -73,6 +76,7 @@ def main() -> None:
         "windows": {},
     }
     rng = np.random.default_rng(args.seed)
+    pair_counts = []
     for window in WINDOWS:
         with np.load(root / f"frozen_{window}.npz", allow_pickle=False) as bundle:
             user_ids = bundle["user_ids"].astype(str)
@@ -100,6 +104,13 @@ def main() -> None:
                     scores, labels, rng, args.bootstrap_resamples
                 ),
             }
+            if args.counts_csv:
+                hits = scores[labels == 1]
+                misses = np.sort(scores[labels == 0])
+                lower = np.searchsorted(misses, hits, side="left")
+                upper = np.searchsorted(misses, hits, side="right")
+                pair_counts.append((window, name, len(hits), len(misses), int(lower.sum()),
+                                    int((upper - lower).sum()), np.median(hits), np.median(misses)))
         report["windows"][window] = {
             "scope": "selection_disjoint" if window == "2020-09" else "full",
             "reachable_n": int(reachable.sum()),
@@ -111,6 +122,12 @@ def main() -> None:
     output = Path(args.output).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if args.counts_csv:
+        args.counts_csv.parent.mkdir(parents=True, exist_ok=True)
+        with args.counts_csv.open("w", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(("window", "coordinate", "hits", "misses", "higher_pairs", "tied_pairs", "hit_median", "miss_median"))
+            writer.writerows(pair_counts)
     print(json.dumps(report, indent=2))
 
 

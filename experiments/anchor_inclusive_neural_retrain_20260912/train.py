@@ -63,7 +63,8 @@ def build_resume_lineage(
     bundle_hash = os.environ.get("AIGRU02_BUNDLE_CONTENT_SHA256")
     control_hash = os.environ.get("AIGRU02_LAUNCH_CONTROL_SHA256")
     manifest_hash = os.environ.get("AIGRU02_RUN_MANIFEST_SHA256")
-    if not args.smoke and not all((bundle_hash, control_hash, manifest_hash)):
+    rebuilt = getattr(args, "rebuilt_inputs", False)
+    if not args.smoke and not rebuilt and not all((bundle_hash, control_hash, manifest_hash)):
         raise ValueError("full run requires runner-injected launch identities")
     protocol = run_contract or {
         "scope": "smoke",
@@ -88,9 +89,9 @@ def build_resume_lineage(
         "validation_candidate_content_sha256": candidate_content_hash,
         "code_sha256": {path.name: sha256_file(path) for path in CODE_PATHS},
         "run_contract_sha256": canonical_json_sha256(protocol),
-        "bundle_content_sha256": bundle_hash or "LOCAL_SMOKE",
-        "launch_control_content_sha256": control_hash or "LOCAL_SMOKE",
-        "run_manifest_sha256": manifest_hash or "LOCAL_SMOKE",
+        "bundle_content_sha256": None if rebuilt else bundle_hash or "LOCAL_SMOKE",
+        "launch_control_content_sha256": None if rebuilt else control_hash or "LOCAL_SMOKE",
+        "run_manifest_sha256": None if rebuilt else manifest_hash or "LOCAL_SMOKE",
     }
 
 
@@ -285,6 +286,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model-family", required=True, choices=("gru4rec-sbert",))
     parser.add_argument("--prepared-npz", required=True)
     parser.add_argument("--prepared-manifest", required=True)
+    parser.add_argument("--rebuilt-inputs", action="store_true", help="Train on independently rebuilt sequences and product encodings")
     parser.add_argument("--embeddings", required=True)
     parser.add_argument("--embedding-manifest", required=True)
     parser.add_argument("--validation-candidates")
@@ -334,12 +336,12 @@ def main() -> None:
     prepared_path = Path(args.prepared_npz)
     prepared_manifest_path = Path(args.prepared_manifest)
     arrays, prepared_manifest = load_prepared_sequences(
-        prepared_path, prepared_manifest_path, smoke=args.smoke
+        prepared_path, prepared_manifest_path, smoke=args.smoke, rebuilt_inputs=args.rebuilt_inputs
     )
     embedding_path = Path(args.embeddings)
     embedding_manifest_path = Path(args.embedding_manifest)
     embeddings, _ = load_embedding_assets(
-        embedding_path, embedding_manifest_path, smoke=args.smoke
+        embedding_path, embedding_manifest_path, smoke=args.smoke, rebuilt_inputs=args.rebuilt_inputs
     )
     for split in ("train", "validation"):
         flat = arrays[f"{split}_flat"]
@@ -397,7 +399,15 @@ def main() -> None:
         raise ValueError("validation candidate seed differs from registered seed")
     if candidates.shape[1] - 1 != args.validation_negatives:
         raise ValueError("validation candidate width differs from requested negatives")
-    run_contract = registered_run_contract(args.model_family, args.seed) if not args.smoke else None
+    rebuilt_hashes = None
+    if args.rebuilt_inputs:
+        rebuilt_hashes = {
+            "prepared_manifest_sha256": sha256_file(prepared_manifest_path),
+            "prepared_npz_sha256": sha256_file(prepared_path),
+            "embedding_manifest_sha256": sha256_file(embedding_manifest_path),
+            "embedding_sha256": sha256_file(embedding_path),
+        }
+    run_contract = registered_run_contract(args.model_family, args.seed, rebuilt_hashes) if not args.smoke else None
     resume_lineage = build_resume_lineage(
         args=args,
         prepared_path=prepared_path,
@@ -566,7 +576,7 @@ def main() -> None:
 
     finished_utc = datetime.now(timezone.utc).isoformat()
     provenance = executable_provenance(list(CODE_PATHS), device)
-    if not args.smoke and not provenance["git_commit"]:
+    if not args.smoke and not args.rebuilt_inputs and not provenance["git_commit"]:
         raise ValueError("full run requires Git provenance via worktree or SOURCE_GIT_COMMIT")
     receipt = {
         "schema": TRAINING_RECEIPT_SCHEMA,

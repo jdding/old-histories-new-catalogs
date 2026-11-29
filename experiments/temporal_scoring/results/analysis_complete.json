@@ -1,0 +1,2677 @@
+{
+  "schema": "ohnc.time_scorer_analysis.v1",
+  "source_hashes": {
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/frozen/summary.json": "eebea2fceb888c0fbb4100c4c292ae9b15c1c171c834c730837627cf2dd37d9a",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/frozen/seed0_2020-05_window.npz": "ddae63d215419f92c3f07aff5096ac1bbec39da274e953b9f5e4ec00c8ffe505",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/frozen/seed0_2020-05_prior_pop.npz": "58ed0e3dbc5e3c7884bfccf19bb26174431bedc4b7c028534f690c652b54f283",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/frozen/seed0_2020-05_prior_seen.npz": "f26b6e76baca64e3024b20a0e39ece6587a6c18222f0ecc1554d82db725486aa",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/frozen/seed0_2020-07_window.npz": "8a422b41c1ec4c2bf6a00c257c13d988621c6c10a8531696306009c5e60146cb",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/frozen/seed0_2020-07_prior_pop.npz": "2ebbff3c21df92af5b4a8a3a3e60433d9fbf2d6d4f5c26ec52142781e606951c",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/frozen/seed0_2020-07_prior_seen.npz": "b37f6b572faaa72f91a786ebb88643d192064418d3fc32da8c87f1c26fba79e0",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/frozen/seed0_2020-09_window.npz": "ba153205002bbb96185e692f7d18652f0ed69f180212ee5f61ad48e14b6e6c60",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/frozen/seed0_2020-09_prior_pop.npz": "511ebd1100c67bf8819c2558dd4d1501b1a658e5f83bb003cd5ad5fe076cecf2",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/frozen/seed0_2020-09_prior_seen.npz": "367136b047394dace68357ca9e8c8ebe26a824df7fb422708f83207984d44784",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/learned/summary.json": "c051141d2ffa5f6051da18941109ebeab17e57d7f50e172f7c83b3be7d9ae805",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/learned/seed42_2020-09_window.npz": "dddba29a715eca851ae414c1626cd13084d2db697b4cc6150d09dacd9f2de861",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/learned/seed42_2020-09_prior_pop.npz": "7a857e7d5aa49dfd35571c2af76ebd4fbfec7dd677080ea2054375b1fb13d20a",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/learned/seed42_2020-09_prior_seen.npz": "f4941e8d2358f315eec6dbff7ea2cef6c4e0d194ce2bb933c392ed28b129498c",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/learned/seed43_2020-09_window.npz": "484170d79276a034796069207f4dd692cba9e6c52208ed8f997042250fa3b830",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/learned/seed43_2020-09_prior_pop.npz": "44a4b94277d0ff991f866e33730247461442ec4b1fdf3cb9005a3b6b1e5ac232",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/learned/seed43_2020-09_prior_seen.npz": "497f5b4ab567232c9d5fbd3aa3bf9f33c8558bacf47d7379db1a81b4f5be92ca",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/learned/seed44_2020-09_window.npz": "324fb43750bb8a3dcd510baad4d04b382d4ece65f35ce4f47c9ddd3a1bcc9cf6",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/learned/seed44_2020-09_prior_pop.npz": "b02cb2e8b829dabf9df0e6ed2c3f30227e785644e95ac1e6ed8ff8fd2a1cf723",
+    "experiments/time_scorer_sensitivity_20261008/results/time_scorer_20261008/learned/seed44_2020-09_prior_seen.npz": "61a752dedf966ba36efaca414f810b5f9a7a06b597b2dbcc122d411606996004"
+  },
+  "baseline_replay": [
+    {
+      "seed": 0,
+      "window": "2020-05",
+      "reference_sha256": "8a819ad70614a49a43fc56ca1ae6d60d5a2bb33705b4b6f7b41afdd697663a18",
+      "rank_mismatches": 319,
+      "dominator_count_mismatches": 61,
+      "blocked_label_mismatches": 0,
+      "hit_mismatches": 0,
+      "hit_rank_mismatches": 0
+    },
+    {
+      "seed": 0,
+      "window": "2020-07",
+      "reference_sha256": "c3f206a0d7cc7b70042d1ee5064f8917c9a7dd13e6794172425537dc1562d450",
+      "rank_mismatches": 398,
+      "dominator_count_mismatches": 70,
+      "blocked_label_mismatches": 0,
+      "hit_mismatches": 0,
+      "hit_rank_mismatches": 0
+    },
+    {
+      "seed": 0,
+      "window": "2020-09",
+      "reference_sha256": "0e52ddef7bf24bca092f93b18a79ebbea78e67969edfce809615e24267489846",
+      "rank_mismatches": 261,
+      "dominator_count_mismatches": 67,
+      "blocked_label_mismatches": 0,
+      "hit_mismatches": 0,
+      "hit_rank_mismatches": 0
+    },
+    {
+      "seed": 42,
+      "window": "2020-09",
+      "reference_sha256": "dba58c7abc53be0cd6cb096379b387f9c4cfab83dd5fdf5d35f5dfa178310b9e",
+      "rank_mismatches": 9,
+      "dominator_count_mismatches": 4,
+      "blocked_label_mismatches": 0,
+      "hit_mismatches": 0,
+      "hit_rank_mismatches": 0
+    },
+    {
+      "seed": 43,
+      "window": "2020-09",
+      "reference_sha256": "4534d3143b674e5fb8b53fe137c37363ca603ec616b558fd77e1dbcbad3d43b3",
+      "rank_mismatches": 18,
+      "dominator_count_mismatches": 4,
+      "blocked_label_mismatches": 0,
+      "hit_mismatches": 0,
+      "hit_rank_mismatches": 0
+    },
+    {
+      "seed": 44,
+      "window": "2020-09",
+      "reference_sha256": "2a511843f0700db82422253e3d40de000800b7f6a644a96d21c9117b5ae2defd",
+      "rank_mismatches": 14,
+      "dominator_count_mismatches": 5,
+      "blocked_label_mismatches": 0,
+      "hit_mismatches": 0,
+      "hit_rank_mismatches": 0
+    }
+  ],
+  "bootstrap": "2000 paired users; learned outcomes averaged per user over seeds42/43/44",
+  "frozen": {
+    "2020-05": {
+      "window": {
+        "knn": {
+          "n": 18437,
+          "available_targets_n": 18437,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.0,
+          "candidate_count_min_median_max": [
+            39260,
+            39260.0,
+            39260
+          ],
+          "blocked_percent_among_available": 92.05402180398113,
+          "hit10_full_cohort": 0.020827683462602376,
+          "ndcg10_full_cohort": 0.010313426079916614,
+          "hit_capture_percent": 97.91666666666667,
+          "reachable_miss_percent": 74.33447098976109,
+          "blocked_hits": 8
+        },
+        "cdp": {
+          "n": 18437,
+          "available_targets_n": 18437,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.0,
+          "candidate_count_min_median_max": [
+            39260,
+            39260.0,
+            39260
+          ],
+          "blocked_percent_among_available": 92.05402180398113,
+          "hit10_full_cohort": 0.01958019200520692,
+          "ndcg10_full_cohort": 0.010693498427322964,
+          "hit_capture_percent": 100.0,
+          "reachable_miss_percent": 75.35836177474403,
+          "blocked_hits": 0
+        }
+      },
+      "prior_pop": {
+        "knn": {
+          "n": 18437,
+          "available_targets_n": 18437,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.7701903780441504,
+          "candidate_count_min_median_max": [
+            39260,
+            39260.0,
+            39260
+          ],
+          "blocked_percent_among_available": 91.91300103053642,
+          "hit10_full_cohort": 0.02012257959537886,
+          "ndcg10_full_cohort": 0.010103993554269367,
+          "hit_capture_percent": 97.84366576819407,
+          "reachable_miss_percent": 75.65392354124748,
+          "blocked_hits": 8
+        },
+        "cdp": {
+          "n": 18437,
+          "available_targets_n": 18437,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.7701903780441504,
+          "candidate_count_min_median_max": [
+            39260,
+            39260.0,
+            39260
+          ],
+          "blocked_percent_among_available": 91.91300103053642,
+          "hit10_full_cohort": 0.019471714487172533,
+          "ndcg10_full_cohort": 0.010472625261835988,
+          "hit_capture_percent": 100.0,
+          "reachable_miss_percent": 75.92219986586184,
+          "blocked_hits": 0
+        }
+      },
+      "prior_seen": {
+        "knn": {
+          "n": 18437,
+          "available_targets_n": 18077,
+          "target_coverage_percent": 98.04740467538102,
+          "unavailable_targets_n": 360,
+          "zero_count_users_percent": 0.7701903780441504,
+          "candidate_count_min_median_max": [
+            0,
+            35271.0,
+            39260
+          ],
+          "blocked_percent_among_available": 91.75748188305582,
+          "hit10_full_cohort": 0.020068340836361664,
+          "ndcg10_full_cohort": 0.010049754795252172,
+          "hit_capture_percent": 98.10810810810811,
+          "reachable_miss_percent": 75.63758389261746,
+          "blocked_hits": 7
+        },
+        "cdp": {
+          "n": 18437,
+          "available_targets_n": 18077,
+          "target_coverage_percent": 98.04740467538102,
+          "unavailable_targets_n": 360,
+          "zero_count_users_percent": 0.7701903780441504,
+          "candidate_count_min_median_max": [
+            0,
+            35271.0,
+            39260
+          ],
+          "blocked_percent_among_available": 91.75748188305582,
+          "hit10_full_cohort": 0.019525953246189727,
+          "ndcg10_full_cohort": 0.01048830377929099,
+          "hit_capture_percent": 100.0,
+          "reachable_miss_percent": 75.83892617449665,
+          "blocked_hits": 0
+        }
+      }
+    },
+    "2020-07": {
+      "window": {
+        "knn": {
+          "n": 27774,
+          "available_targets_n": 27774,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.0,
+          "candidate_count_min_median_max": [
+            37834,
+            37834.0,
+            37834
+          ],
+          "blocked_percent_among_available": 92.68380499747965,
+          "hit10_full_cohort": 0.017282350399654353,
+          "ndcg10_full_cohort": 0.008450030838211425,
+          "hit_capture_percent": 99.375,
+          "reachable_miss_percent": 76.5255905511811,
+          "blocked_hits": 3
+        },
+        "cdp": {
+          "n": 27774,
+          "available_targets_n": 27774,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.0,
+          "candidate_count_min_median_max": [
+            37834,
+            37834.0,
+            37834
+          ],
+          "blocked_percent_among_available": 92.68380499747965,
+          "hit10_full_cohort": 0.018110463022971125,
+          "ndcg10_full_cohort": 0.009578560929953638,
+          "hit_capture_percent": 100.0,
+          "reachable_miss_percent": 75.24606299212599,
+          "blocked_hits": 0
+        }
+      },
+      "prior_pop": {
+        "knn": {
+          "n": 27774,
+          "available_targets_n": 27774,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.9901346583135305,
+          "candidate_count_min_median_max": [
+            37834,
+            37834.0,
+            37834
+          ],
+          "blocked_percent_among_available": 92.71260891481242,
+          "hit10_full_cohort": 0.019262619716281414,
+          "ndcg10_full_cohort": 0.008981462308885633,
+          "hit_capture_percent": 97.75700934579439,
+          "reachable_miss_percent": 74.1600790513834,
+          "blocked_hits": 12
+        },
+        "cdp": {
+          "n": 27774,
+          "available_targets_n": 27774,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.9901346583135305,
+          "candidate_count_min_median_max": [
+            37834,
+            37834.0,
+            37834
+          ],
+          "blocked_percent_among_available": 92.71260891481242,
+          "hit10_full_cohort": 0.018938575646287894,
+          "ndcg10_full_cohort": 0.009911006152443355,
+          "hit_capture_percent": 100.0,
+          "reachable_miss_percent": 74.01185770750989,
+          "blocked_hits": 0
+        }
+      },
+      "prior_seen": {
+        "knn": {
+          "n": 27774,
+          "available_targets_n": 27239,
+          "target_coverage_percent": 98.07373802837186,
+          "unavailable_targets_n": 535,
+          "zero_count_users_percent": 0.9901346583135305,
+          "candidate_count_min_median_max": [
+            0,
+            30916.0,
+            37834
+          ],
+          "blocked_percent_among_available": 92.5878336209112,
+          "hit10_full_cohort": 0.01911860012961763,
+          "ndcg10_full_cohort": 0.008911258945820066,
+          "hit_capture_percent": 97.92843691148776,
+          "reachable_miss_percent": 74.24467558197128,
+          "blocked_hits": 11
+        },
+        "cdp": {
+          "n": 27774,
+          "available_targets_n": 27239,
+          "target_coverage_percent": 98.07373802837186,
+          "unavailable_targets_n": 535,
+          "zero_count_users_percent": 0.9901346583135305,
+          "candidate_count_min_median_max": [
+            0,
+            30916.0,
+            37834
+          ],
+          "blocked_percent_among_available": 92.5878336209112,
+          "hit10_full_cohort": 0.018794556059624108,
+          "ndcg10_full_cohort": 0.009849534161327658,
+          "hit_capture_percent": 100.0,
+          "reachable_miss_percent": 74.14561664190194,
+          "blocked_hits": 0
+        }
+      }
+    },
+    "2020-09": {
+      "window": {
+        "knn": {
+          "n": 19444,
+          "available_targets_n": 19444,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.0,
+          "candidate_count_min_median_max": [
+            40860,
+            40860.0,
+            40860
+          ],
+          "blocked_percent_among_available": 92.96441061509978,
+          "hit10_full_cohort": 0.012960296235342523,
+          "ndcg10_full_cohort": 0.006626698538381059,
+          "hit_capture_percent": 98.80952380952381,
+          "reachable_miss_percent": 81.79824561403508,
+          "blocked_hits": 3
+        },
+        "cdp": {
+          "n": 19444,
+          "available_targets_n": 19444,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.0,
+          "candidate_count_min_median_max": [
+            40860,
+            40860.0,
+            40860
+          ],
+          "blocked_percent_among_available": 92.96441061509978,
+          "hit10_full_cohort": 0.016868957004731535,
+          "ndcg10_full_cohort": 0.009187979861742862,
+          "hit_capture_percent": 100.0,
+          "reachable_miss_percent": 76.0233918128655,
+          "blocked_hits": 0
+        }
+      },
+      "prior_pop": {
+        "knn": {
+          "n": 19444,
+          "available_targets_n": 19444,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.0,
+          "candidate_count_min_median_max": [
+            40860,
+            40860.0,
+            40860
+          ],
+          "blocked_percent_among_available": 93.79757251594322,
+          "hit10_full_cohort": 0.011468833573338819,
+          "ndcg10_full_cohort": 0.005455237092206099,
+          "hit_capture_percent": 99.10313901345292,
+          "reachable_miss_percent": 81.67495854063019,
+          "blocked_hits": 2
+        },
+        "cdp": {
+          "n": 19444,
+          "available_targets_n": 19444,
+          "target_coverage_percent": 100.0,
+          "unavailable_targets_n": 0,
+          "zero_count_users_percent": 0.0,
+          "candidate_count_min_median_max": [
+            40860,
+            40860.0,
+            40860
+          ],
+          "blocked_percent_among_available": 93.79757251594322,
+          "hit10_full_cohort": 0.016406089282040733,
+          "ndcg10_full_cohort": 0.008775357331843403,
+          "hit_capture_percent": 100.0,
+          "reachable_miss_percent": 73.54892205638475,
+          "blocked_hits": 0
+        }
+      },
+      "prior_seen": {
+        "knn": {
+          "n": 19444,
+          "available_targets_n": 19326,
+          "target_coverage_percent": 99.39312898580539,
+          "unavailable_targets_n": 118,
+          "zero_count_users_percent": 0.0,
+          "candidate_count_min_median_max": [
+            31546,
+            36656.0,
+            40860
+          ],
+          "blocked_percent_among_available": 93.75970195591431,
+          "hit10_full_cohort": 0.011468833573338819,
+          "ndcg10_full_cohort": 0.005455237092206099,
+          "hit_capture_percent": 99.10313901345292,
+          "reachable_miss_percent": 81.67495854063019,
+          "blocked_hits": 2
+        },
+        "cdp": {
+          "n": 19444,
+          "available_targets_n": 19326,
+          "target_coverage_percent": 99.39312898580539,
+          "unavailable_targets_n": 118,
+          "zero_count_users_percent": 0.0,
+          "candidate_count_min_median_max": [
+            31546,
+            36656.0,
+            40860
+          ],
+          "blocked_percent_among_available": 93.75970195591431,
+          "hit10_full_cohort": 0.016406089282040733,
+          "ndcg10_full_cohort": 0.008775357331843403,
+          "hit_capture_percent": 100.0,
+          "reachable_miss_percent": 73.54892205638475,
+          "blocked_hits": 0
+        }
+      }
+    }
+  },
+  "temporal_pairs": {
+    "2020-05": {
+      "prior_pop": {
+        "knn": {
+          "eligible_pair_n": 18437,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 92.05402180398113,
+            "hit10": 0.020827683462602376
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            -0.1410207734447036,
+            -0.0705103867223518,
+            -0.00020943252564724845
+          ],
+          "eligible_ci95": [
+            [
+              -0.4067906926289527,
+              0.12474914573954549
+            ],
+            [
+              -0.22793838476975645,
+              0.0867820144275099
+            ],
+            [
+              -0.0009311341423494458,
+              0.000458082272237133
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            -0.0705103867223518,
+            -0.00020943252564724845
+          ],
+          "full_cohort_ci95": [
+            [
+              -0.23322666377393286,
+              0.09220589032922927
+            ],
+            [
+              -0.0008835133778470199,
+              0.00048382308523151453
+            ]
+          ]
+        },
+        "cdp": {
+          "eligible_pair_n": 18437,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 92.05402180398113,
+            "hit10": 0.01958019200520692
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            -0.1410207734447036,
+            -0.010847751803438737,
+            -0.00022087316548697472
+          ],
+          "eligible_ci95": [
+            [
+              -0.4067906926289527,
+              0.13017302164126485
+            ],
+            [
+              -0.1355968975429842,
+              0.11390139393610674
+            ],
+            [
+              -0.0008235828583473976,
+              0.0004025858823079135
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            -0.010847751803438737,
+            -0.00022087316548697472
+          ],
+          "full_cohort_ci95": [
+            [
+              -0.14644464934642296,
+              0.11390139393610674
+            ],
+            [
+              -0.000861622270566704,
+              0.0003918486251334965
+            ]
+          ]
+        }
+      },
+      "prior_seen": {
+        "knn": {
+          "eligible_pair_n": 18077,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 91.95662997178735,
+            "hit10": 0.02118714388449411
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            -0.1991480887315373,
+            -0.07191458759749958,
+            -0.0002529314957703398
+          ],
+          "eligible_ci95": [
+            [
+              -0.4536150909996128,
+              0.07191458759749958
+            ],
+            [
+              -0.2323394368534602,
+              0.08851026165846103
+            ],
+            [
+              -0.0009372943587730275,
+              0.00041902446548141545
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            -0.07593426262407116,
+            -0.00026367128466444213
+          ],
+          "full_cohort_ci95": [
+            [
+              -0.2387861365731952,
+              0.08135813852579053
+            ],
+            [
+              -0.0009455989672666697,
+              0.00044180464460815403
+            ]
+          ]
+        },
+        "cdp": {
+          "eligible_pair_n": 18077,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 91.95662997178735,
+            "hit10": 0.019859489959617192
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            -0.1991480887315373,
+            0.005531891353653814,
+            -0.0001649689511590135
+          ],
+          "eligible_ci95": [
+            [
+              -0.4758809536980694,
+              0.06638269624384577
+            ],
+            [
+              -0.13276539248769154,
+              0.12737179841787832
+            ],
+            [
+              -0.0007948091633558636,
+              0.00048012577125560504
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            -0.005423875901719368,
+            -0.00020519464803197198
+          ],
+          "full_cohort_ci95": [
+            [
+              -0.13017302164126485,
+              0.12474914573954549
+            ],
+            [
+              -0.0007766965379595633,
+              0.0003941578997910861
+            ]
+          ]
+        }
+      }
+    },
+    "2020-07": {
+      "prior_pop": {
+        "knn": {
+          "eligible_pair_n": 27774,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 92.68380499747965,
+            "hit10": 0.017282350399654353
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            0.028803917332757254,
+            0.19802693166270613,
+            0.0005314314706742088
+          ],
+          "eligible_ci95": [
+            [
+              -0.16562252466335423,
+              0.21962986966227407
+            ],
+            [
+              0.07552027075682294,
+              0.33124504932670845
+            ],
+            [
+              3.208804073623827e-05,
+              0.0010555371429568266
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            0.19802693166270613,
+            0.0005314314706742088
+          ],
+          "full_cohort_ci95": [
+            [
+              0.08272125009001226,
+              0.33124504932670845
+            ],
+            [
+              3.850789357910032e-05,
+              0.0010582442835825516
+            ]
+          ]
+        },
+        "cdp": {
+          "eligible_pair_n": 27774,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 92.68380499747965,
+            "hit10": 0.018110463022971125
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            0.028803917332757254,
+            0.08281126233167711,
+            0.00033244522248971703
+          ],
+          "eligible_ci95": [
+            [
+              -0.1584215453301649,
+              0.21251890257074915
+            ],
+            [
+              -0.02160293799956794,
+              0.18002448332973284
+            ],
+            [
+              -0.0001578650803347466,
+              0.0008177703745410721
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            0.08281126233167711,
+            0.00033244522248971703
+          ],
+          "full_cohort_ci95": [
+            [
+              -0.01080146899978397,
+              0.18002448332973284
+            ],
+            [
+              -0.00014025545331018598,
+              0.0008283815609030682
+            ]
+          ]
+        }
+      },
+      "prior_seen": {
+        "knn": {
+          "eligible_pair_n": 27239,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 92.63555930834465,
+            "hit10": 0.017438231946840927
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            -0.047725687433459375,
+            0.2055875766364404,
+            0.0005858859602350121
+          ],
+          "eligible_ci95": [
+            [
+              -0.23495723044164618,
+              0.1358346488490767
+            ],
+            [
+              0.07709534123866515,
+              0.3341715922023564
+            ],
+            [
+              8.084557584347416e-05,
+              0.0011004668823430535
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            0.1836249729963275,
+            0.00046122810760864264
+          ],
+          "full_cohort_ci95": [
+            [
+              0.06840930366529847,
+              0.3168430906603298
+            ],
+            [
+              -3.77235107521434e-05,
+              0.0009763429711565829
+            ]
+          ]
+        },
+        "cdp": {
+          "eligible_pair_n": 27239,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 92.63555930834465,
+            "hit10": 0.018209185359227577
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            -0.047725687433459375,
+            0.09545137486691875,
+            0.0003962882324937646
+          ],
+          "eligible_ci95": [
+            [
+              -0.23128602371599544,
+              0.13950585557472742
+            ],
+            [
+              -0.007342413451301443,
+              0.19457395645948825
+            ],
+            [
+              -6.92686645221663e-05,
+              0.000884943628095599
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            0.06840930366529847,
+            0.0002709732313740203
+          ],
+          "full_cohort_ci95": [
+            [
+              -0.028803917332757254,
+              0.16562252466335423
+            ],
+            [
+              -0.00019935055661576237,
+              0.000744392906294656
+            ]
+          ]
+        }
+      }
+    },
+    "2020-09": {
+      "prior_pop": {
+        "knn": {
+          "eligible_pair_n": 19444,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 92.96441061509977,
+            "hit10": 0.012960296235342523
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            0.8331619008434479,
+            -0.1491462662003703,
+            -0.0011714614461749596
+          ],
+          "eligible_ci95": [
+            [
+              0.6377288623739972,
+              1.0337379140094631
+            ],
+            [
+              -0.26229170952478914,
+              -0.03600082287595145
+            ],
+            [
+              -0.0017243097536500786,
+              -0.0006337461465028841
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            -0.1491462662003703,
+            -0.0011714614461749596
+          ],
+          "full_cohort_ci95": [
+            [
+              -0.26229170952478914,
+              -0.04114379757251594
+            ],
+            [
+              -0.001701074965341672,
+              -0.0006580032226165483
+            ]
+          ]
+        },
+        "cdp": {
+          "eligible_pair_n": 19444,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 92.96441061509977,
+            "hit10": 0.016868957004731535
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            0.8331619008434479,
+            -0.046286772269080435,
+            -0.0004126225298994609
+          ],
+          "eligible_ci95": [
+            [
+              0.6377288623739972,
+              1.0285949393128986
+            ],
+            [
+              -0.12857436741411232,
+              0.03098642254680037
+            ],
+            [
+              -0.0008111295574961967,
+              -1.9527462100267e-06
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            -0.046286772269080435,
+            -0.0004126225298994609
+          ],
+          "full_cohort_ci95": [
+            [
+              -0.12343139271754783,
+              0.030857848179386957
+            ],
+            [
+              -0.0008042495819536604,
+              3.180439818752957e-06
+            ]
+          ]
+        }
+      },
+      "prior_seen": {
+        "knn": {
+          "eligible_pair_n": 19326,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 92.92145296491773,
+            "hit10": 0.013039428748835765
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            0.8382489909965849,
+            -0.15005691814136396,
+            -0.0011786141135996023
+          ],
+          "eligible_ci95": [
+            [
+              0.6416226844665218,
+              1.029700921039015
+            ],
+            [
+              -0.2588481837938528,
+              -0.03622063541343268
+            ],
+            [
+              -0.0017192233381689219,
+              -0.0006454150487020323
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            -0.1491462662003703,
+            -0.0011714614461749596
+          ],
+          "full_cohort_ci95": [
+            [
+              -0.26229170952478914,
+              -0.04114379757251594
+            ],
+            [
+              -0.0017439884941635353,
+              -0.0006503464957351129
+            ]
+          ]
+        },
+        "cdp": {
+          "eligible_pair_n": 19326,
+          "window_baseline_on_eligible": {
+            "blocked_percent": 92.92145296491773,
+            "hit10": 0.016971954879437028
+          },
+          "eligible_difference_columns": [
+            "blocked_pp",
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "eligible_mean_difference": [
+            0.8382489909965849,
+            -0.04656938838869916,
+            -0.00041514190579349674
+          ],
+          "eligible_ci95": [
+            [
+              0.646797060954155,
+              1.029700921039015
+            ],
+            [
+              -0.129359412190831,
+              0.03622063541343268
+            ],
+            [
+              -0.0008176988322495161,
+              -2.117472475221047e-05
+            ]
+          ],
+          "full_cohort_difference_columns": [
+            "hit10_pp",
+            "ndcg10"
+          ],
+          "full_cohort_mean_difference": [
+            -0.046286772269080435,
+            -0.0004126225298994609
+          ],
+          "full_cohort_ci95": [
+            [
+              -0.12857436741411232,
+              0.03600082287595145
+            ],
+            [
+              -0.0008084688138527581,
+              -2.788329950055074e-05
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "learned_september": {
+    "window": {
+      "knn": {
+        "n": 19444,
+        "eligible_targets_n": 19444,
+        "unavailable_targets_n": 0,
+        "unavailable_contribution_pp": 0.0,
+        "per_seed_order": [
+          42,
+          43,
+          44
+        ],
+        "per_seed": [
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.35177946924502,
+              "hit10_full_cohort": 0.020314750051429745,
+              "ndcg10_full_cohort": 0.010775977287064859,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 78.94456289978677,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17288,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 788,
+                "gained": 36,
+                "lost": 0,
+                "retained": 3,
+                "net": 36,
+                "within_delta_pp": 4.568527918781726,
+                "contribution_pp": 0.18514708907632174
+              },
+              "R->B": {
+                "n": 280,
+                "gained": 0,
+                "lost": 1,
+                "retained": 0,
+                "net": -1,
+                "within_delta_pp": -0.35714285714285715,
+                "contribution_pp": -0.0051429746965644925
+              },
+              "R->R": {
+                "n": 1088,
+                "gained": 161,
+                "lost": 53,
+                "retained": 195,
+                "net": 108,
+                "within_delta_pp": 9.926470588235293,
+                "contribution_pp": 0.5554412672289653
+              }
+            },
+            "hit10_delta_pp": 0.7354453816087225
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.32606459576219,
+              "hit10_full_cohort": 0.020623328533223618,
+              "ndcg10_full_cohort": 0.010860195519609523,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 78.68155236576288,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17277,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 799,
+                "gained": 39,
+                "lost": 0,
+                "retained": 3,
+                "net": 39,
+                "within_delta_pp": 4.881101376720901,
+                "contribution_pp": 0.20057601316601523
+              },
+              "R->B": {
+                "n": 286,
+                "gained": 0,
+                "lost": 1,
+                "retained": 0,
+                "net": -1,
+                "within_delta_pp": -0.34965034965034963,
+                "contribution_pp": -0.0051429746965644925
+              },
+              "R->R": {
+                "n": 1082,
+                "gained": 172,
+                "lost": 61,
+                "retained": 187,
+                "net": 111,
+                "within_delta_pp": 10.258780036968577,
+                "contribution_pp": 0.5708701913186587
+              }
+            },
+            "hit10_delta_pp": 0.7663032297881094
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.19749022834807,
+              "hit10_full_cohort": 0.02005760131660152,
+              "ndcg10_full_cohort": 0.010502075586464467,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 79.53830010493179,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17261,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 815,
+                "gained": 42,
+                "lost": 0,
+                "retained": 3,
+                "net": 42,
+                "within_delta_pp": 5.153374233128834,
+                "contribution_pp": 0.2160049372557087
+              },
+              "R->B": {
+                "n": 277,
+                "gained": 0,
+                "lost": 1,
+                "retained": 0,
+                "net": -1,
+                "within_delta_pp": -0.36101083032490977,
+                "contribution_pp": -0.0051429746965644925
+              },
+              "R->R": {
+                "n": 1091,
+                "gained": 160,
+                "lost": 63,
+                "retained": 185,
+                "net": 97,
+                "within_delta_pp": 8.890925756186984,
+                "contribution_pp": 0.4988685455667558
+              }
+            },
+            "hit10_delta_pp": 0.7097305081259
+          }
+        ],
+        "mean_hit10_delta_pp": 0.7371597065075772,
+        "ci95_hit10_delta_pp": [
+          0.5794418158129327,
+          0.8897774806281289
+        ],
+        "mean_ndcg10_delta": 0.004086050925998558,
+        "ci95_ndcg10_delta": [
+          0.003326487289294402,
+          0.004876984991196636
+        ],
+        "groups": {
+          "B->B": {
+            "n": 17275.333333333332,
+            "gained": 0.0,
+            "lost": 0.0,
+            "retained": 0.0,
+            "net": 0.0,
+            "contribution_pp": 0.0,
+            "population_percent_full_cohort": 88.84660220805047,
+            "within_group_delta_pp": 0.0,
+            "ci95_contribution_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "B->R": {
+            "n": 800.6666666666666,
+            "gained": 39.0,
+            "lost": 0.0,
+            "retained": 3.0,
+            "net": 39.0,
+            "contribution_pp": 0.20057601316601523,
+            "population_percent_full_cohort": 4.117808407049304,
+            "within_group_delta_pp": 4.870940882597836,
+            "ci95_contribution_pp": [
+              0.1422461084824796,
+              0.2605773846259343
+            ]
+          },
+          "R->B": {
+            "n": 281.0,
+            "gained": 0.0,
+            "lost": 1.0,
+            "retained": 0.0,
+            "net": -1.0,
+            "contribution_pp": -0.0051429746965644925,
+            "population_percent_full_cohort": 1.4451758897346225,
+            "within_group_delta_pp": -0.35587188612099646,
+            "ci95_contribution_pp": [
+              -0.015428924089693478,
+              0.0
+            ]
+          },
+          "R->R": {
+            "n": 1087.0,
+            "gained": 164.33333333333334,
+            "lost": 59.0,
+            "retained": 189.0,
+            "net": 105.33333333333333,
+            "contribution_pp": 0.5417266680381266,
+            "population_percent_full_cohort": 5.5904134951656035,
+            "within_group_delta_pp": 9.690279055504446,
+            "ci95_contribution_pp": [
+              0.39429472673661103,
+              0.6857299595419323
+            ]
+          }
+        },
+        "mean_learned_reachable_miss_percent": 79.05480512349381,
+        "mean_learned_blocked_percent_among_available": 90.2917780977851,
+        "blocked_difference_full_cohort_pp": -2.6726325173146814,
+        "blocked_difference_ci95_pp": [
+          -2.9777823493108433,
+          -2.3640111773983414
+        ],
+        "blocked_difference_eligible_pp": -2.6726325173146814,
+        "blocked_difference_eligible_ci95_pp": [
+          -2.977782349310842,
+          -2.364011177398341
+        ]
+      },
+      "cdp": {
+        "n": 19444,
+        "eligible_targets_n": 19444,
+        "unavailable_targets_n": 0,
+        "unavailable_contribution_pp": 0.0,
+        "per_seed_order": [
+          42,
+          43,
+          44
+        ],
+        "per_seed": [
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.35177946924502,
+              "hit10_full_cohort": 0.01887471713639169,
+              "ndcg10_full_cohort": 0.010515587960518817,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 80.43710021321961,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17288,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 788,
+                "gained": 69,
+                "lost": 0,
+                "retained": 0,
+                "net": 69,
+                "within_delta_pp": 8.756345177664974,
+                "contribution_pp": 0.35486525406295
+              },
+              "R->B": {
+                "n": 280,
+                "gained": 0,
+                "lost": 12,
+                "retained": 0,
+                "net": -12,
+                "within_delta_pp": -4.285714285714286,
+                "contribution_pp": -0.061715696358773914
+              },
+              "R->R": {
+                "n": 1088,
+                "gained": 106,
+                "lost": 124,
+                "retained": 192,
+                "net": -18,
+                "within_delta_pp": -1.6544117647058822,
+                "contribution_pp": -0.09257354453816087
+              }
+            },
+            "hit10_delta_pp": 0.2005760131660152
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.32606459576219,
+              "hit10_full_cohort": 0.01928615511211685,
+              "ndcg10_full_cohort": 0.010686368051390002,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 80.06379585326954,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17277,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 799,
+                "gained": 73,
+                "lost": 0,
+                "retained": 0,
+                "net": 73,
+                "within_delta_pp": 9.136420525657071,
+                "contribution_pp": 0.375437152849208
+              },
+              "R->B": {
+                "n": 286,
+                "gained": 0,
+                "lost": 16,
+                "retained": 0,
+                "net": -16,
+                "within_delta_pp": -5.594405594405594,
+                "contribution_pp": -0.08228759514503188
+              },
+              "R->R": {
+                "n": 1082,
+                "gained": 100,
+                "lost": 110,
+                "retained": 202,
+                "net": -10,
+                "within_delta_pp": -0.9242144177449169,
+                "contribution_pp": -0.05142974696564493
+              }
+            },
+            "hit10_delta_pp": 0.2417198107385312
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.19749022834807,
+              "hit10_full_cohort": 0.018720427895494753,
+              "ndcg10_full_cohort": 0.010734295831347362,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 80.90241343126966,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17261,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 815,
+                "gained": 68,
+                "lost": 0,
+                "retained": 0,
+                "net": 68,
+                "within_delta_pp": 8.343558282208589,
+                "contribution_pp": 0.3497222793663855
+              },
+              "R->B": {
+                "n": 277,
+                "gained": 0,
+                "lost": 13,
+                "retained": 0,
+                "net": -13,
+                "within_delta_pp": -4.693140794223827,
+                "contribution_pp": -0.06685867105533841
+              },
+              "R->R": {
+                "n": 1091,
+                "gained": 98,
+                "lost": 117,
+                "retained": 198,
+                "net": -19,
+                "within_delta_pp": -1.7415215398716775,
+                "contribution_pp": -0.09771651923472537
+              }
+            },
+            "hit10_delta_pp": 0.18514708907632177
+          }
+        ],
+        "mean_hit10_delta_pp": 0.20914763766028943,
+        "ci95_hit10_delta_pp": [
+          0.04795823904546385,
+          0.38058012754577236
+        ],
+        "mean_ndcg10_delta": 0.0014574374193425303,
+        "ci95_ndcg10_delta": [
+          0.0004860917800406266,
+          0.002412085349970692
+        ],
+        "groups": {
+          "B->B": {
+            "n": 17275.333333333332,
+            "gained": 0.0,
+            "lost": 0.0,
+            "retained": 0.0,
+            "net": 0.0,
+            "contribution_pp": 0.0,
+            "population_percent_full_cohort": 88.84660220805047,
+            "within_group_delta_pp": 0.0,
+            "ci95_contribution_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "B->R": {
+            "n": 800.6666666666666,
+            "gained": 70.0,
+            "lost": 0.0,
+            "retained": 0.0,
+            "net": 70.0,
+            "contribution_pp": 0.3600082287595145,
+            "population_percent_full_cohort": 4.117808407049304,
+            "within_group_delta_pp": 8.742714404662781,
+            "ci95_contribution_pp": [
+              0.2862922581087567,
+              0.4405814990056913
+            ]
+          },
+          "R->B": {
+            "n": 281.0,
+            "gained": 0.0,
+            "lost": 13.666666666666666,
+            "retained": 0.0,
+            "net": -13.666666666666666,
+            "contribution_pp": -0.07028732085304808,
+            "population_percent_full_cohort": 1.4451758897346225,
+            "within_group_delta_pp": -4.863582443653618,
+            "ci95_contribution_pp": [
+              -0.10800246862785436,
+              -0.037715147774806286
+            ]
+          },
+          "R->R": {
+            "n": 1087.0,
+            "gained": 101.33333333333333,
+            "lost": 117.0,
+            "retained": 197.33333333333334,
+            "net": -15.666666666666666,
+            "contribution_pp": -0.08057327024617705,
+            "population_percent_full_cohort": 5.5904134951656035,
+            "within_group_delta_pp": -1.4412756823060409,
+            "ci95_contribution_pp": [
+              -0.21943358705341828,
+              0.0651443461564836
+            ]
+          }
+        },
+        "mean_learned_reachable_miss_percent": 80.46776983258627,
+        "mean_learned_blocked_percent_among_available": 90.2917780977851,
+        "blocked_difference_full_cohort_pp": -2.6726325173146814,
+        "blocked_difference_ci95_pp": [
+          -2.9880682987039733,
+          -2.3657683604196684
+        ],
+        "blocked_difference_eligible_pp": -2.6726325173146814,
+        "blocked_difference_eligible_ci95_pp": [
+          -2.9880682987039706,
+          -2.3657683604196666
+        ]
+      }
+    },
+    "prior_pop": {
+      "knn": {
+        "n": 19444,
+        "eligible_targets_n": 19444,
+        "unavailable_targets_n": 0,
+        "unavailable_contribution_pp": 0.0,
+        "per_seed_order": [
+          42,
+          43,
+          44
+        ],
+        "per_seed": [
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 91.0203661797984,
+              "hit10_full_cohort": 0.018977576630322977,
+              "ndcg10_full_cohort": 0.009431610068320453,
+              "hit_capture_percent": 99.1869918699187,
+              "reachable_miss_percent": 79.03780068728523,
+              "blocked_hits": 3
+            },
+            "groups": {
+              "B->B": {
+                "n": 17463,
+                "gained": 3,
+                "lost": 0,
+                "retained": 0,
+                "net": 3,
+                "within_delta_pp": 0.017179178835251677,
+                "contribution_pp": 0.015428924089693478
+              },
+              "B->R": {
+                "n": 775,
+                "gained": 49,
+                "lost": 0,
+                "retained": 2,
+                "net": 49,
+                "within_delta_pp": 6.32258064516129,
+                "contribution_pp": 0.25200576013166015
+              },
+              "R->B": {
+                "n": 235,
+                "gained": 0,
+                "lost": 2,
+                "retained": 0,
+                "net": -2,
+                "within_delta_pp": -0.851063829787234,
+                "contribution_pp": -0.010285949393128985
+              },
+              "R->R": {
+                "n": 971,
+                "gained": 161,
+                "lost": 65,
+                "retained": 154,
+                "net": 96,
+                "within_delta_pp": 9.88671472708548,
+                "contribution_pp": 0.4937255708701913
+              }
+            },
+            "hit10_delta_pp": 0.750874305698416
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.92264966056366,
+              "hit10_full_cohort": 0.019234725365151202,
+              "ndcg10_full_cohort": 0.009662173114243736,
+              "hit_capture_percent": 99.46524064171123,
+              "reachable_miss_percent": 78.92351274787536,
+              "blocked_hits": 2
+            },
+            "groups": {
+              "B->B": {
+                "n": 17445,
+                "gained": 2,
+                "lost": 0,
+                "retained": 0,
+                "net": 2,
+                "within_delta_pp": 0.011464603038119804,
+                "contribution_pp": 0.010285949393128985
+              },
+              "B->R": {
+                "n": 793,
+                "gained": 52,
+                "lost": 0,
+                "retained": 2,
+                "net": 52,
+                "within_delta_pp": 6.557377049180328,
+                "contribution_pp": 0.26743468422135364
+              },
+              "R->B": {
+                "n": 234,
+                "gained": 0,
+                "lost": 1,
+                "retained": 0,
+                "net": -1,
+                "within_delta_pp": -0.42735042735042733,
+                "contribution_pp": -0.0051429746965644925
+              },
+              "R->R": {
+                "n": 972,
+                "gained": 167,
+                "lost": 69,
+                "retained": 151,
+                "net": 98,
+                "within_delta_pp": 10.08230452674897,
+                "contribution_pp": 0.5040115202633203
+              }
+            },
+            "hit10_delta_pp": 0.7765891791812385
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 91.01522320510183,
+              "hit10_full_cohort": 0.01938901460604814,
+              "ndcg10_full_cohort": 0.00968492437897098,
+              "hit_capture_percent": 99.46949602122015,
+              "reachable_miss_percent": 78.53463079564969,
+              "blocked_hits": 2
+            },
+            "groups": {
+              "B->B": {
+                "n": 17463,
+                "gained": 2,
+                "lost": 0,
+                "retained": 0,
+                "net": 2,
+                "within_delta_pp": 0.011452785890167783,
+                "contribution_pp": 0.010285949393128985
+              },
+              "B->R": {
+                "n": 775,
+                "gained": 52,
+                "lost": 0,
+                "retained": 2,
+                "net": 52,
+                "within_delta_pp": 6.709677419354839,
+                "contribution_pp": 0.26743468422135364
+              },
+              "R->B": {
+                "n": 234,
+                "gained": 0,
+                "lost": 2,
+                "retained": 0,
+                "net": -2,
+                "within_delta_pp": -0.8547008547008547,
+                "contribution_pp": -0.010285949393128985
+              },
+              "R->R": {
+                "n": 972,
+                "gained": 173,
+                "lost": 71,
+                "retained": 148,
+                "net": 102,
+                "within_delta_pp": 10.493827160493828,
+                "contribution_pp": 0.5245834190495783
+              }
+            },
+            "hit10_delta_pp": 0.7920181032709319
+          }
+        ],
+        "mean_hit10_delta_pp": 0.7731605293835287,
+        "ci95_hit10_delta_pp": [
+          0.6085853390934648,
+          0.9497359939655758
+        ],
+        "mean_ndcg10_delta": 0.004137665428305624,
+        "ci95_ndcg10_delta": [
+          0.0033641725010299,
+          0.004993097880089946
+        ],
+        "groups": {
+          "B->B": {
+            "n": 17457.0,
+            "gained": 2.3333333333333335,
+            "lost": 0.0,
+            "retained": 0.0,
+            "net": 2.3333333333333335,
+            "contribution_pp": 0.012000274291983816,
+            "population_percent_full_cohort": 89.78090927792636,
+            "within_group_delta_pp": 0.013366175937064406,
+            "ci95_contribution_pp": [
+              0.0,
+              0.027429198381677296
+            ]
+          },
+          "B->R": {
+            "n": 781.0,
+            "gained": 51.0,
+            "lost": 0.0,
+            "retained": 2.0,
+            "net": 51.0,
+            "contribution_pp": 0.26229170952478914,
+            "population_percent_full_cohort": 4.016663238016869,
+            "within_group_delta_pp": 6.530089628681178,
+            "ci95_contribution_pp": [
+              0.1971473633683056,
+              0.334293355276692
+            ]
+          },
+          "R->B": {
+            "n": 234.33333333333334,
+            "gained": 0.0,
+            "lost": 1.6666666666666667,
+            "retained": 0.0,
+            "net": -1.6666666666666667,
+            "contribution_pp": -0.008571624494274155,
+            "population_percent_full_cohort": 1.2051704038949462,
+            "within_group_delta_pp": -0.7112375533428166,
+            "ci95_contribution_pp": [
+              -0.022286223685112804,
+              0.0
+            ]
+          },
+          "R->R": {
+            "n": 971.6666666666666,
+            "gained": 167.0,
+            "lost": 68.33333333333333,
+            "retained": 151.0,
+            "net": 98.66666666666667,
+            "contribution_pp": 0.5074401700610299,
+            "population_percent_full_cohort": 4.997257080161832,
+            "within_group_delta_pp": 10.154373927958835,
+            "ci95_contribution_pp": [
+              0.3599653706370431,
+              0.6600150860591099
+            ]
+          }
+        },
+        "mean_learned_reachable_miss_percent": 78.8319814102701,
+        "mean_learned_blocked_percent_among_available": 90.98607968182131,
+        "blocked_difference_full_cohort_pp": -2.811492834121923,
+        "blocked_difference_ci95_pp": [
+          -3.1132568744428446,
+          -2.5063001440032924
+        ],
+        "blocked_difference_eligible_pp": -2.811492834121923,
+        "blocked_difference_eligible_ci95_pp": [
+          -3.1132568744428446,
+          -2.506300144003292
+        ]
+      },
+      "cdp": {
+        "n": 19444,
+        "eligible_targets_n": 19444,
+        "unavailable_targets_n": 0,
+        "unavailable_contribution_pp": 0.0,
+        "per_seed_order": [
+          42,
+          43,
+          44
+        ],
+        "per_seed": [
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 91.0203661797984,
+              "hit10_full_cohort": 0.017948981691010082,
+              "ndcg10_full_cohort": 0.010006187648382566,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 80.0114547537228,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17463,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 775,
+                "gained": 69,
+                "lost": 0,
+                "retained": 0,
+                "net": 69,
+                "within_delta_pp": 8.903225806451612,
+                "contribution_pp": 0.35486525406295
+              },
+              "R->B": {
+                "n": 235,
+                "gained": 0,
+                "lost": 12,
+                "retained": 0,
+                "net": -12,
+                "within_delta_pp": -5.1063829787234045,
+                "contribution_pp": -0.061715696358773914
+              },
+              "R->R": {
+                "n": 971,
+                "gained": 98,
+                "lost": 125,
+                "retained": 182,
+                "net": -27,
+                "within_delta_pp": -2.780638516992791,
+                "contribution_pp": -0.1388603168072413
+              }
+            },
+            "hit10_delta_pp": 0.1542892408969348
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.92264966056366,
+              "hit10_full_cohort": 0.018000411437975726,
+              "ndcg10_full_cohort": 0.010109583681006501,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 80.16997167138811,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17445,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 793,
+                "gained": 63,
+                "lost": 0,
+                "retained": 0,
+                "net": 63,
+                "within_delta_pp": 7.944514501891551,
+                "contribution_pp": 0.324007405883563
+              },
+              "R->B": {
+                "n": 234,
+                "gained": 0,
+                "lost": 15,
+                "retained": 0,
+                "net": -15,
+                "within_delta_pp": -6.410256410256411,
+                "contribution_pp": -0.0771446204484674
+              },
+              "R->R": {
+                "n": 972,
+                "gained": 95,
+                "lost": 112,
+                "retained": 192,
+                "net": -17,
+                "within_delta_pp": -1.7489711934156378,
+                "contribution_pp": -0.08743056984159638
+              }
+            },
+            "hit10_delta_pp": 0.1594322155934993
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19444,
+              "target_coverage_percent": 100.0,
+              "unavailable_targets_n": 0,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                40860,
+                40860.0,
+                40860
+              ],
+              "blocked_percent_among_available": 91.01522320510183,
+              "hit10_full_cohort": 0.017691832956181857,
+              "ndcg10_full_cohort": 0.010096413879427802,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 80.30910131654264,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17463,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 775,
+                "gained": 65,
+                "lost": 0,
+                "retained": 0,
+                "net": 65,
+                "within_delta_pp": 8.387096774193548,
+                "contribution_pp": 0.334293355276692
+              },
+              "R->B": {
+                "n": 234,
+                "gained": 0,
+                "lost": 13,
+                "retained": 0,
+                "net": -13,
+                "within_delta_pp": -5.555555555555555,
+                "contribution_pp": -0.06685867105533841
+              },
+              "R->R": {
+                "n": 972,
+                "gained": 90,
+                "lost": 117,
+                "retained": 189,
+                "net": -27,
+                "within_delta_pp": -2.7777777777777777,
+                "contribution_pp": -0.1388603168072413
+              }
+            },
+            "hit10_delta_pp": 0.12857436741411232
+          }
+        ],
+        "mean_hit10_delta_pp": 0.1474319413015155,
+        "ci95_hit10_delta_pp": [
+          -0.020571898786257967,
+          0.3257217307824177
+        ],
+        "mean_ndcg10_delta": 0.0012953710710955544,
+        "ci95_ndcg10_delta": [
+          0.0003354472617331576,
+          0.0022797834776076865
+        ],
+        "groups": {
+          "B->B": {
+            "n": 17457.0,
+            "gained": 0.0,
+            "lost": 0.0,
+            "retained": 0.0,
+            "net": 0.0,
+            "contribution_pp": 0.0,
+            "population_percent_full_cohort": 89.78090927792636,
+            "within_group_delta_pp": 0.0,
+            "ci95_contribution_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "B->R": {
+            "n": 781.0,
+            "gained": 65.66666666666667,
+            "lost": 0.0,
+            "retained": 0.0,
+            "net": 65.66666666666667,
+            "contribution_pp": 0.33772200507440164,
+            "population_percent_full_cohort": 4.016663238016869,
+            "within_group_delta_pp": 8.408023900981648,
+            "ci95_contribution_pp": [
+              0.26229170952478914,
+              0.42005245834190463
+            ]
+          },
+          "R->B": {
+            "n": 234.33333333333334,
+            "gained": 0.0,
+            "lost": 13.333333333333334,
+            "retained": 0.0,
+            "net": -13.333333333333334,
+            "contribution_pp": -0.06857299595419324,
+            "population_percent_full_cohort": 1.2051704038949462,
+            "within_group_delta_pp": -5.689900426742533,
+            "ci95_contribution_pp": [
+              -0.10285949393128985,
+              -0.037715147774806286
+            ]
+          },
+          "R->R": {
+            "n": 971.6666666666666,
+            "gained": 94.33333333333333,
+            "lost": 118.0,
+            "retained": 187.66666666666666,
+            "net": -23.666666666666668,
+            "contribution_pp": -0.121717067818693,
+            "population_percent_full_cohort": 4.997257080161832,
+            "within_group_delta_pp": -2.435677530017153,
+            "ci95_contribution_pp": [
+              -0.2640060344236439,
+              0.02404340670643876
+            ]
+          }
+        },
+        "mean_learned_reachable_miss_percent": 80.16350924721785,
+        "mean_learned_blocked_percent_among_available": 90.98607968182131,
+        "blocked_difference_full_cohort_pp": -2.811492834121923,
+        "blocked_difference_ci95_pp": [
+          -3.1132568744428486,
+          -2.52177192621546
+        ],
+        "blocked_difference_eligible_pp": -2.811492834121923,
+        "blocked_difference_eligible_ci95_pp": [
+          -3.113256874442845,
+          -2.5217719262154565
+        ]
+      }
+    },
+    "prior_seen": {
+      "knn": {
+        "n": 19444,
+        "eligible_targets_n": 19326,
+        "unavailable_targets_n": 118,
+        "unavailable_contribution_pp": 0.0,
+        "per_seed_order": [
+          42,
+          43,
+          44
+        ],
+        "per_seed": [
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19326,
+              "target_coverage_percent": 99.39312898580539,
+              "unavailable_targets_n": 118,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                31546,
+                36656.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.97588740556763,
+              "hit10_full_cohort": 0.019029006377288625,
+              "ndcg10_full_cohort": 0.009452863558224917,
+              "hit_capture_percent": 99.1891891891892,
+              "reachable_miss_percent": 78.95642201834863,
+              "blocked_hits": 3
+            },
+            "groups": {
+              "B->B": {
+                "n": 17347,
+                "gained": 3,
+                "lost": 0,
+                "retained": 0,
+                "net": 3,
+                "within_delta_pp": 0.017294056609211968,
+                "contribution_pp": 0.015428924089693478
+              },
+              "B->R": {
+                "n": 773,
+                "gained": 49,
+                "lost": 0,
+                "retained": 2,
+                "net": 49,
+                "within_delta_pp": 6.338939197930142,
+                "contribution_pp": 0.25200576013166015
+              },
+              "R->B": {
+                "n": 235,
+                "gained": 0,
+                "lost": 2,
+                "retained": 0,
+                "net": -2,
+                "within_delta_pp": -0.851063829787234,
+                "contribution_pp": -0.010285949393128985
+              },
+              "R->R": {
+                "n": 971,
+                "gained": 162,
+                "lost": 65,
+                "retained": 154,
+                "net": 97,
+                "within_delta_pp": 9.989701338825952,
+                "contribution_pp": 0.4988685455667558
+              }
+            },
+            "hit10_delta_pp": 0.7560172803949805
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19326,
+              "target_coverage_percent": 99.39312898580539,
+              "unavailable_targets_n": 118,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                31546,
+                36656.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.8775742523026,
+              "hit10_full_cohort": 0.01928615511211685,
+              "ndcg10_full_cohort": 0.009685311068692288,
+              "hit_capture_percent": 99.46666666666667,
+              "reachable_miss_percent": 78.84288145207033,
+              "blocked_hits": 2
+            },
+            "groups": {
+              "B->B": {
+                "n": 17329,
+                "gained": 2,
+                "lost": 0,
+                "retained": 0,
+                "net": 2,
+                "within_delta_pp": 0.011541346875180334,
+                "contribution_pp": 0.010285949393128985
+              },
+              "B->R": {
+                "n": 791,
+                "gained": 53,
+                "lost": 0,
+                "retained": 2,
+                "net": 53,
+                "within_delta_pp": 6.700379266750948,
+                "contribution_pp": 0.27257765891791813
+              },
+              "R->B": {
+                "n": 234,
+                "gained": 0,
+                "lost": 1,
+                "retained": 0,
+                "net": -1,
+                "within_delta_pp": -0.42735042735042733,
+                "contribution_pp": -0.0051429746965644925
+              },
+              "R->R": {
+                "n": 972,
+                "gained": 167,
+                "lost": 69,
+                "retained": 151,
+                "net": 98,
+                "within_delta_pp": 10.08230452674897,
+                "contribution_pp": 0.5040115202633203
+              }
+            },
+            "hit10_delta_pp": 0.7817321538778029
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19326,
+              "target_coverage_percent": 99.39312898580539,
+              "unavailable_targets_n": 118,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                31546,
+                36656.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.97071302908,
+              "hit10_full_cohort": 0.019491874099979427,
+              "ndcg10_full_cohort": 0.009722682878534498,
+              "hit_capture_percent": 99.47229551451187,
+              "reachable_miss_percent": 78.39541547277938,
+              "blocked_hits": 2
+            },
+            "groups": {
+              "B->B": {
+                "n": 17347,
+                "gained": 2,
+                "lost": 0,
+                "retained": 0,
+                "net": 2,
+                "within_delta_pp": 0.011529371072807978,
+                "contribution_pp": 0.010285949393128985
+              },
+              "B->R": {
+                "n": 773,
+                "gained": 52,
+                "lost": 0,
+                "retained": 2,
+                "net": 52,
+                "within_delta_pp": 6.727037516170763,
+                "contribution_pp": 0.26743468422135364
+              },
+              "R->B": {
+                "n": 234,
+                "gained": 0,
+                "lost": 2,
+                "retained": 0,
+                "net": -2,
+                "within_delta_pp": -0.8547008547008547,
+                "contribution_pp": -0.010285949393128985
+              },
+              "R->R": {
+                "n": 972,
+                "gained": 175,
+                "lost": 71,
+                "retained": 148,
+                "net": 104,
+                "within_delta_pp": 10.699588477366255,
+                "contribution_pp": 0.5348693684427073
+              }
+            },
+            "hit10_delta_pp": 0.8023040526640608
+          }
+        ],
+        "mean_hit10_delta_pp": 0.7800178289789481,
+        "ci95_hit10_delta_pp": [
+          0.6085853390934649,
+          0.9360642528972093
+        ],
+        "mean_ndcg10_delta": 0.004165048742944468,
+        "ci95_ndcg10_delta": [
+          0.0033856115986204316,
+          0.004936493054341539
+        ],
+        "groups": {
+          "B->B": {
+            "n": 17341.0,
+            "gained": 2.3333333333333335,
+            "lost": 0.0,
+            "retained": 0.0,
+            "net": 2.3333333333333335,
+            "contribution_pp": 0.012000274291983816,
+            "population_percent_full_cohort": 89.18432421312487,
+            "within_group_delta_pp": 0.01345558695192511,
+            "ci95_contribution_pp": [
+              0.0,
+              0.027429198381677296
+            ]
+          },
+          "B->R": {
+            "n": 779.0,
+            "gained": 51.333333333333336,
+            "lost": 0.0,
+            "retained": 2.0,
+            "net": 51.333333333333336,
+            "contribution_pp": 0.26400603442364395,
+            "population_percent_full_cohort": 4.00637728862374,
+            "within_group_delta_pp": 6.58964484381686,
+            "ci95_contribution_pp": [
+              0.2005331550435438,
+              0.33600768017554683
+            ]
+          },
+          "R->B": {
+            "n": 234.33333333333334,
+            "gained": 0.0,
+            "lost": 1.6666666666666667,
+            "retained": 0.0,
+            "net": -1.6666666666666667,
+            "contribution_pp": -0.008571624494274155,
+            "population_percent_full_cohort": 1.2051704038949462,
+            "within_group_delta_pp": -0.7112375533428166,
+            "ci95_contribution_pp": [
+              -0.024000548583967635,
+              0.0
+            ]
+          },
+          "R->R": {
+            "n": 971.6666666666666,
+            "gained": 168.0,
+            "lost": 68.33333333333333,
+            "retained": 151.0,
+            "net": 99.66666666666667,
+            "contribution_pp": 0.5125831447575945,
+            "population_percent_full_cohort": 4.997257080161832,
+            "within_group_delta_pp": 10.257289879931392,
+            "ci95_contribution_pp": [
+              0.35653672083933347,
+              0.6583436192827262
+            ]
+          }
+        },
+        "mean_learned_reachable_miss_percent": 78.73157298106612,
+        "mean_learned_blocked_percent_among_available": 90.94139156231675,
+        "blocked_difference_full_cohort_pp": -2.801206884728794,
+        "blocked_difference_ci95_pp": [
+          -3.1098282246451383,
+          -2.514914626620037
+        ],
+        "blocked_difference_eligible_pp": -2.8183103935975717,
+        "blocked_difference_eligible_ci95_pp": [
+          -3.125323398530477,
+          -2.5216461416399327
+        ]
+      },
+      "cdp": {
+        "n": 19444,
+        "eligible_targets_n": 19326,
+        "unavailable_targets_n": 118,
+        "unavailable_contribution_pp": 0.0,
+        "per_seed_order": [
+          42,
+          43,
+          44
+        ],
+        "per_seed": [
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19326,
+              "target_coverage_percent": 99.39312898580539,
+              "unavailable_targets_n": 118,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                31546,
+                36656.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.97588740556763,
+              "hit10_full_cohort": 0.017948981691010082,
+              "ndcg10_full_cohort": 0.010006187648382566,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 79.98853211009174,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17347,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 773,
+                "gained": 69,
+                "lost": 0,
+                "retained": 0,
+                "net": 69,
+                "within_delta_pp": 8.926261319534282,
+                "contribution_pp": 0.35486525406295
+              },
+              "R->B": {
+                "n": 235,
+                "gained": 0,
+                "lost": 12,
+                "retained": 0,
+                "net": -12,
+                "within_delta_pp": -5.1063829787234045,
+                "contribution_pp": -0.061715696358773914
+              },
+              "R->R": {
+                "n": 971,
+                "gained": 98,
+                "lost": 125,
+                "retained": 182,
+                "net": -27,
+                "within_delta_pp": -2.780638516992791,
+                "contribution_pp": -0.1388603168072413
+              }
+            },
+            "hit10_delta_pp": 0.1542892408969348
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19326,
+              "target_coverage_percent": 99.39312898580539,
+              "unavailable_targets_n": 118,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                31546,
+                36656.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.8775742523026,
+              "hit10_full_cohort": 0.018000411437975726,
+              "ndcg10_full_cohort": 0.010109583681006501,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 80.14747589336359,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17329,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 791,
+                "gained": 63,
+                "lost": 0,
+                "retained": 0,
+                "net": 63,
+                "within_delta_pp": 7.964601769911504,
+                "contribution_pp": 0.324007405883563
+              },
+              "R->B": {
+                "n": 234,
+                "gained": 0,
+                "lost": 15,
+                "retained": 0,
+                "net": -15,
+                "within_delta_pp": -6.410256410256411,
+                "contribution_pp": -0.0771446204484674
+              },
+              "R->R": {
+                "n": 972,
+                "gained": 95,
+                "lost": 112,
+                "retained": 192,
+                "net": -17,
+                "within_delta_pp": -1.7489711934156378,
+                "contribution_pp": -0.08743056984159638
+              }
+            },
+            "hit10_delta_pp": 0.1594322155934993
+          },
+          {
+            "profile": {
+              "n": 19444,
+              "available_targets_n": 19326,
+              "target_coverage_percent": 99.39312898580539,
+              "unavailable_targets_n": 118,
+              "zero_count_users_percent": 0.0,
+              "candidate_count_min_median_max": [
+                31546,
+                36656.0,
+                40860
+              ],
+              "blocked_percent_among_available": 90.97071302908,
+              "hit10_full_cohort": 0.017691832956181857,
+              "ndcg10_full_cohort": 0.010096413879427802,
+              "hit_capture_percent": 100.0,
+              "reachable_miss_percent": 80.2865329512894,
+              "blocked_hits": 0
+            },
+            "groups": {
+              "B->B": {
+                "n": 17347,
+                "gained": 0,
+                "lost": 0,
+                "retained": 0,
+                "net": 0,
+                "within_delta_pp": 0.0,
+                "contribution_pp": 0.0
+              },
+              "B->R": {
+                "n": 773,
+                "gained": 65,
+                "lost": 0,
+                "retained": 0,
+                "net": 65,
+                "within_delta_pp": 8.408796895213454,
+                "contribution_pp": 0.334293355276692
+              },
+              "R->B": {
+                "n": 234,
+                "gained": 0,
+                "lost": 13,
+                "retained": 0,
+                "net": -13,
+                "within_delta_pp": -5.555555555555555,
+                "contribution_pp": -0.06685867105533841
+              },
+              "R->R": {
+                "n": 972,
+                "gained": 90,
+                "lost": 117,
+                "retained": 189,
+                "net": -27,
+                "within_delta_pp": -2.7777777777777777,
+                "contribution_pp": -0.1388603168072413
+              }
+            },
+            "hit10_delta_pp": 0.12857436741411232
+          }
+        ],
+        "mean_hit10_delta_pp": 0.1474319413015155,
+        "ci95_hit10_delta_pp": [
+          -0.024000548583967617,
+          0.31715010628814355
+        ],
+        "mean_ndcg10_delta": 0.0012953710710955544,
+        "ci95_ndcg10_delta": [
+          0.0002849777233871517,
+          0.0022562274621652275
+        ],
+        "groups": {
+          "B->B": {
+            "n": 17341.0,
+            "gained": 0.0,
+            "lost": 0.0,
+            "retained": 0.0,
+            "net": 0.0,
+            "contribution_pp": 0.0,
+            "population_percent_full_cohort": 89.18432421312487,
+            "within_group_delta_pp": 0.0,
+            "ci95_contribution_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "B->R": {
+            "n": 779.0,
+            "gained": 65.66666666666667,
+            "lost": 0.0,
+            "retained": 0.0,
+            "net": 65.66666666666667,
+            "contribution_pp": 0.33772200507440164,
+            "population_percent_full_cohort": 4.00637728862374,
+            "within_group_delta_pp": 8.429610611895592,
+            "ci95_contribution_pp": [
+              0.2656775012000275,
+              0.41658095042172383
+            ]
+          },
+          "R->B": {
+            "n": 234.33333333333334,
+            "gained": 0.0,
+            "lost": 13.333333333333334,
+            "retained": 0.0,
+            "net": -13.333333333333334,
+            "contribution_pp": -0.06857299595419324,
+            "population_percent_full_cohort": 1.2051704038949462,
+            "within_group_delta_pp": -5.689900426742533,
+            "ci95_contribution_pp": [
+              -0.10285949393128985,
+              -0.037715147774806286
+            ]
+          },
+          "R->R": {
+            "n": 971.6666666666666,
+            "gained": 94.33333333333333,
+            "lost": 118.0,
+            "retained": 187.66666666666666,
+            "net": -23.666666666666668,
+            "contribution_pp": -0.121717067818693,
+            "population_percent_full_cohort": 4.997257080161832,
+            "within_group_delta_pp": -2.435677530017153,
+            "ci95_contribution_pp": [
+              -0.2709061921415348,
+              0.018857573887403122
+            ]
+          }
+        },
+        "mean_learned_reachable_miss_percent": 80.14084698491492,
+        "mean_learned_blocked_percent_among_available": 90.94139156231675,
+        "blocked_difference_full_cohort_pp": -2.801206884728794,
+        "blocked_difference_ci95_pp": [
+          -3.089213467736404,
+          -2.508057327024619
+        ],
+        "blocked_difference_eligible_pp": -2.8183103935975717,
+        "blocked_difference_eligible_ci95_pp": [
+          -3.106350684742489,
+          -2.5130221808272104
+        ]
+      }
+    }
+  },
+  "baseline_replay_pass": true,
+  "status": "PASS",
+  "claim_scope": "Within one H&M log and declared fixed scorer/representations; pre-return popularity versus completed-window diagnostic, and event-seen candidates rather than actual inventory. Missing targets remain in unconditional retrieval denominators."
+}

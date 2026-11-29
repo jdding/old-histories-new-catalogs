@@ -7,7 +7,7 @@ five positive C/D/P fusion settings evaluated in May, July, and September.
 Run the data-free synthetic and integrity tests from the repository root:
 
 ```bash
-python3 -m unittest discover experiments/review_robustness_20260923 -p 'test_*.py'
+python3 -m unittest discover experiments/encoder_sensitivity -p 'test_*.py'
 ```
 
 `evaluate.py` computes full-catalog C/D/P dominance and two external rankings

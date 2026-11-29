@@ -1,82 +1,75 @@
-# Artifact Quickstart
+# Reproducing the results
 
-## Environment
+Run commands from the repository root. The [table command](scripts/paper_results.py) uses only the Python standard library. To plot the figure and run the evaluators, install the numerical dependencies in a virtual environment.
 
-Python 3.10 or newer is recommended. Install the lightweight reviewer
-dependencies with:
-
-```bash
-python3 -m pip install -r requirements.txt
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/paper_results.py
+python figures/plot_gains.py
 ```
 
-LaTeX compilation requires `latexmk` and an ACM-compatible TeX installation.
+Figure 2 is written to `outputs/figure2.pdf`. Panel (a) compares frozen and learned blockage in all three windows. Panel (b) uses the completed-window protocol in September. For each scorer, the contribution of a group is its gained hits minus lost hits, divided by **all 19,444 returns** and averaged over seeds 42–44. The intervals in panel (b) use 2,000 paired-user resamples. Table 2 uses 1,000, so its September interval can differ even when its overall point estimate agrees.
 
-## Data-Free Checks
+## Check the implementation on CPU
 
-Run the synthetic test suites and aggregate check from the repository root:
-
-```bash
-python3 -m unittest discover experiments/anchor_inclusive_rebuild -p 'test_*.py'
-python3 -m unittest discover experiments/anchor_inclusive_neural_retrain_20260912 -p 'test_*.py'
-python3 -m unittest discover experiments/matched_dormancy -p 'test_*.py'
-python3 -m unittest discover experiments/review_robustness_20260923 -p 'test_*.py'
-python3 experiments/matched_dormancy/check_summary.py
+```sh
+python data_prep/test_pipeline.py
+python -m unittest discover data_prep -p test_preparation.py
+for suite in experiments/*; do
+    python -m unittest discover "$suite" -p 'test_*.py' || exit 1
+done
+python experiments/matched_dormancy/check_summary.py
 ```
 
-Expected result: the suites finish with `OK`; the summary
-check reports nine passing matched comparisons and intervals. On a CPU laptop, the combined
-runtime is typically under one minute.
+The first command needs a C++17 compiler (`c++`, or set `CXX`). It writes synthetic purchases to a temporary directory and runs the same extractor, history preparation and full-catalog frozen scorer used for H&M. In each window, one purchased target has 11 dominators and ranks 12th. The other has none and ranks first. The matched comparison checks nine aggregate contrasts. One optional test loads the three original checkpoints when available.
 
-Regenerate Figure 2 from its paper-facing source tables:
+## Rebuild cohorts and frozen scores from H&M
 
-```bash
-MPLBACKEND=Agg python3 paper/figures/generate_short_figures.py
+Obtain `transactions_train.csv` and `articles.csv` from [H&M Personalized Fashion Recommendations](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data). Set `HM_DATA` to their directory. The commands below write to a new local output directory. Text encoding needs the MiniLM checkpoint and `sentence-transformers`.
+
+```sh
+python -m pip install sentence-transformers
+out=outputs/hm
+mkdir -p "$out"
+python data_prep/build_item_mapping.py --transactions "$HM_DATA/transactions_train.csv" --output "$out/mapping.pkl"
+python data_prep/encode_articles.py --articles "$HM_DATA/articles.csv" --hm-phase2-data "$out/mapping.pkl" --output "$out/embeddings.npy"
+c++ -std=c++17 -O2 data_prep/extract_anchor_inclusive.cpp -o "$out/extract"
+"$out/extract" "$HM_DATA/transactions_train.csv" "$out/users.tsv" "$out/catalog.tsv" "$out/extraction.json"
+python data_prep/prepare_anchor_gate.py --users-tsv "$out/users.tsv" --catalog-tsv "$out/catalog.tsv" \
+    --hm-phase2-data "$out/mapping.pkl" --embeddings "$out/embeddings.npy" --output-dir "$out/anchors"
+frozen=experiments/anchor_inclusive_rebuild
+python "$frozen/prepare_rebuild.py" --anchor-manifest "$out/anchors/manifest.json" \
+    --users-tsv "$out/users.tsv" --catalog-tsv "$out/catalog.tsv" --hm-phase2-data "$out/mapping.pkl" \
+    --embeddings "$out/embeddings.npy" --embedding-manifest "$out/embeddings.json" \
+    --transactions "$HM_DATA/transactions_train.csv" --extractor-source data_prep/extract_anchor_inclusive.cpp \
+    --expected-transactions-sha256 fff5e3b35c1b26016aa0bf2231be9525bc766eed32c94f1653420b465aef84fa \
+    --extract-summary "$out/extraction.json" --output-dir "$out/prepared"
+python "$frozen/run_frozen_rebuild.py" --manifest "$out/prepared/manifest.json" \
+    --embeddings "$out/embeddings.npy" --embedding-manifest "$out/embeddings.json" \
+    --device auto --output-dir "$out/frozen" --summary "$out/frozen_summary.json"
+python "$frozen/analyze_reachable_coordinate_profile.py" --receipts "$out/frozen" \
+    --output "$out/coordinate_profile.json" --counts-csv "$out/reachable_pairs.csv"
+python experiments/temporal_scoring/prepare_time.py --manifest "$out/prepared/manifest.json" --output "$out/prefixes"
+python experiments/temporal_scoring/frozen_profiles.py --manifest "$out/prepared/manifest.json" \
+    --prefix-dir "$out/prefixes" --output "$out/frozen_protocols.json"
 ```
 
-Figure 1 is the verified raster included with the manuscript. Its plotted
-counts and hit-capture denominators are available in the frozen summary and
-`paper/figures/source_data/`; no source-level regeneration is claimed.
+The mapping builder repeatedly removes customers and articles with fewer than five remaining purchase events. It sorts the surviving article IDs, assigns rows starting at one, and checks the digest of all 91,511 rows. This determines the embedding vocabulary. The cohort extractor scans the **original transaction log**, including the gap-start day. The reporting cohort includes 18,437 May and 27,774 July returns. Excluding all May/July users leaves 19,444 September returns.
 
-Compile the anonymous paper:
+The saved frozen receipts contain the rank, dominator count and target coordinates per return. Table 3 uses reachable targets only. Its AUC is the fraction of hit–miss pairs where the hit has a higher coordinate value, with half credit for ties. The public counts contain one row per window and coordinate.
 
-```bash
-cd paper
-latexmk -pdf -interaction=nonstopmode -halt-on-error \
-  wsdm2027_target_reachability_short.tex
+## Learned representations and time protocols
+
+The [training and scoring commands](experiments/anchor_inclusive_neural_retrain_20260912/README.md) rebuild the May/July training examples, train seeds 42–44, and evaluate the two scorers on the held-out September users. Independent runs record their own embedding and checkpoint hashes. Original weights and user-level receipts stay with the original evaluation.
+
+For existing frozen and three-seed learned receipts, the following commands recompute the Table 2 intervals and Figure 2b. Set `FROZEN_SUMMARY` and `LEARNED_SUMMARY` to the corresponding evaluation JSON files. Set `TIME_RESULTS` to the directory containing `frozen/summary.json`, `learned/summary.json` and their referenced NPZ files.
+
+```sh
+python experiments/anchor_inclusive_neural_retrain_20260912/analyze.py \
+    --frozen-summary "$FROZEN_SUMMARY" --learned-summary "$LEARNED_SUMMARY" --output outputs/geometry.json
+python experiments/temporal_scoring/analyze.py --results "$TIME_RESULTS" --output outputs/time_and_scoring.json
 ```
 
-The expected output is a five-page PDF: the scientific body, conclusion, and
-Ethical Considerations finish on page 4; references begin on page 4 and
-continue on page 5.
-
-## Result Map
-
-- `experiments/anchor_inclusive_rebuild/results/frozen_reachability_summary.json`
-  supports Table 1, Table 3, and Figure 1 step 5.
-- `experiments/anchor_inclusive_neural_retrain_20260912/results/paper_results.json`
-  supports Table 2, Figure 2, and the learned-geometry discussion.
-- `experiments/matched_dormancy/matched_summary.json` supports the matched
-  long-gap/short-gap paragraph, including coverage and conditional uncertainty.
-- `experiments/review_robustness_20260923/results/within_family_summary.json`
-  supports the within-family zero-blocked-hit check.
-- `experiments/review_robustness_20260923/results/analysis.json` and the two
-  arm summaries support the fixed September bandwidth, scorer, and encoder checks.
-- `paper/figures/source_data/` contains the exact rows consumed by the two
-  Figure 2 generator and the aggregate partition values shown in Figure 1.
-- `paper/CLAIM_SOURCE_LEDGER.json` maps manuscript claims to these public
-  reviewer files.
-
-## Full Replay Boundary
-
-Full replay requires the public H&M Personalized Fashion Recommendations
-transactions and article metadata, normalized 384-dimensional product
-embeddings in the article-index order expected by the scripts, and the
-registered cohort artifacts. These large inputs and user-level outputs are not
-redistributed. The code exposes the history boundary, candidate construction,
-training objective, ranking rule, seed handling, bootstrap procedure, and
-transition accounting used for the retained summaries.
-
-For the matched dormancy comparison, the included executable check reconstructs
-aggregate statistics and intervals; it does not regenerate user-level matches
-or full-catalog certificates. Its README states the exact pairing procedure
-and the additional input boundary.
+The temporal evaluator covers whole-window counts, strictly pre-return counts on the fixed catalog, and items seen in purchases before return. For the event-seen catalog, full-cohort retrieval counts an unavailable target as a miss. Certificate rates use available targets. The [released analysis](experiments/temporal_scoring/results/analysis_complete.json) includes both denominators and per-seed transition counts.

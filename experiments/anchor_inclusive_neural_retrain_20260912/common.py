@@ -197,12 +197,15 @@ def require_exact_fields(actual: dict[str, Any], expected: dict[str, Any], label
             raise ValueError(f"{label} lock mismatch: {field}")
 
 
-def registered_run_contract(family: str, seed: int) -> dict[str, Any]:
+def registered_run_contract(family: str, seed: int, rebuilt_hashes: dict[str, str] | None = None) -> dict[str, Any]:
     if family not in REGISTERED_FAMILY_PROTOCOLS:
         raise ValueError(f"unregistered model family: {family}")
     if seed not in REGISTERED_GATE_SEEDS:
         raise ValueError(f"unregistered full-run seed: {seed}")
     shared = json.loads(json.dumps(REGISTERED_SHARED_PROTOCOL))
+    if rebuilt_hashes is not None:
+        shared["input"].update(rebuilt_hashes)
+        shared["input"]["origin"] = "independent_rebuild"
     family_contract = json.loads(json.dumps(REGISTERED_FAMILY_PROTOCOLS[family]))
     return {
         "shared": shared,
@@ -360,6 +363,7 @@ def load_embedding_assets(
     embedding_manifest_path: Path,
     *,
     smoke: bool,
+    rebuilt_inputs: bool = False,
 ) -> tuple[np.ndarray, dict[str, Any]]:
     manifest = json.loads(embedding_manifest_path.read_text(encoding="utf-8"))
     if manifest.get("representation") != EMBEDDING_REPRESENTATION:
@@ -371,7 +375,14 @@ def load_embedding_assets(
         raise ValueError("embedding matrix must contain padding plus item rows")
     if not smoke and embeddings.shape != (91512, 384):
         raise ValueError("full AIGRU-02 run requires the locked 91512x384 embedding matrix")
-    if not smoke:
+    if rebuilt_inputs:
+        fields = {k: v for k, v in LOCKED_EMBEDDING_FIELDS.items() if k not in {"hm_phase2_data_sha256", "embedding_sha256"}}
+        fields.update(article_order_sha256="049a2d14fcacca855e82036770e031e77517f9376f8bd82530498d123df496cc",
+                      ordered_text_sha256="9e01075f43ed03e69b180a07b3c4d4c00c3712645d0346ce5c85cf5aee31adb2")
+        require_exact_fields(manifest, fields, "rebuilt product embeddings")
+        if embeddings.dtype != np.float32 or not np.allclose(np.linalg.norm(embeddings[1:], axis=1), 1.0, rtol=0, atol=2e-5):
+            raise ValueError("Rebuilt product embeddings must be normalized float32 rows")
+    elif not smoke:
         if sha256_file(embedding_manifest_path) != LOCKED_EMBEDDING_MANIFEST_SHA256:
             raise ValueError("rich embedding manifest file hash is not the registered lock")
         if sha256_file(embedding_path) != LOCKED_EMBEDDING_SHA256:
@@ -387,6 +398,7 @@ def load_prepared_sequences(
     prepared_manifest_path: Path,
     *,
     smoke: bool = False,
+    rebuilt_inputs: bool = False,
 ) -> tuple[dict[str, np.ndarray], dict[str, Any]]:
     manifest = json.loads(prepared_manifest_path.read_text(encoding="utf-8"))
     if manifest.get("schema") != PREPARED_SCHEMA:
@@ -397,7 +409,11 @@ def load_prepared_sequences(
         raise ValueError("training and validation users overlap")
     if manifest.get("prepared_npz_sha256") != sha256_file(prepared_path):
         raise ValueError("prepared sequence hash mismatch")
-    if not smoke:
+    if rebuilt_inputs:
+        portable = {k: v for k, v in LOCKED_PREPARED_FIELDS.items() if k not in
+                    {"source_manifest_sha256", "source_bundle_sha256", "prepared_npz", "prepared_npz_sha256"}}
+        require_exact_fields(manifest, portable, "rebuilt training cohort")
+    elif not smoke:
         if sha256_file(prepared_manifest_path) != LOCKED_PREPARED_MANIFEST_SHA256:
             raise ValueError("prepared manifest file hash is not the registered AIGRU-02 lock")
         if sha256_file(prepared_path) != LOCKED_PREPARED_NPZ_SHA256:
@@ -412,6 +428,8 @@ def load_prepared_sequences(
             "validation_offsets": np.asarray(data["validation_offsets"], dtype=np.int64),
             "validation_targets": np.asarray(data["validation_targets"], dtype=np.int64),
         }
+    if rebuilt_inputs and ndarray_bundle_sha256(sorted(arrays.items())) != "20ddaf224d106971835a41e58922d9162d965deddaf114f6e8c4ddcfa2f44385":
+        raise ValueError("Training or validation sequence content differs from the paper")
     for split in ("train", "validation"):
         targets = arrays[f"{split}_targets"]
         offsets = arrays[f"{split}_offsets"]

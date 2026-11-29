@@ -17,6 +17,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--prepared-npz", required=True)
     parser.add_argument("--prepared-manifest", required=True)
+    parser.add_argument("--rebuilt-inputs", action="store_true", help="Verify a locally rebuilt cohort by sequence content")
     parser.add_argument("--n-items", type=int, default=91512)
     parser.add_argument("--negatives", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=20260912)
@@ -26,7 +27,7 @@ def main() -> None:
 
     prepared_path = Path(args.prepared_npz)
     manifest_path = Path(args.prepared_manifest)
-    arrays, _ = load_prepared_sequences(prepared_path, manifest_path)
+    arrays, _ = load_prepared_sequences(prepared_path, manifest_path, rebuilt_inputs=args.rebuilt_inputs)
     targets = arrays["validation_targets"]
     output_path = Path(args.output_npz)
     content_hash = write_validation_candidates(

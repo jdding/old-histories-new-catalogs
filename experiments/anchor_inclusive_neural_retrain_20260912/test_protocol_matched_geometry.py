@@ -4,12 +4,22 @@ import numpy as np
 import torch
 
 import prepare_sequences
+from common import canonical_json_sha256, registered_run_contract
 from analyze import interval_strictly_negative, interval_strictly_positive
 from analyze_transitions import account
 from model import GRU4RecSBERT, right_padded_lengths
 
 
 class ProtocolMatchedGeometryTest(unittest.TestCase):
+    def test_rebuilt_contract_records_its_input_without_changing_archived_protocol(self):
+        historic = registered_run_contract("gru4rec-sbert", 42)
+        rebuilt = registered_run_contract("gru4rec-sbert", 42, {"embedding_sha256": "new-digest"})
+        self.assertEqual(rebuilt["shared"]["input"]["embedding_sha256"], "new-digest")
+        self.assertEqual(rebuilt["shared"]["input"]["origin"], "independent_rebuild")
+        self.assertEqual(rebuilt["shared_sha256"], canonical_json_sha256(rebuilt["shared"]))
+        self.assertEqual(rebuilt["family"], historic["family"])
+        self.assertEqual(registered_run_contract("gru4rec-sbert", 42), historic)
+
     def test_split_is_deterministic(self):
         values = {prepare_sequences.stable_user_split(f"u{i}", 10) for i in range(100)}
         self.assertEqual(values, {"train", "validation"})
