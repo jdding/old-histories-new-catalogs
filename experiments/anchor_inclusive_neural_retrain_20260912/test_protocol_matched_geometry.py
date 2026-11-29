@@ -1,16 +1,29 @@
+import os
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import torch
 
 import prepare_sequences
-from common import canonical_json_sha256, registered_run_contract
+from common import canonical_json_sha256, executable_provenance, registered_run_contract
 from analyze import interval_strictly_negative, interval_strictly_positive
 from analyze_transitions import account
 from model import GRU4RecSBERT, right_padded_lengths
 
 
 class ProtocolMatchedGeometryTest(unittest.TestCase):
+    def test_zip_uses_file_hashes_without_querying_a_parent_repository(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "experiments" / "geometry" / "common.py"
+            with patch("common.__file__", str(source)), patch.dict(os.environ, {}, clear=True), \
+                 patch("common.subprocess.check_output", side_effect=AssertionError("unexpected git call")):
+                recorded = executable_provenance([Path(__file__)], torch.device("cpu"))
+        self.assertIsNone(recorded["git_commit"])
+        self.assertIn(Path(__file__).name, recorded["code_sha256"])
+
     def test_rebuilt_contract_records_its_input_without_changing_archived_protocol(self):
         historic = registered_run_contract("gru4rec-sbert", 42)
         rebuilt = registered_run_contract("gru4rec-sbert", 42, {"embedding_sha256": "new-digest"})

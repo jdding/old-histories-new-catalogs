@@ -329,17 +329,13 @@ def resolve_device(requested: str) -> torch.device:
 
 def executable_provenance(code_paths: list[Path], device: torch.device) -> dict[str, Any]:
     repo = Path(__file__).resolve().parents[2]
-    try:
-        git_commit = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=repo, text=True
-        ).strip()
-        git_dirty = bool(
-            subprocess.check_output(
-                ["git", "status", "--porcelain"], cwd=repo, text=True
-            ).strip()
-        )
-    except (OSError, subprocess.CalledProcessError):
-        git_commit, git_dirty = os.environ.get("SOURCE_GIT_COMMIT"), None
+    git_commit, git_dirty = os.environ.get("SOURCE_GIT_COMMIT"), None
+    if (repo / ".git").exists():
+        try:
+            git_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+            git_dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=repo, text=True).strip())
+        except (OSError, subprocess.CalledProcessError):
+            git_commit, git_dirty = os.environ.get("SOURCE_GIT_COMMIT"), None
     return {
         "code_sha256": {path.name: sha256_file(path) for path in code_paths},
         "runtime": {
