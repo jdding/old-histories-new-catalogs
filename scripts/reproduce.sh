@@ -48,6 +48,9 @@ frozen)
     python experiments/temporal_scoring/frozen_profiles.py --manifest "$out/prepared/manifest.json" \
         --prefix-dir "$out/prefixes" --output "$out/frozen_protocols.json"
     ;;
+return-day)
+    python scripts/return_day.py --run-dir "$out"
+    ;;
 conditioned)
     python scripts/conditional_hits.py --run-dir "$out"
     ;;
@@ -87,7 +90,7 @@ temporal)
     python experiments/temporal_scoring/replay_gains.py --run-dir "$out"
     ;;
 *)
-    echo "Usage: bash scripts/reproduce.sh {check|frozen|conditioned|matched|grid|learned|temporal}" >&2
+    echo "Usage: bash scripts/reproduce.sh {check|frozen|conditioned|matched|grid|return-day|learned|temporal}" >&2
     exit 2
     ;;
 esac

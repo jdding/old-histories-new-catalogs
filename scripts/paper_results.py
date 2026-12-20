@@ -63,13 +63,47 @@ def main():
               f"          {100*hit['frozen']:.2f} / {100*hit['learned_mean']:.2f}"
               f"         {100*hit['delta']:+.3f}      [{100*lo:.3f}, {100*hi:.3f}]")
 
-    print("\nTable 3. Coordinate AUC and median popularity among reachable targets")
+    print("\nTable 3. September first items, by exclusion test")
+    day = json.loads((EXPERIMENTS / "return_day/september.json").read_text())
+    cells = day["first"]["cdp_then_mp"]
+    print("CDP   M/p    Targets    kNN hits    Equal hits")
+    for a, b in ("BB", "BR", "RB", "RR"):
+        cell = cells[a + b]
+        print(f"{a}      {b}    {cell['n']:8,d}    {cell['knn_hits']:8d}    {cell['equal_hits']:10d}")
+    for field in ("n", "knn_hits", "equal_hits"):
+        check(sum(c[field] for c in cells.values()), day["first"][field], field)
+    sep = partition[-1]
+    check(day["users"], int(sep["n"]), "September users")
+    check(day["first"]["n"], day["users"], "first items")
+    check(cells["BB"]["n"] + cells["BR"]["n"], int(sep["blocked"]), "CDP blocked")
+    check(day["first"]["knn_hits"], int(sep["all_hits"]), "kNN hits")
+    check(cells["BR"]["n"] + cells["RB"]["n"], day["first"]["changed"], "label changes")
+    check(cells["BB"]["knn_hits"] + cells["RB"]["knn_hits"], 0, "M/p blocked hits")
+    check(cells["BB"]["equal_hits"] + cells["BR"]["equal_hits"], 0, "CDP blocked hits")
+    check(cells["BR"]["knn_hits"], len(day["blocked_knn_hits"]), "cross-family hits")
+    check(day["distinct"], day["eligible_items"]["n"] + day["unavailable_items"], "basket size")
+    m = day["all_users"]["metrics"]
+    check(int(sep["blocked"]) - day["reachable_elsewhere"], m["all_blocked"]["n"], "all blocked")
+    check(m["share_blocked"]["pct"] - m["first_blocked"]["pct"],
+          m["share_blocked_minus_first_blocked"]["delta_pp"], "basket shift")
+    print("Return-day user means (%)")
+    for name in ("first_blocked", "share_blocked", "all_blocked", "any_knn", "any_equal",
+                 "recall_knn", "recall_equal"):
+        print(f"{name:>16}  {m[name]['pct']:.3f}")
+    print("September representation gains (pp), paired 95% intervals")
+    for protocol in ("window", "prior_pop", "prior_seen"):
+        for scorer in ("knn", "cdp"):
+            gain = temporal["learned_september"][protocol][scorer]
+            lo, hi = gain["ci95_hit10_delta_pp"]
+            print(f"{protocol:>10}  {scorer}  {gain['mean_hit10_delta_pp']:+.3f}  [{lo:.3f}, {hi:.3f}]")
+
+    print("\nSection 4. Coordinate AUC and median popularity among reachable targets")
     print("Window       C      D      P    P median (hit/miss)")
     pairs = rows(EXPERIMENTS / "anchor_inclusive_rebuild/results/reachable_pairs.csv")
     by_key = {(p["window"], p["coordinate"]): p for p in pairs}
     coords = ("centroid", "density", "popularity")
     if len(pairs) != 9 or set(by_key) != {(w, c) for w in WINDOWS for c in coords}:
-        raise ValueError("Table 3 needs all three coordinates in every window")
+        raise ValueError("The AUC analysis needs all three coordinates in every window")
     for w in WINDOWS:
         profile = frozen["reachable_coordinate_auc"][w]
         values = []

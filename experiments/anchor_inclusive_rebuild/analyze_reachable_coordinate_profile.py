@@ -51,7 +51,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project", default=str(Path(__file__).resolve().parents[2]))
     parser.add_argument("--receipts", type=Path, help="Directory containing the three frozen_YYYY-MM.npz files")
-    parser.add_argument("--counts-csv", type=Path, help="Export aggregate hit/miss comparisons for Table 3")
+    parser.add_argument("--counts-csv", type=Path, help="Export aggregate hit/miss comparisons for the Section 4 AUC analysis")
     parser.add_argument("--output", required=True)
     parser.add_argument("--bootstrap-resamples", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=20260814)

@@ -24,6 +24,7 @@ python -m pip install sentence-transformers
 bash scripts/reproduce.sh frozen
 bash scripts/reproduce.sh conditioned > outputs/conditioned.json
 bash scripts/reproduce.sh grid > outputs/grid.json
+bash scripts/reproduce.sh return-day > outputs/return_day.json
 bash scripts/reproduce.sh matched > outputs/matched.json
 # The remaining stages require the training setup and a CUDA GPU.
 bash scripts/reproduce.sh learned
@@ -33,6 +34,7 @@ bash scripts/reproduce.sh temporal
 - **frozen** builds the mapping and text embeddings, extracts cohorts, ranks the full catalog and prepares pre-return counts. The encoder needs access to the MiniLM model. Independent embedding builds may differ numerically.
 - **conditioned** restricts each contrast to strata containing both reachable and blocked targets. It uses 9,999 within-stratum permutations. The bootstrap summaries are descriptive.
 - **grid** rescans each full catalog on CPU. It selects one shared setting on May and July by Hit@10, weighting each user equally across appearances, then breaks ties by NDCG@10, proximity to equal weights and grid order. On the original September evaluation the selected weights (1,1,2) hit 319 of 1,368 reachable targets, equal weights hit 328 and the union hit 531. The union allows a different choice per target. It cannot establish impossibility outside this grid. The two popularity screens bracket the size of the reachable set at the cutoff rank.
+- **return-day** computes [Table 3 and the basket comparison](experiments/return_day/README.md). It reads the raw transactions again and uses the frozen stage only.
 - **matched** reads the transaction log again and rebuilds the [nine comparisons](experiments/matched_dormancy/README.md). Both this stage and the grid scan can be expensive. The JSON outputs contain aggregate counts only.
 - **learned** trains seeds 42, 43 and 44 and writes `outputs/hm/geometry.json`. **temporal** consumes these runs and writes `outputs/hm/time_results/analysis.json`. See the [training setup](experiments/anchor_inclusive_neural_retrain_20260912/README.md) before allocating compute.
 
@@ -82,7 +84,7 @@ python experiments/temporal_scoring/frozen_profiles.py --manifest "$out/prepared
 
 The mapping builder repeatedly removes customers and articles with fewer than five remaining purchase events. It sorts the surviving article IDs, assigns rows starting at one, and checks the digest of all 91,511 rows. This determines the embedding vocabulary. The cohort extractor scans the **original transaction log**, including the gap-start day. The reporting cohort includes 18,437 May and 27,774 July returns. Excluding all May/July users leaves 19,444 September returns.
 
-The saved frozen receipts contain the rank, dominator count and target coordinates per return. Table 3 uses reachable targets only. Its AUC is the fraction of hit–miss pairs where the hit has a higher coordinate value, with half credit for ties. The public counts contain one row per window and coordinate.
+The saved frozen receipts contain the rank, dominator count and target coordinates per return. The coordinate profile in Section 4 uses reachable targets only. Its AUC is the fraction of hit–miss pairs where the hit has a higher coordinate value, with half credit for ties. The public counts contain one row per window and coordinate.
 
 ## Learned representations and time protocols
 
