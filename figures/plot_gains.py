@@ -26,7 +26,7 @@ plt.rcParams.update(
         "axes.labelsize": 6.5,
         "xtick.labelsize": 6.1,
         "ytick.labelsize": 6.1,
-        "legend.fontsize": 5.9,
+        "legend.fontsize": 6.2,
         "figure.dpi": 180,
         "savefig.dpi": 320,
         "pdf.fonttype": 42,
@@ -107,7 +107,7 @@ def intervention_figure(output: Path) -> None:
             f"{learned_value - frozen_value:+.2f} pp",
             ha="center",
             va="bottom",
-            fontsize=5.6,
+            fontsize=6.2,
             color="#4D5459",
             bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.15},
         )
@@ -134,7 +134,7 @@ def intervention_figure(output: Path) -> None:
         fontweight="bold",
     )
     top.set_title(
-        "Blocked targets decrease under learned geometry",
+        "CDP blockage before and after the update",
         loc="left",
         fontsize=6.5,
         fontweight="bold",
@@ -180,7 +180,7 @@ def intervention_figure(output: Path) -> None:
         fontweight="bold",
     )
     bottom.set_title(
-        "September gains by scoring rule",
+        "Hit@10 gains in the September window",
         loc="left",
         fontsize=6.5,
         fontweight="bold",

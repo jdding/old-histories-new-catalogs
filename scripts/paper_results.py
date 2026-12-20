@@ -1,5 +1,6 @@
 """Reconstruct the paper tables and verify the inputs to Figures 1 and 2."""
 
+import argparse
 import csv
 import json
 from math import isclose
@@ -22,7 +23,49 @@ def check(actual, expected, label):
         raise ValueError(f"{label}: calculated {actual}, expected {expected}")
 
 
+def direct_gru(users, data):
+    """Recompute the seed mean on the user-disjoint cohort, never the raw September cohort."""
+    if (users, data["catalog_size"], data["excluded_users"]) != (19444, 40860, 11067):
+        raise ValueError("Expected the held-out September window and the full catalog")
+    hits = data["hits_by_seed"]
+    if set(hits) != {"42", "43", "44"} or any(
+        type(count) is not int or not 0 <= count <= users for count in hits.values()
+    ):
+        raise ValueError("Expected one valid hit count for each of seeds 42, 43, 44")
+    rate = sum(hits.values()) / (users * len(hits))
+    check(rate, data["mean_hit10"], "direct GRU Hit@10")
+    return rate
+
+
+def show_direct(users, data):
+    rate = direct_gru(users, data)
+    counts = " / ".join(str(data["hits_by_seed"][s]) for s in ("42", "43", "44"))
+    print(f"Section 5. Direct GRU without explicit popularity, {users:,} held-out users, "
+          f"{data['catalog_size']:,} items\nHits (42 / 43 / 44) = {counts}. Mean Hit@10 = {rate:.3%}")
+
+
+def show_rebuilt(path):
+    window = json.loads(path.read_text())["windows"]["2020-09"]
+    seeds = window["learned_by_seed"]
+    n = window["n"]
+    if window["report_scope"] != "selection_disjoint" or len(seeds) != 3:
+        raise ValueError("Use the user-disjoint September window with three checkpoints")
+    for row in seeds:
+        check(row["direct"]["n"], n, "direct GRU seed denominator")
+        check(row["direct"]["hit10"], row["direct_hits"] / n, "direct GRU seed Hit@10")
+    check(window["learned_mean"]["direct"]["n"], n, "direct GRU mean denominator")
+    show_direct(n, dict(catalog_size=window["catalog_size"], excluded_users=window["excluded_users"],
+                        hits_by_seed={str(r["seed"]): r["direct_hits"] for r in seeds},
+                        mean_hit10=window["learned_mean"]["direct"]["hit10"]))
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--geometry", type=Path, help="Show only the direct GRU result from a local analyze.py run")
+    args = parser.parse_args()
+    if args.geometry:
+        show_rebuilt(args.geometry)
+        return
     frozen = json.loads((EXPERIMENTS / "anchor_inclusive_rebuild/results/frozen_reachability_summary.json").read_text())
     geometry = json.loads((EXPERIMENTS / "anchor_inclusive_neural_retrain_20260912/results/paper_results.json").read_text())["windows"]
     temporal = json.loads((EXPERIMENTS / "temporal_scoring/results/analysis_complete.json").read_text())
@@ -49,7 +92,7 @@ def main():
         print(f"{w}  {n:>6,}  {rates[0]:9.2f}  {prior['blocked_percent_among_available']:10.2f}  {rates[1]:11.2f}  {rates[2]:14.2f}")
 
     print("\nTable 2 and Figure 2a. Completed-window kNN–popularity")
-    print("Window    Blocked (%) F/L     Hit@10 (%) F/L     Delta (pp)   95% CI (pp)")
+    print("Window    CDP blocked (%) F/L     Hit@10 (%) F/L     Delta (pp)   95% CI (pp)")
     for row in blockage:
         w = row["window"]
         result = geometry[w]
@@ -62,6 +105,9 @@ def main():
         print(f"{w}   {100*blocked['frozen']:.2f} / {100*blocked['learned_mean']:.2f}"
               f"          {100*hit['frozen']:.2f} / {100*hit['learned_mean']:.2f}"
               f"         {100*hit['delta']:+.3f}      [{100*lo:.3f}, {100*hi:.3f}]")
+
+    print()
+    show_direct(int(partition[-1]["n"]), geometry["2020-09"]["direct_gru"])
 
     print("\nTable 3. September first items, by exclusion test")
     day = json.loads((EXPERIMENTS / "return_day/september.json").read_text())

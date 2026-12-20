@@ -32,6 +32,20 @@ python "$nn/analyze.py" --frozen-summary "$out/frozen_summary.json" \
 
 The rebuilt-input check verifies the user split, the numerical contents of the training and validation sequences, and the ordered article texts before training. The checkpoint records the actual embedding and input hashes for this run. The original input checks remain available for replay with the archived files. Training uses 86,117 examples from 28,518 users and validates on 9,704 examples from 3,195 users. Every validation target has 1,000 fixed negatives.
 
+## Direct sequence scoring
+
+For each selected checkpoint, the direct scorer uses the normalized final GRU state and normalized projected item vectors. Their dot product contains no explicit popularity term. The two scoring rules in Figure 2 instead use only the item side of the trained model. All three rules use the same histories, candidates and targets.
+
+The evaluator stores one-based ranks for the first source-ordered target in each return. Its September files include 30,511 users. The analysis excludes all 11,067 users seen in either the May or July cohort before counting hits. In the resulting 19,444-user cohort there are 40,860 candidates. Reading the unfiltered summary gives a different denominator.
+
+After the learned stage, print your own result without retraining.
+
+```sh
+python scripts/paper_results.py --geometry outputs/hm/geometry.json
+```
+
+The [paper aggregates](results/paper_results.json) report 112, 106 and 117 hits for seeds 42, 43 and 44. Compute the mean as (112 + 106 + 117) / (3 × 19,444), or 0.5743%. This is a descriptive checkpoint comparison. The GRU was trained for next-item prediction on pre-gap histories and received no additional tuning for the return task.
+
 ## September gains by scorer
 
 On a CUDA machine, use the frozen receipts, learned checkpoints and purchase prefixes from the commands above.

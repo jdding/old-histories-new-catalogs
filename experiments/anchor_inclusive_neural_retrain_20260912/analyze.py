@@ -116,6 +116,8 @@ def load_learned(summary_path: Path) -> tuple[dict[str, Any], dict[str, dict[str
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     if summary.get("run_scope") != "full":
         raise ValueError("learned summary is not full")
+    if set(summary["seeds"]) != {"42", "43", "44"}:
+        raise ValueError("Expected three learned seeds (42, 43, 44)")
     seeds = {}
     for seed, seed_row in summary["seeds"].items():
         seeds[seed] = {}
@@ -181,12 +183,18 @@ def main() -> None:
                 raise ValueError(f"learned/frozen catalog mismatch: {seed}/{window}")
             if not np.array_equal(row["target_indices"], f["target_indices"]):
                 raise ValueError(f"learned/frozen target mismatch: {seed}/{window}")
+            if (row["direct_ranks"].shape != uids.shape
+                    or not np.issubdtype(row["direct_ranks"].dtype, np.integer)
+                    or not np.all((row["direct_ranks"] >= 1) &
+                                  (row["direct_ranks"] <= len(f["catalog_articles"])))):
+                raise ValueError(f"Invalid one-based direct ranks: {seed}/{window}")
             learned_geometry_ranks.append(row["geometry_ranks"].astype(np.int64))
             learned_direct_ranks.append(row["direct_ranks"].astype(np.int64))
             learned_counts.append(row["dominators"].astype(np.int64))
             learned_rows.append({
                 "seed": int(seed),
                 "direct": metrics(row["direct_ranks"], mask),
+                "direct_hits": int(np.count_nonzero(row["direct_ranks"][mask] <= 10)),
                 "geometry": metrics(row["geometry_ranks"], mask),
                 "cdp_ge_10": float((row["dominators"][mask] >= 10).mean()),
             })
@@ -213,6 +221,8 @@ def main() -> None:
         report[window] = {
             "report_scope": "selection_disjoint" if window == TEST_WINDOW else "full",
             "n": int(mask.sum()),
+            "catalog_size": len(f["catalog_articles"]),
+            "excluded_users": int((~mask).sum()),
             "frozen_cdp_dominance": frozen_dominance,
             "frozen_reachable": {
                 "fraction": float(reachable[mask].mean()),

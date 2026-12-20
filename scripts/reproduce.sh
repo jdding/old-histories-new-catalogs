@@ -84,6 +84,7 @@ learned)
         --output-dir "$out/learned" --summary "$out/learned/learned_summary.json"
     python "$nn/analyze.py" --frozen-summary "$out/frozen_summary.json" \
         --learned-summary "$out/learned/learned_summary.json" --output "$out/geometry.json"
+    python scripts/paper_results.py --geometry "$out/geometry.json"
     ;;
 temporal)
     test -s "$out/learned/learned_summary.json"
