@@ -12,6 +12,30 @@ python figures/plot_gains.py
 
 Figure 2 is written to `outputs/figure2.pdf`. Panel (a) compares frozen and learned blockage in all three windows. Panel (b) uses the completed-window protocol in September. For each scorer, the contribution of a group is its gained hits minus lost hits, divided by **all 19,444 returns** and averaged over seeds 42–44. The intervals in panel (b) use 2,000 paired-user resamples. Table 2 uses 1,000, so its September interval can differ even when its overall point estimate agrees.
 
+## Stage commands
+
+Use Python 3.12 and a C++17 compiler. The CPU checks were exercised with NumPy 2.3.5. From an activated environment, run `bash scripts/reproduce.sh check` for the data-free checks below. Recomputing the paper tables from released aggregates does not train a model or regenerate H&M predictions.
+
+For the data-dependent stages, obtain the [H&M competition data](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data) separately. Use an absolute path to the directory containing the original CSVs. The first stage writes to a fresh `outputs/hm` directory. Keep the input and output paths stable across stages. The stage commands replace the individual commands below for the same run.
+
+```sh
+export HM_DATA=/absolute/path/to/hm
+python -m pip install sentence-transformers
+bash scripts/reproduce.sh frozen
+bash scripts/reproduce.sh conditioned > outputs/conditioned.json
+bash scripts/reproduce.sh grid > outputs/grid.json
+bash scripts/reproduce.sh matched > outputs/matched.json
+# The remaining stages require the training setup and a CUDA GPU.
+bash scripts/reproduce.sh learned
+bash scripts/reproduce.sh temporal
+```
+
+- **frozen** builds the mapping and text embeddings, extracts cohorts, ranks the full catalog and prepares pre-return counts. The encoder needs access to the MiniLM model. Independent embedding builds may differ numerically.
+- **conditioned** restricts each contrast to strata containing both reachable and blocked targets. It uses 9,999 within-stratum permutations. The bootstrap summaries are descriptive.
+- **grid** rescans each full catalog on CPU. It selects one shared setting on May and July by Hit@10, weighting each user equally across appearances, then breaks ties by NDCG@10, proximity to equal weights and grid order. On the original September evaluation the selected weights (1,1,2) hit 319 of 1,368 reachable targets, equal weights hit 328 and the union hit 531. The union allows a different choice per target. It cannot establish impossibility outside this grid. The two popularity screens bracket the size of the reachable set at the cutoff rank.
+- **matched** reads the transaction log again and rebuilds the [nine comparisons](experiments/matched_dormancy/README.md). Both this stage and the grid scan can be expensive. The JSON outputs contain aggregate counts only.
+- **learned** trains seeds 42, 43 and 44 and writes `outputs/hm/geometry.json`. **temporal** consumes these runs and writes `outputs/hm/time_results/analysis.json`. See the [training setup](experiments/anchor_inclusive_neural_retrain_20260912/README.md) before allocating compute.
+
 ## Check the implementation on CPU
 
 ```sh

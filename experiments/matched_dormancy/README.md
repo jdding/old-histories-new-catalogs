@@ -20,6 +20,16 @@ is 20260912. Seeds 20260913 and 20260914 vary controls, retaining the same
 dormant subset. September dormant users exclude May/July selection users;
 September controls exclude the union of selected earlier controls across seeds.
 
+## Rebuild pairs from transactions
+
+After the [frozen stage](../../ARTIFACT_QUICKSTART.md), run
+`bash scripts/reproduce.sh matched > outputs/matched.json` from the repository root.
+The [extractor](extract_short.cpp) finds short-gap candidates in the original log.
+The [matching script](../../scripts/matched_returns.py) reconstructs the pairings,
+scores the selected controls and reports the contrasts. The original log yielded
+19,611 candidates across windows. Keep the mapping, input log and all intermediate
+files local.
+
 ## Summary Check
 
 From the repository root:
@@ -40,9 +50,8 @@ for the binary blockage contrast.
 
 Point estimates are checked to numerical precision; interval endpoints are
 checked at the paper's two decimal places. NumPy 1.26.4 reproduces the retained
-full-precision intervals. NumPy 2.5.2 changes one July endpoint by 0.00037
-percentage points through a discrete sampling boundary, leaving every reported
-endpoint unchanged. Full-precision original results remain in the JSON.
+full-precision intervals. With NumPy 2.3.5, one July upper endpoint differed by 0.00037
+percentage points. Both values round to 13.64 at paper precision. Full-precision original results remain in the JSON.
 
 The reported differences are conditional associations in the matched samples,
 not causal effects or estimates for unmatched users. Pairing sensitivities

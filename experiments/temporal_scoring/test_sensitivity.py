@@ -78,7 +78,7 @@ class SensitivityTests(unittest.TestCase):
     def test_real_selected_checkpoints_load_without_training(self):
         neural = ROOT / "experiments/anchor_inclusive_neural_retrain_20260912"
         if not all((neural / f"results/train/seed{seed}/gru4rec_sbert_seed{seed}.json").is_file() for seed in (42, 43, 44)):
-            self.skipTest("Optional original-checkpoint test: receipts and weights are omitted from the reviewer artifact")
+            self.skipTest("Optional original-checkpoint test: receipts and weights are omitted from the public release")
         module = load_model_module(neural / "model.py")
         em = ROOT / "experiments/rich_text_representation_sensitivity/assets/r006_rich_reserialized_embeddings.json"
         for seed in (42, 43, 44):

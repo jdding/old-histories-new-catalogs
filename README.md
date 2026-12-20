@@ -1,12 +1,14 @@
-# Old Histories, New Catalogs
+# Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation
 
-Can changing the weights on a returning shopper's old purchase history bring a missed item into the top ten? This repository contains the code and aggregate results for *Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation*.
+**Jiandong Ding** · Fudan University · Accepted at **WSDM 2027** (Short Paper)
+
+Can changing the weights on a returning shopper's old purchase history bring a missed item into the top ten?
 
 We compare the purchased target with every catalog item on centroid similarity, density similarity and popularity. Ten items that dominate the target rule it out for every strictly increasing fusion of these three measures. The kNN–popularity scorer uses maximum similarity, so its hits provide a separate empirical comparison.
 
-## Reproduce the paper tables
+## Check the published aggregates
 
-From the extracted repository, run the following with Python 3. No dataset, GPU or third-party package is needed for this command.
+From the repository root, run the following with Python 3. No dataset, GPU or third-party package is needed for this command.
 
 ```sh
 python3 scripts/paper_results.py
@@ -24,4 +26,23 @@ The output follows Tables 1–3 and Figure 2. For the 19,444 September returns, 
 
 ## Run the evaluators
 
-The [reproduction guide](ARTIFACT_QUICKSTART.md) covers installation, plotting Figure 2, a small end-to-end CPU example, and rebuilding the cohort and frozen scores from the H&M data. It also identifies the inputs used by the learned and temporal analyses. The downloadable artifact contains code and aggregate counts. Customer records and trained weights are outside the download.
+The [reproduction guide](ARTIFACT_QUICKSTART.md) explains how to install the dependencies, check the pipeline on synthetic data and rebuild the experiments. With an activated Python environment, the following command runs the aggregate checks, regenerates Figure 2 and tests the implementation on CPU.
+
+```sh
+python -m pip install -r requirements.txt
+bash scripts/reproduce.sh check
+```
+
+For a fresh H&M run, start with `frozen`. Use `grid` to compare shared weights with the union of five settings, `conditioned` for comparisons within popularity or item strata, and `matched` for the long- and short-gap pairs. The `learned` and `temporal` stages train three seeds and replay the time protocols. These stages require separate access to H&M. Only code and aggregate results are included. Keep raw data, per-user outputs and checkpoints private.
+
+## Citation
+
+```bibtex
+@inproceedings{ding2027old,
+  author = {Ding, Jiandong},
+  title = {Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation},
+  booktitle = {Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining},
+  year = {2027},
+  note = {Short paper, accepted}
+}
+```

@@ -1,0 +1,41 @@
+"""Small tests for direction, tie handling, grid selection and hit accounting."""
+import unittest
+import numpy as np
+from fixed_grid import choose_config, ranks_and_dom, coordinate_keys, report
+
+
+class GridTest(unittest.TestCase):
+    def test_strict_and_tied(self):
+        keys = np.array([[3, 1, 1], [1, 1, 1], [1, 1, 1], [0, 1, 1]])
+        ranks, dom = ranks_and_dom(keys, 2)
+        self.assertEqual(dom, 1)
+        np.testing.assert_array_equal(ranks, [3] * 5)
+
+    def test_identical_items(self):
+        keys, _ = coordinate_keys(np.array([[1., 0.]]), np.array([[1., 0.]] * 12),
+                                  np.array([2] * 11 + [1]))
+        ranks, dom = ranks_and_dom(keys, 11)
+        self.assertEqual(dom, 11)
+        np.testing.assert_array_equal(ranks, [12] * 5)
+
+    def test_repeated_selection_users(self):
+        ranks = np.array([[1, 20, 20, 20, 20]] * 2 + [[20, 1, 20, 20, 20]])
+        choice, stats = choose_config(np.array([1, 1, 2]), ranks)
+        self.assertEqual(stats["weighted_hit10"][:2], [.5, .5])
+        self.assertEqual(choice, 1)
+
+    def test_coverage_and_disagreement(self):
+        f = dict(subset_names=["CP", "DP", "CDP"], method_names=np.array(["popularity"]),
+                 dominators=np.array([[10, 0, 0], [10, 10, 10], [0, 0, 0]]),
+                 matched_knn_ranks=np.array([2, 1, 12]), ranks=np.array([[2], [1], [15]]))
+        grid = np.full((3, 5), 12)
+        grid[0, 2] = grid[2, 3] = 1
+        dom = np.array([0, 10, 0])
+        keep = np.ones(3, bool)
+        row = report(f, keep, grid, dom, 3)
+        self.assertEqual([row[x] for x in ("any_weight", "selected_hits", "lost", "gained")], [2, 1, 1, 1])
+        self.assertEqual(row["CP"]["hits_added"], 1)
+        self.assertEqual(row["through"]["common_hits"], 1)
+        grid[1, 0] = 1
+        with self.assertRaises(ValueError):
+            report(f, keep, grid, dom, 3)
