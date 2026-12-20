@@ -14,7 +14,7 @@ From the repository root, run the following with Python 3. No dataset, GPU or th
 python3 scripts/paper_results.py
 ```
 
-The output follows Tables 1–3 and Figure 2. For the 19,444 held-out users in the September window, the four transition groups sum to **+0.737 percentage points** for kNN–popularity and **+0.209** for equal fusion. The largest positive contributions come from targets that stay reachable (+0.542) and targets that become reachable (+0.360), respectively.
+The output follows Tables 1–3 and Figure 2. It reports the share of kNN hits on reachable targets separately for completed-window counts (Table 1) and pre-return counts (Section 4). For the 19,444 held-out users in the September window, the four transition groups sum to **+0.737 percentage points** for kNN–popularity and **+0.209** for equal fusion. The largest positive contributions come from targets that stay reachable (+0.542) and targets that become reachable (+0.360), respectively.
 
 | Paper result | Inputs and calculation |
 | --- | --- |
@@ -28,7 +28,7 @@ The output follows Tables 1–3 and Figure 2. For the 19,444 held-out users in t
 | Section 4 controls | [Matched dormancy](experiments/matched_dormancy/README.md) and the [BGE encoder comparison](experiments/encoder_sensitivity/README.md). |
 | Supplementary analyses | [Density bandwidth and scorer variants](experiments/encoder_sensitivity/README.md) and [similarity near-ties](experiments/dominance_margins/README.md) extend the four-page paper. |
 
-The window names refer to their end dates. The September evaluation excludes users in either earlier cohort. We build a fixed vocabulary of 91,511 items by iteratively removing customers and articles with fewer than five remaining purchase events from the full log. Cohorts and counts use the original transactions. The pre-return checks vary count timing and candidate availability within this retrospective design.
+The window names refer to their end dates. Only September excludes all training and validation users. Its 19,444 shoppers appear in neither the May nor the July cohort. We build a fixed vocabulary of 91,511 items by iteratively removing customers and articles with fewer than five remaining purchase events from the full log. Cohorts and counts use the original transactions. The pre-return checks vary count timing and candidate availability within this retrospective design.
 
 ## What the popularity comparison measures
 
@@ -48,10 +48,12 @@ Across the three windows, the AUC of centroid or density similarity for identify
 
 ## Run the evaluators
 
-The [reproduction guide](ARTIFACT_QUICKSTART.md) explains how to install the dependencies, check the pipeline on synthetic data and rebuild the experiments. With an activated Python environment, the following command runs the aggregate checks, regenerates Figure 2 and tests the implementation on CPU.
+The [reproduction guide](ARTIFACT_QUICKSTART.md) explains how to install the dependencies, check the pipeline on synthetic data and rebuild the experiments. From a fresh checkout, use Python 3.12 and a C++17 compiler. The following commands create an isolated environment, run the aggregate checks, regenerate Figure 2 and test the implementation on CPU.
 
 ```sh
-python3 -m pip install -r requirements.txt
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
 bash scripts/reproduce.sh check
 ```
 

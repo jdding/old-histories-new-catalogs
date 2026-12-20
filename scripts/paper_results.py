@@ -78,8 +78,9 @@ def main():
         if tuple(row["window"] for row in series) != WINDOWS:
             raise ValueError("Figure windows must be May, July and September, in that order")
 
-    print("Table 1 and Figure 1. Blocked targets and completed-window kNN–popularity hits (%)")
-    print("Window    Users   Completed  Pre-return  Hit capture  Reachable miss")
+    print("Table 1, Figure 1 and Section 4. Frozen kNN–popularity with fixed catalogs (%)")
+    print("Window    Users   Blocked (win / pre)    Hit capture (win / pre)    Reachable miss (win)")
+    print("win = completed-window counts, pre = pre-return counts")
     for row in partition:
         w = row["window"]
         n, blocked, miss, hit, blocked_hit, all_hits = (int(row[key]) for key in
@@ -92,7 +93,14 @@ def main():
         rates = [100 * blocked / n, 100 * hit / all_hits, 100 * miss / (miss + hit)]
         for value, key in zip(rates, ("blocked_percent_among_available", "hit_capture_percent", "reachable_miss_percent")):
             check(value, complete[key], f"{w} {key}")
-        print(f"{w}  {n:>6,}  {rates[0]:9.2f}  {prior['blocked_percent_among_available']:10.2f}  {rates[1]:11.2f}  {rates[2]:14.2f}")
+        prior_hits = round(prior["hit10_full_cohort"] * n)
+        check(prior_hits / n, prior["hit10_full_cohort"], f"{w} pre-return hit rate")
+        if not 0 <= prior["blocked_hits"] <= prior_hits or prior_hits == 0:
+            raise ValueError(f"{w}: invalid pre-return hit counts")
+        prior_capture = 100 * (prior_hits - prior["blocked_hits"]) / prior_hits
+        check(prior_capture, prior["hit_capture_percent"], f"{w} pre-return hit capture")
+        print(f"{w}  {n:>6,}     {rates[0]:5.2f} / {prior['blocked_percent_among_available']:5.2f}"
+              f"              {rates[1]:5.2f} / {prior_capture:5.2f}                 {rates[2]:5.2f}")
 
     print("\nTable 2. September first items, by exclusion test")
     day = json.loads((EXPERIMENTS / "return_day/september.json").read_text())
@@ -117,6 +125,9 @@ def main():
     check(int(sep["blocked"]) - day["reachable_elsewhere"], m["all_blocked"]["n"], "all blocked")
     check(m["share_blocked"]["pct"] - m["first_blocked"]["pct"],
           m["share_blocked_minus_first_blocked"]["delta_pp"], "basket shift")
+    check(day["first"]["strict_changes"], 0, "strict M/p labels on first items")
+    print(f"Rounded kNN ties with M/p dominators: {day['first']['mp_tied_pairs']} pairs, "
+          f"{day['first']['strict_changes']} first-item labels change under strict scoring.")
     print("Return-day user means (%)")
     for name in ("first_blocked", "share_blocked", "all_blocked", "any_knn", "any_equal",
                  "recall_knn", "recall_equal"):
@@ -197,10 +208,17 @@ def main():
         check(arm["reachable"] + arm["added_by_cdp"] - arm["lost_by_cdp"], reachable, name)
         print(f"CDP vs {name}: {arm['added_by_cdp']} newly admitted, "
               f"{arm['hits_added']} kNN hits and {arm['grid_hits_added']} hits in the five-setting union.")
+    distinct = grid["selection"]["distinct_users"]
+    repeated = grid["2020-05"]["users"] + grid["2020-07"]["users"] - distinct
+    if not 0 <= repeated <= min(grid["2020-05"]["users"], grid["2020-07"]["users"]):
+        raise ValueError("Inconsistent May/July cohort sizes")
+    print(f"May/July selection: {distinct:,} distinct users, {repeated:,} in both windows, "
+          "equal total weight per user.")
     print(f"Shared weights {grid['selection']['weights']}: {sept['selected_hits']} hits. "
           f"Union: {sept['any_weight']} of {reachable:,} reachable targets.")
 
     print("\nTable 3 and Figure 2a. Completed-window kNN–popularity")
+    print("Only September excludes all training and validation users.")
     print("Window    CDP blocked (%) F/L     Hit@10 (%) F/L     Delta (pp)   95% CI (pp)")
     for row in blockage:
         w = row["window"]

@@ -12,6 +12,22 @@ python figures/plot_gains.py
 
 Figure 2 is written to `outputs/figure2.pdf`. Panel (a) compares frozen and learned blockage in all three windows. Panel (b) uses the completed-window protocol in September. For each scorer, the contribution of a group is its gained hits minus lost hits, divided by **all 19,444 returns** and averaged over seeds 42–44. The intervals in panel (b) use 2,000 paired-user resamples. Table 3 uses 1,000, so its September interval can differ even when its overall point estimate agrees.
 
+## Recorded experiment environments
+
+| Stage | Versions recorded for that run |
+| --- | --- |
+| CPU aggregate and synthetic checks | Python 3.12.13, NumPy 2.5.5, PyTorch 2.15.0 |
+| GRU4Rec-SBERT training, seeds 42–44 | Python 3.13.11, NumPy 2.3.5, PyTorch 2.7.1+cu118 |
+| September BGE encoder comparison | Sentence Transformers 5.4.1, PyTorch 2.7.0+cu128, NumPy 1.26.4 |
+
+The original frozen MiniLM manifest records the model and the embedding digest but omits the Sentence Transformers version. The BGE versions above apply only to the encoder comparison. For each new encoding run, keep the dependency versions with the embeddings.
+
+## Reading the tables
+
+With fixed catalogs, hit capture is the fraction of kNN hits on reachable targets. Both the hits and the reachability labels are evaluated under the same counting rule. The last two columns of Table 1 use completed-window counts. Section 4 also reports pre-return counts. The table command checks the latter against total hits and hits on blocked targets in each window.
+
+For Table 2, a target and an item that dominates it on maximum similarity and popularity can tie after rounding the final kNN score. The September first-item analysis checks whether any labels change when only dominators with strictly higher scores count. For Table 3, September excludes all May and July users, including everyone used to train or validate the projection.
+
 ## Conditional AUC and popularity coverage
 
 Run the frozen and grid stages below, then use the local grid output in the paper check.
@@ -39,7 +55,7 @@ The fraction (99.82%) pools counts from within-window pairs. AUCs are computed s
 
 ## Stage commands
 
-Use Python 3.12 and a C++17 compiler. For training, install a CUDA-enabled PyTorch build compatible with your driver and check that torch.cuda.is_available() returns True. The aggregate and synthetic checks run on CPU. The CPU checks were exercised with NumPy 2.3.5. From an activated environment, run `bash scripts/reproduce.sh check` for the data-free checks below. Recomputing the paper tables from released aggregates does not train a model or regenerate H&M predictions.
+Use Python 3.12 and a C++17 compiler. For training, install a CUDA-enabled PyTorch build compatible with your driver and check that torch.cuda.is_available() returns True. The aggregate and synthetic checks run on CPU. From an activated environment, run `bash scripts/reproduce.sh check` for the data-free checks below. Recomputing the paper tables from released aggregates does not train a model or regenerate H&M predictions.
 
 For the data-dependent stages, obtain the [H&M competition data](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data) separately. Use an absolute path to the directory containing the original CSVs. The first stage writes to a fresh `outputs/hm` directory. Keep the input and output paths stable across stages. The stage commands replace the individual commands below for the same run.
 
@@ -58,7 +74,7 @@ bash scripts/reproduce.sh temporal
 
 - **frozen** builds the mapping and text embeddings, extracts cohorts, ranks the full catalog and prepares pre-return counts. The encoder needs access to the MiniLM model. Independent embedding builds may differ numerically.
 - **conditioned** restricts each contrast to strata containing both reachable and blocked targets. It uses 9,999 within-stratum permutations. The bootstrap summaries are descriptive.
-- **grid** rescans each full catalog on CPU. It selects one shared setting on May and July by Hit@10, weighting each user equally across appearances, then breaks ties by NDCG@10, proximity to equal weights and grid order. On the original September evaluation the selected weights (1,1,2) hit 319 of 1,368 reachable targets, equal weights hit 328 and the union hit 531. The union allows a different choice per target. It cannot establish impossibility outside this grid. The two popularity screens bracket the size of the reachable set at the cutoff rank.
+- **grid** rescans each full catalog on CPU. It selects one shared setting on May and July by Hit@10, giving each distinct user total weight one (one half per appearance for the 8,167 users in both windows), then breaks ties by NDCG@10, proximity to equal weights and grid order. On the original September evaluation the selected weights (1,1,2) hit 319 of 1,368 reachable targets, equal weights hit 328 and the union hit 531. The union allows a different choice per target. It cannot establish impossibility outside this grid. The two popularity screens bracket the size of the reachable set at the cutoff rank.
 - **return-day** computes [Table 2 and the basket comparison](experiments/return_day/README.md). It reads the raw transactions again and uses the frozen stage only.
 - **matched** reads the transaction log again and rebuilds the [nine comparisons](experiments/matched_dormancy/README.md). Both this stage and the grid scan can be expensive. The JSON outputs contain aggregate counts only.
 - **learned** trains seeds 42, 43 and 44 and writes `outputs/hm/geometry.json`. It prints the [direct GRU check](experiments/anchor_inclusive_neural_retrain_20260912/README.md#direct-sequence-scoring) after excluding May/July users. To print it again, run `python scripts/paper_results.py --geometry outputs/hm/geometry.json`. **temporal** consumes these runs and writes `outputs/hm/time_results/analysis.json`. See the [training setup](experiments/anchor_inclusive_neural_retrain_20260912/README.md) before allocating compute.
