@@ -129,7 +129,8 @@
         "spearman_all": 0.07063996067096377,
         "spearman_reachable": -0.6709451704345305
       }
-    }
+    },
+    "same_article_pairs": 1435
   },
   "2020-07": {
     "users": 27774,
@@ -234,7 +235,8 @@
         "spearman_all": 0.06890644800413222,
         "spearman_reachable": -0.6778966379950807
       }
-    }
+    },
+    "same_article_pairs": 2494
   },
   "selection": {
     "weighted_hit10": [
@@ -364,6 +366,7 @@
         "spearman_all": 0.1080984509199513,
         "spearman_reachable": -0.6625682226616721
       }
-    }
+    },
+    "same_article_pairs": 1544
   }
 }

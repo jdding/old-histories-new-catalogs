@@ -143,7 +143,7 @@ def main():
         print(f"{w}   " + "  ".join(f"{v:.3f}" for v in values) + f"   {medians[0]:.3f} / {medians[1]:.3f}")
 
     grid = json.loads(args.grid.read_text())
-    print("\\nSection 4. Similarity AUC for kNN hits, by sampling rule (half credit for ties)")
+    print("\nSection 4. Similarity AUC for kNN hits, by sampling rule (half credit for ties)")
     print("Window   Score   Overall  Reachable  Same count  Pairs  Spearman with count (all / reachable)")
     for w, partition_row in zip(WINDOWS, partition):
         result = grid[w]
@@ -168,6 +168,17 @@ def main():
                 check(aucs[-1], stats["auc"], f"{w} {scope} AUC")
             print(f"{w}    {c}     " + "    ".join(f"{a:.3f}" for a in aucs)
                   + f"     {sizes[-1]:,}      {profile['spearman_all']:+.3f} / {profile['spearman_reachable']:+.3f}")
+    print("\nSection 4. Reachable kNN hit–miss pairs matched on purchase count")
+    same_article = matched = 0
+    for w in WINDOWS:
+        within = grid[w]["same_article_pairs"]
+        total = grid[w]["profile"]["C"]["same_count"]["pairs"]
+        if type(within) is not int or not 0 <= within <= total:
+            raise ValueError(f"{w}: invalid number of same-article pairs")
+        same_article += within
+        matched += total
+        print(f"{w}  same article: {within:,}/{total:,}")
+    print(f"Different shoppers, same article: {same_article:,}/{matched:,} ({same_article / matched:.2%})")
     sept = grid["2020-09"]
     top, reachable = sept["through"], sept["reachable"]
     if not sept["below"]["targets"] < reachable <= top["targets"]:

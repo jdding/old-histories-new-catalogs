@@ -106,6 +106,23 @@ def pair_counts(values, hit, counts=None):
                 auc=(higher + 0.5 * ties) / total if total else None)
 
 
+def same_article_pairs(users, targets, hit, reachable):
+    """Count cross-shopper hit–miss pairs by article within one window.
+
+    One target per shopper makes the two sides disjoint. Article identity
+    implies identical purchase counts in the completed-window catalog.
+    """
+    if not (users.shape == targets.shape == hit.shape == reachable.shape):
+        raise ValueError("misaligned target data")
+    if len(np.unique(users)) != len(users):
+        raise ValueError("expected one first purchase per shopper per window")
+    _, group = np.unique(targets[reachable], return_inverse=True)
+    chosen = hit[reachable]
+    n = np.bincount(group)
+    positives = np.bincount(group[chosen], minlength=len(n))
+    return int(positives @ (n - positives))
+
+
 def coordinate_profile(coords, hit, reachable, counts):
     """Use the saved C,D scores before rounding, as in reachable_pairs.csv."""
     if coords.shape != (len(hit), 3) or counts.shape != hit.shape or not np.isfinite(coords).all():
@@ -192,6 +209,8 @@ def run(base):
         row["profile"] = coordinate_profile(
             f["target_coordinates"][keep], f["matched_knn_ranks"][keep] <= 10,
             dom < 10, b["counts"][b["target_indices"][keep]])
+        row["same_article_pairs"] = same_article_pairs(
+            ids[keep], b["target_indices"][keep], f["matched_knn_ranks"][keep] <= 10, dom < 10)
         if month != "09":
             for key in ("selected_hits", "gained", "lost"):
                 del row[key]

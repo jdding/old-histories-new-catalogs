@@ -34,7 +34,7 @@ The window names refer to their end dates. The September evaluation excludes use
 
 The 85 most popular articles account for 1,372 September targets, close to the 1,368 CDP-reachable targets. Each set contains 249 of 252 kNN hits, with 247 in common. Of 328 equal-fusion hits, 152 fall inside that popularity cutoff and **176 fall outside**. The cutoff uses the observed reachable count retrospectively. Its hit coverage depends on the scorer.
 
-Across the three windows, the AUC of centroid or density similarity for identifying kNN hits ranges from 0.649 to 0.687 overall and from 0.315 to 0.361 among reachable targets. In the latter set, restricting comparisons to hit–miss pairs with equal purchase counts gives 0.766 to 0.879. Only 1,444 to 2,494 pairs qualify per window. See the [definitions and reproduction steps](ARTIFACT_QUICKSTART.md#conditional-auc-and-popularity-coverage).
+Across the three windows, the AUC of centroid or density similarity for identifying kNN hits ranges from 0.649 to 0.687 overall and from 0.315 to 0.361 among reachable targets. In the latter set, restricting comparisons to hit–miss pairs with equal purchase counts gives 0.766 to 0.879. In 5,473 of the 5,483 eligible pairs across windows, different shoppers bought the same article. The comparison therefore mostly measures how the same item matches different purchase histories. See the [definitions and reproduction steps](ARTIFACT_QUICKSTART.md#conditional-auc-and-popularity-coverage).
 
 ## Repository terminology
 
@@ -68,3 +68,7 @@ For a fresh H&M run, start with `frozen`. Use `grid` to compare shared weights w
   note = {Short paper, accepted}
 }
 ```
+
+## License
+
+The original reproduction code is available under the [MIT License](LICENSE). The H&M data, pretrained models and paper retain their own terms.

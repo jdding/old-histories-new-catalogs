@@ -22,7 +22,20 @@ python scripts/paper_results.py --grid outputs/grid.json
 
 The grid stage uses full catalog ranks for each first purchase, frozen vectors and completed-window counts. It excludes May and July users from September. The five weight triples and all counts are in [grid.json](experiments/anchor_inclusive_rebuild/results/grid.json). In each window, sort the targets by their articles’ popularity ranks, breaking article ties by ascending article ID. With R reachable targets, the R-th sorted rank defines the cutoff. Include all targets through that rank, including repeated purchases of the same article by different shoppers. In September the 1,368th rank is 85. The inclusive set contains 1,372 targets, with 152 of the 328 equal-fusion hits. The other 176 hits have ranks above 85. The cutoff was chosen for this retrospective comparison.
 
-For each window and each of C and D, take the saved unrounded target coordinate as the score and a kNN–popularity top-ten hit as positive. Reachability uses the rounded CDP certificate. Compare all hit–miss pairs, then only pairs in which both targets are reachable, then only reachable pairs with exactly equal raw article purchase counts. Each pair contributes one for a higher score on the hit and half for a tie. Pool pairs across counts before dividing by the number of eligible pairs. The pairs can share users, so their count is not an independent sample size. Spearman correlations use average ranks for ties. The reversal across subsets describes the selected pairs and cannot establish a causal effect.
+For each window and each of C and D, take the saved unrounded target coordinate as the score and a kNN–popularity top-ten hit as positive. Reachability uses the rounded CDP certificate. Compare all hit–miss pairs, then only pairs in which both targets are reachable, then only reachable pairs with exactly equal raw article purchase counts. Each pair contributes one for a higher score on the hit and half for a tie. Pool pairs across counts before dividing by the number of eligible pairs. A shopper may appear in multiple pairs, so pair counts do not give an independent sample size. Spearman correlations use average ranks for ties. The reversal across subsets describes the selected pairs and cannot establish a causal effect.
+
+### How many pairs compare the same article?
+
+Within each window, each shopper contributes one first purchase. Among reachable targets, multiply the number of kNN hits by the number of misses for each article, then sum these products. Every resulting pair compares two shoppers with the same article and hence the same completed-window count. The denominator also includes different articles whose purchase counts happen to tie. Count each pair once, even though both similarity coordinates are evaluated on it.
+
+| Window | Same article | Same purchase count |
+| --- | ---: | ---: |
+| May | 1,435 | 1,444 |
+| July | 2,494 | 2,494 |
+| September | 1,544 | 1,545 |
+| Total | 5,473 | 5,483 |
+
+The fraction (99.82%) pools counts from within-window pairs. AUCs are computed separately by window and coordinate. This comparison mainly reflects differences between shoppers' histories for the same article. Only ten pairs span different articles.
 
 ## Stage commands
 

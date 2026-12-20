@@ -1,7 +1,7 @@
 """Small tests for direction, tie handling, grid selection and hit accounting."""
 import unittest
 import numpy as np
-from fixed_grid import choose_config, ranks_and_dom, coordinate_keys, report, pair_counts
+from fixed_grid import choose_config, ranks_and_dom, coordinate_keys, report, pair_counts, same_article_pairs
 
 
 class GridTest(unittest.TestCase):
@@ -32,6 +32,22 @@ class GridTest(unittest.TestCase):
         self.assertEqual(result, dict(pairs=3, higher=1, tied=1, auc=0.5))
         self.assertEqual(pair_counts(scores, hit)["pairs"], 9)
         self.assertIsNone(pair_counts(scores, hit, np.arange(6))["auc"])
+
+    def test_cross_shopper_pairs(self):
+        users = np.arange(8)
+        targets = np.array([7, 7, 7, 7, 9, 9, 11, 7])
+        hit = np.array([True, False, True, False, True, False, True, False])
+        reachable = users < 7
+        # Two hits times two misses for item 7, plus one pair for item 9.
+        # Item 11 can tie on count but has no same-item miss.
+        self.assertEqual(same_article_pairs(users, targets, hit, reachable), 5)
+        self.assertEqual(same_article_pairs(users, targets, hit, users < 0), 0)
+        self.assertEqual(same_article_pairs(users, targets, hit, hit), 0)
+        with self.assertRaises(ValueError):
+            same_article_pairs(users, targets[1:], hit, reachable)
+        users[2] = users[1]
+        with self.assertRaises(ValueError):
+            same_article_pairs(users, targets, hit, reachable)
 
     def test_coverage_and_disagreement(self):
         f = dict(subset_names=["CP", "DP", "CDP"], method_names=np.array(["popularity"]),
