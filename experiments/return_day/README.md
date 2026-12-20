@@ -8,7 +8,7 @@ bash scripts/reproduce.sh return-day > outputs/return_day.json
 
 This CPU command requires only NumPy and SciPy after the frozen stage. It reads the log in source order, rechecks its SHA-256, reconstructs catalog counts and verifies every first purchase. It scores both diagnostics on each full catalog using the same frozen MiniLM vectors. No training or checkpoint is needed. The output contains aggregate quantities and rank counts, with no customer or article IDs. For the data-free checks, run `python3 scripts/paper_results.py` against [september.json](september.json).
 
-## Table 3
+## Table 2
 
 The cohort consists of 19,444 September users absent in May and July. Each ranking uses 40,860 candidates, the completed window, and up to 50 mapped history events. In `first.cdp_then_mp`, B means at least 10 dominators and R means fewer. The first letter refers to centroid similarity, density similarity and log popularity. The second refers to maximum history cosine and purchase count divided by the largest count.
 

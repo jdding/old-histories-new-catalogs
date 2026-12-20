@@ -1,7 +1,7 @@
 # Fixed September Robustness Checks
 
-This directory contains the paper-facing code and aggregate evidence for the
-fixed scorer, density-bandwidth, and encoder comparisons. It also records the
+The paper reports the BGE encoder comparison. This directory also contains
+supplementary fixed-scorer and density-bandwidth analyses. It also records the
 five positive C/D/P fusion settings evaluated in May, July, and September.
 
 Run the data-free synthetic and integrity tests from the repository root:

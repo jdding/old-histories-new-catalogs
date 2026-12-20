@@ -10,17 +10,29 @@ python scripts/paper_results.py
 python figures/plot_gains.py
 ```
 
-Figure 2 is written to `outputs/figure2.pdf`. Panel (a) compares frozen and learned blockage in all three windows. Panel (b) uses the completed-window protocol in September. For each scorer, the contribution of a group is its gained hits minus lost hits, divided by **all 19,444 returns** and averaged over seeds 42–44. The intervals in panel (b) use 2,000 paired-user resamples. Table 2 uses 1,000, so its September interval can differ even when its overall point estimate agrees.
+Figure 2 is written to `outputs/figure2.pdf`. Panel (a) compares frozen and learned blockage in all three windows. Panel (b) uses the completed-window protocol in September. For each scorer, the contribution of a group is its gained hits minus lost hits, divided by **all 19,444 returns** and averaged over seeds 42–44. The intervals in panel (b) use 2,000 paired-user resamples. Table 3 uses 1,000, so its September interval can differ even when its overall point estimate agrees.
+
+## Conditional AUC and popularity coverage
+
+Run the frozen and grid stages below, then use the local grid output in the paper check.
+
+~~~sh
+python scripts/paper_results.py --grid outputs/grid.json
+~~~
+
+The grid stage uses full catalog ranks for each first purchase, frozen vectors and completed-window counts. It excludes May and July users from September. The five weight triples and all counts are in [grid.json](experiments/anchor_inclusive_rebuild/results/grid.json). In each window, sort the targets by their articles’ popularity ranks, breaking article ties by ascending article ID. With R reachable targets, the R-th sorted rank defines the cutoff. Include all targets through that rank, including repeated purchases of the same article by different shoppers. In September the 1,368th rank is 85. The inclusive set contains 1,372 targets, with 152 of the 328 equal-fusion hits. The other 176 hits have ranks above 85. The cutoff was chosen for this retrospective comparison.
+
+For each window and each of C and D, take the saved unrounded target coordinate as the score and a kNN–popularity top-ten hit as positive. Reachability uses the rounded CDP certificate. Compare all hit–miss pairs, then only pairs in which both targets are reachable, then only reachable pairs with exactly equal raw article purchase counts. Each pair contributes one for a higher score on the hit and half for a tie. Pool pairs across counts before dividing by the number of eligible pairs. The pairs can share users, so their count is not an independent sample size. Spearman correlations use average ranks for ties. The reversal across subsets describes the selected pairs and cannot establish a causal effect.
 
 ## Stage commands
 
-Use Python 3.12 and a C++17 compiler. The CPU checks were exercised with NumPy 2.3.5. From an activated environment, run `bash scripts/reproduce.sh check` for the data-free checks below. Recomputing the paper tables from released aggregates does not train a model or regenerate H&M predictions.
+Use Python 3.12 and a C++17 compiler. For training, install a CUDA-enabled PyTorch build compatible with your driver and check that torch.cuda.is_available() returns True. The aggregate and synthetic checks run on CPU. The CPU checks were exercised with NumPy 2.3.5. From an activated environment, run `bash scripts/reproduce.sh check` for the data-free checks below. Recomputing the paper tables from released aggregates does not train a model or regenerate H&M predictions.
 
 For the data-dependent stages, obtain the [H&M competition data](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data) separately. Use an absolute path to the directory containing the original CSVs. The first stage writes to a fresh `outputs/hm` directory. Keep the input and output paths stable across stages. The stage commands replace the individual commands below for the same run.
 
 ```sh
 export HM_DATA=/absolute/path/to/hm
-python -m pip install sentence-transformers
+python -m pip install -r requirements-full.txt
 bash scripts/reproduce.sh frozen
 bash scripts/reproduce.sh conditioned > outputs/conditioned.json
 bash scripts/reproduce.sh grid > outputs/grid.json
@@ -34,7 +46,7 @@ bash scripts/reproduce.sh temporal
 - **frozen** builds the mapping and text embeddings, extracts cohorts, ranks the full catalog and prepares pre-return counts. The encoder needs access to the MiniLM model. Independent embedding builds may differ numerically.
 - **conditioned** restricts each contrast to strata containing both reachable and blocked targets. It uses 9,999 within-stratum permutations. The bootstrap summaries are descriptive.
 - **grid** rescans each full catalog on CPU. It selects one shared setting on May and July by Hit@10, weighting each user equally across appearances, then breaks ties by NDCG@10, proximity to equal weights and grid order. On the original September evaluation the selected weights (1,1,2) hit 319 of 1,368 reachable targets, equal weights hit 328 and the union hit 531. The union allows a different choice per target. It cannot establish impossibility outside this grid. The two popularity screens bracket the size of the reachable set at the cutoff rank.
-- **return-day** computes [Table 3 and the basket comparison](experiments/return_day/README.md). It reads the raw transactions again and uses the frozen stage only.
+- **return-day** computes [Table 2 and the basket comparison](experiments/return_day/README.md). It reads the raw transactions again and uses the frozen stage only.
 - **matched** reads the transaction log again and rebuilds the [nine comparisons](experiments/matched_dormancy/README.md). Both this stage and the grid scan can be expensive. The JSON outputs contain aggregate counts only.
 - **learned** trains seeds 42, 43 and 44 and writes `outputs/hm/geometry.json`. It prints the [direct GRU check](experiments/anchor_inclusive_neural_retrain_20260912/README.md#direct-sequence-scoring) after excluding May/July users. To print it again, run `python scripts/paper_results.py --geometry outputs/hm/geometry.json`. **temporal** consumes these runs and writes `outputs/hm/time_results/analysis.json`. See the [training setup](experiments/anchor_inclusive_neural_retrain_20260912/README.md) before allocating compute.
 
@@ -56,7 +68,7 @@ The first command needs a C++17 compiler (`c++`, or set `CXX`). It writes synthe
 Obtain `transactions_train.csv` and `articles.csv` from [H&M Personalized Fashion Recommendations](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data). Set `HM_DATA` to their directory. The commands below write to a new local output directory. Text encoding needs the MiniLM checkpoint and `sentence-transformers`.
 
 ```sh
-python -m pip install sentence-transformers
+python -m pip install -r requirements-full.txt
 out=outputs/hm
 mkdir -p "$out"
 python data_prep/build_item_mapping.py --transactions "$HM_DATA/transactions_train.csv" --output "$out/mapping.pkl"
@@ -90,7 +102,7 @@ The saved frozen receipts contain the rank, dominator count and target coordinat
 
 The [training and scoring commands](experiments/anchor_inclusive_neural_retrain_20260912/README.md) rebuild the May/July training examples, train seeds 42–44, and evaluate the two scorers on the held-out September users. Independent runs record their own embedding and checkpoint hashes. Original weights and user-level receipts stay with the original evaluation.
 
-For existing frozen and three-seed learned receipts, the following commands recompute the Table 2 intervals and Figure 2b. Set `FROZEN_SUMMARY` and `LEARNED_SUMMARY` to the corresponding evaluation JSON files. Set `TIME_RESULTS` to the directory containing `frozen/summary.json`, `learned/summary.json` and their referenced NPZ files.
+For existing frozen and three-seed learned receipts, the following commands recompute the Table 3 intervals and Figure 2b. Set `FROZEN_SUMMARY` and `LEARNED_SUMMARY` to the corresponding evaluation JSON files. Set `TIME_RESULTS` to the directory containing `frozen/summary.json`, `learned/summary.json` and their referenced NPZ files.
 
 ```sh
 python experiments/anchor_inclusive_neural_retrain_20260912/analyze.py \

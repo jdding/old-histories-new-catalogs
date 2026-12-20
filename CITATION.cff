@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the WSDM 2027 short paper when using this software."
+title: "Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation"
+type: software
+authors:
+  - family-names: Ding
+    given-names: Jiandong
+    orcid: "https://orcid.org/0000-0001-8123-9889"
+repository-code: "https://github.com/jdding/old-histories-new-catalogs"
+preferred-citation:
+  type: conference-paper
+  title: "Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation"
+  authors:
+    - family-names: Ding
+      given-names: Jiandong
+      orcid: "https://orcid.org/0000-0001-8123-9889"
+  collection-title: "Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining"
+  year: 2027

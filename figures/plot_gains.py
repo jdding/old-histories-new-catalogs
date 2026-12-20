@@ -22,11 +22,11 @@ GRID = "#D9DEE2"
 plt.rcParams.update(
     {
         "font.family": "DejaVu Sans",
-        "font.size": 6.5,
-        "axes.labelsize": 6.5,
-        "xtick.labelsize": 6.1,
-        "ytick.labelsize": 6.1,
-        "legend.fontsize": 6.2,
+        "font.size": 7.1,
+        "axes.labelsize": 7.1,
+        "xtick.labelsize": 6.8,
+        "ytick.labelsize": 6.8,
+        "legend.fontsize": 6.8,
         "figure.dpi": 180,
         "savefig.dpi": 320,
         "pdf.fonttype": 42,
@@ -58,13 +58,13 @@ def intervention_figure(output: Path) -> None:
         raise ValueError("Expected one blocked share for each paper window")
     with (SOURCE / "september_contributions.csv").open(newline="") as source:
         response_rows = list(csv.DictReader(source))
-    labels = ["May", "Jul", "Sep"]
+    labels = ["May", "July", "Sept."]
 
     fig, (top, bottom) = plt.subplots(
         2,
         1,
-        figsize=(3.35, 3.30),
-        gridspec_kw={"height_ratios": [0.90, 1.20], "hspace": 0.82},
+        figsize=(3.35, 3.24),
+        gridspec_kw={"height_ratios": [0.90, 1.20], "hspace": 0.79},
     )
 
     y = np.arange(3)[::-1]
@@ -104,41 +104,33 @@ def intervention_figure(output: Path) -> None:
         top.text(
             (frozen_value + learned_value) / 2,
             yi + 0.14,
-            f"{learned_value - frozen_value:+.2f} pp",
+            f"{learned_value - frozen_value:+.2f} pp".replace("-", "−"),
             ha="center",
             va="bottom",
-            fontsize=6.2,
+            fontsize=6.8,
             color="#4D5459",
             bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.15},
         )
     top.set_yticks(y, labels)
     top.set_xlim(89.4, 93.35)
-    top.set_ylim(-0.30, 2.32)
-    top.set_xlabel("Blocked targets (%)")
+    top.set_ylim(-0.30, 2.45)
     top.grid(axis="x", color=GRID, linestyle="--", linewidth=0.55, zorder=0)
     top.spines[["top", "right"]].set_visible(False)
     top.legend(
         frameon=False,
         ncol=2,
         loc="upper right",
-        bbox_to_anchor=(1.0, 1.21),
+        bbox_to_anchor=(1.0, 1.285),
         columnspacing=0.9,
         handletextpad=0.35,
     )
-    top.text(
-        -0.16,
-        1.20,
-        "(a)",
-        transform=top.transAxes,
-        fontsize=6.7,
-        fontweight="bold",
-    )
     top.set_title(
-        "CDP blockage before and after the update",
+        "(a)   CDP blockage by representation (%)",
         loc="left",
-        fontsize=6.5,
+        x=-0.12,
+        fontsize=7.1,
         fontweight="bold",
-        pad=12,
+        pad=20,
     )
 
     x = np.arange(2)
@@ -156,7 +148,7 @@ def intervention_figure(output: Path) -> None:
                         fmt=marker, markersize=3.5, color=color, capsize=2,
                         linewidth=0.8, markeredgewidth=0.6,
                         label=group.replace("->", r"$\to$"), zorder=3)
-    bottom.set_xticks(x, ["kNN + popularity", "C + D + P"])
+    bottom.set_xticks(x, ["kNN–popularity", "Equal C+D+P"])
     bottom.set_ylabel(r"Contribution to $\Delta$ Hit@10 (pp)")
     bottom.set_xlim(-0.48, 1.48)
     bottom.set_ylim(-0.30, 0.72)
@@ -171,20 +163,13 @@ def intervention_figure(output: Path) -> None:
         columnspacing=0.8,
         handletextpad=0.30,
     )
-    bottom.text(
-        -0.16,
-        1.27,
-        "(b)",
-        transform=bottom.transAxes,
-        fontsize=6.7,
-        fontweight="bold",
-    )
     bottom.set_title(
-        "Hit@10 gains in the September window",
+        "(b)   Hit@10 gains in September",
         loc="left",
-        fontsize=6.5,
+        x=-0.12,
+        fontsize=7.1,
         fontweight="bold",
-        pad=20,
+        pad=22,
     )
 
     save_pdf(fig, output)

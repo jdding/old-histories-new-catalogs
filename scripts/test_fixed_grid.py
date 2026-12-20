@@ -1,7 +1,7 @@
 """Small tests for direction, tie handling, grid selection and hit accounting."""
 import unittest
 import numpy as np
-from fixed_grid import choose_config, ranks_and_dom, coordinate_keys, report
+from fixed_grid import choose_config, ranks_and_dom, coordinate_keys, report, pair_counts
 
 
 class GridTest(unittest.TestCase):
@@ -24,6 +24,15 @@ class GridTest(unittest.TestCase):
         self.assertEqual(stats["weighted_hit10"][:2], [.5, .5])
         self.assertEqual(choice, 1)
 
+    def test_pair_weighting_and_ties(self):
+        scores = np.array([1., 1., 0., 2., 3., 99.])
+        hit = np.array([True, False, False, True, False, True])
+        counts = np.array([5, 5, 5, 1, 1, 8])
+        result = pair_counts(scores, hit, counts)
+        self.assertEqual(result, dict(pairs=3, higher=1, tied=1, auc=0.5))
+        self.assertEqual(pair_counts(scores, hit)["pairs"], 9)
+        self.assertIsNone(pair_counts(scores, hit, np.arange(6))["auc"])
+
     def test_coverage_and_disagreement(self):
         f = dict(subset_names=["CP", "DP", "CDP"], method_names=np.array(["popularity"]),
                  dominators=np.array([[10, 0, 0], [10, 10, 10], [0, 0, 0]]),
@@ -36,6 +45,12 @@ class GridTest(unittest.TestCase):
         self.assertEqual([row[x] for x in ("any_weight", "selected_hits", "lost", "gained")], [2, 1, 1, 1])
         self.assertEqual(row["CP"]["hits_added"], 1)
         self.assertEqual(row["through"]["common_hits"], 1)
+        self.assertEqual(row["through"]["equal_hits"], 1)
+        self.assertEqual(row["through"]["equal_outside"], 0)
+        self.assertEqual(row["CP"]["grid_hits_added"], 1)
+        grid[2, 2] = 2
+        row = report(f, keep, grid, dom, 3)
+        self.assertEqual(row["through"]["equal_outside"], 1)
         grid[1, 0] = 1
         with self.assertRaises(ValueError):
             report(f, keep, grid, dom, 3)

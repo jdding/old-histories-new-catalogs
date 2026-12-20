@@ -62,6 +62,9 @@ def show_rebuilt(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--geometry", type=Path, help="Show only the direct GRU result from a local analyze.py run")
+    parser.add_argument("--grid", type=Path,
+                        default=EXPERIMENTS / "anchor_inclusive_rebuild/results/grid.json",
+                        help="Use the output of the grid stage for Section 4 checks against the released results")
     args = parser.parse_args()
     if args.geometry:
         show_rebuilt(args.geometry)
@@ -91,25 +94,7 @@ def main():
             check(value, complete[key], f"{w} {key}")
         print(f"{w}  {n:>6,}  {rates[0]:9.2f}  {prior['blocked_percent_among_available']:10.2f}  {rates[1]:11.2f}  {rates[2]:14.2f}")
 
-    print("\nTable 2 and Figure 2a. Completed-window kNN–popularity")
-    print("Window    CDP blocked (%) F/L     Hit@10 (%) F/L     Delta (pp)   95% CI (pp)")
-    for row in blockage:
-        w = row["window"]
-        result = geometry[w]
-        blocked, hit = result["blocked"], result["hit10"]
-        check(int(row["n"]), result["users"], w)
-        for key, column in (("frozen", "frozen_rate"), ("learned_mean", "learned_rate")):
-            check(blocked[key], float(row[column]), f"{w} blocked {key}")
-        check(hit["learned_mean"] - hit["frozen"], hit["delta"], f"{w} Hit@10 change")
-        lo, hi = hit["ci95"]
-        print(f"{w}   {100*blocked['frozen']:.2f} / {100*blocked['learned_mean']:.2f}"
-              f"          {100*hit['frozen']:.2f} / {100*hit['learned_mean']:.2f}"
-              f"         {100*hit['delta']:+.3f}      [{100*lo:.3f}, {100*hi:.3f}]")
-
-    print()
-    show_direct(int(partition[-1]["n"]), geometry["2020-09"]["direct_gru"])
-
-    print("\nTable 3. September first items, by exclusion test")
+    print("\nTable 2. September first items, by exclusion test")
     day = json.loads((EXPERIMENTS / "return_day/september.json").read_text())
     cells = day["first"]["cdp_then_mp"]
     print("CDP   M/p    Targets    kNN hits    Equal hits")
@@ -136,13 +121,6 @@ def main():
     for name in ("first_blocked", "share_blocked", "all_blocked", "any_knn", "any_equal",
                  "recall_knn", "recall_equal"):
         print(f"{name:>16}  {m[name]['pct']:.3f}")
-    print("September representation gains (pp), paired 95% intervals")
-    for protocol in ("window", "prior_pop", "prior_seen"):
-        for scorer in ("knn", "cdp"):
-            gain = temporal["learned_september"][protocol][scorer]
-            lo, hi = gain["ci95_hit10_delta_pp"]
-            print(f"{protocol:>10}  {scorer}  {gain['mean_hit10_delta_pp']:+.3f}  [{lo:.3f}, {hi:.3f}]")
-
     print("\nSection 4. Coordinate AUC and median popularity among reachable targets")
     print("Window       C      D      P    P median (hit/miss)")
     pairs = rows(EXPERIMENTS / "anchor_inclusive_rebuild/results/reachable_pairs.csv")
@@ -163,6 +141,78 @@ def main():
         for k, median in zip(("hit", "miss"), medians):
             check(round(median, 3), profile["popularity_median_" + k], f"{w} {k} median")
         print(f"{w}   " + "  ".join(f"{v:.3f}" for v in values) + f"   {medians[0]:.3f} / {medians[1]:.3f}")
+
+    grid = json.loads(args.grid.read_text())
+    print("\\nSection 4. Similarity AUC for kNN hits, by sampling rule (half credit for ties)")
+    print("Window   Score   Overall  Reachable  Same count  Pairs  Spearman with count (all / reachable)")
+    for w, partition_row in zip(WINDOWS, partition):
+        result = grid[w]
+        n, hit, miss = (int(partition_row[k]) for k in ("n", "all_hits", "reachable_miss"))
+        check(result["users"], n, "grid cohort")
+        check(result["knn_hits"], hit, "grid kNN hits")
+        check(result["reachable"], miss + int(partition_row["reachable_hit"]), "grid reachable")
+        for c, coord in (("C", "centroid"), ("D", "density")):
+            profile = result["profile"][c]
+            pair = by_key[w, coord]
+            check(profile["reachable"]["higher"], int(pair["higher_pairs"]), "reachable wins")
+            check(profile["reachable"]["tied"], int(pair["tied_pairs"]), "reachable ties")
+            sizes = (hit * (n - hit), int(pair["hits"]) * int(pair["misses"]),
+                     int(by_key[w, "popularity"]["tied_pairs"]))
+            aucs = []
+            for scope, size in zip(("all", "reachable", "same_count"), sizes):
+                stats = profile[scope]
+                check(stats["pairs"], size, f"{w} {scope} denominator")
+                if min(stats["higher"], stats["tied"]) < 0 or stats["higher"] + stats["tied"] > size:
+                    raise ValueError("Invalid hit–miss pair counts")
+                aucs.append((stats["higher"] + 0.5 * stats["tied"]) / size)
+                check(aucs[-1], stats["auc"], f"{w} {scope} AUC")
+            print(f"{w}    {c}     " + "    ".join(f"{a:.3f}" for a in aucs)
+                  + f"     {sizes[-1]:,}      {profile['spearman_all']:+.3f} / {profile['spearman_reachable']:+.3f}")
+    sept = grid["2020-09"]
+    top, reachable = sept["through"], sept["reachable"]
+    if not sept["below"]["targets"] < reachable <= top["targets"]:
+        raise ValueError("Cutoff must bracket the September reachable count")
+    check(sept["hits_by_weight"][2], day["first"]["equal_hits"], "equal hits")
+    outside = day["first"]["equal_hits"] - top["equal_hits"]
+    check(outside, top["equal_outside"], "equal hits outside the popularity cutoff")
+    check(sept["CDP"]["knn_hits"], int(sep["reachable_hit"]), "CDP hit coverage")
+    check(sept["selected_hits"], day["first"]["equal_hits"] + sept["gained"] - sept["lost"], "grid selection")
+    print(f"September top {sept['popularity_rank_cutoff']} by popularity vs CDP reachable: "
+          f"{top['targets']:,} vs {reachable:,} targets, {top['knn_hits']} vs {sept['CDP']['knn_hits']} "
+          f"of {sept['knn_hits']} kNN hits ({top['common_hits']} shared).")
+    print(f"Equal fusion: {top['equal_hits']} inside and {outside}/{day['first']['equal_hits']} outside.")
+    for name in ("CP", "DP"):
+        arm = sept[name]
+        check(arm["reachable"] + arm["added_by_cdp"] - arm["lost_by_cdp"], reachable, name)
+        print(f"CDP vs {name}: {arm['added_by_cdp']} newly admitted, "
+              f"{arm['hits_added']} kNN hits and {arm['grid_hits_added']} hits in the five-setting union.")
+    print(f"Shared weights {grid['selection']['weights']}: {sept['selected_hits']} hits. "
+          f"Union: {sept['any_weight']} of {reachable:,} reachable targets.")
+
+    print("\nTable 3 and Figure 2a. Completed-window kNN–popularity")
+    print("Window    CDP blocked (%) F/L     Hit@10 (%) F/L     Delta (pp)   95% CI (pp)")
+    for row in blockage:
+        w = row["window"]
+        result = geometry[w]
+        blocked, hit = result["blocked"], result["hit10"]
+        check(int(row["n"]), result["users"], w)
+        for key, column in (("frozen", "frozen_rate"), ("learned_mean", "learned_rate")):
+            check(blocked[key], float(row[column]), f"{w} blocked {key}")
+        check(hit["learned_mean"] - hit["frozen"], hit["delta"], f"{w} Hit@10 change")
+        lo, hi = hit["ci95"]
+        print(f"{w}   {100*blocked['frozen']:.2f} / {100*blocked['learned_mean']:.2f}"
+              f"          {100*hit['frozen']:.2f} / {100*hit['learned_mean']:.2f}"
+              f"         {100*hit['delta']:+.3f}      [{100*lo:.3f}, {100*hi:.3f}]")
+
+    print()
+    show_direct(int(partition[-1]["n"]), geometry["2020-09"]["direct_gru"])
+
+    print("September representation gains (pp), paired 95% intervals")
+    for protocol in ("window", "prior_pop", "prior_seen"):
+        for scorer in ("knn", "cdp"):
+            gain = temporal["learned_september"][protocol][scorer]
+            lo, hi = gain["ci95_hit10_delta_pp"]
+            print(f"{protocol:>10}  {scorer}  {gain['mean_hit10_delta_pp']:+.3f}  [{lo:.3f}, {hi:.3f}]")
 
     print("\nFigure 2b. September Hit@10 contributions (percentage points)")
     print("Scorer     B->B     B->R     R->B     R->R    Total")

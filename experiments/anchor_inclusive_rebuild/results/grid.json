@@ -1,0 +1,369 @@
+{
+  "weights": [
+    [
+      4,
+      4,
+      1
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      1,
+      4
+    ]
+  ],
+  "2020-05": {
+    "users": 18437,
+    "reachable": 1465,
+    "hits_by_weight": [
+      248,
+      295,
+      361,
+      387,
+      374
+    ],
+    "any_weight": 646,
+    "knn_hits": 384,
+    "CP": {
+      "reachable": 1376,
+      "knn_hits": 372,
+      "added_by_cdp": 89,
+      "lost_by_cdp": 0,
+      "hits_added": 4,
+      "grid_hits_added": 0
+    },
+    "DP": {
+      "reachable": 1392,
+      "knn_hits": 376,
+      "added_by_cdp": 73,
+      "lost_by_cdp": 0,
+      "hits_added": 0,
+      "grid_hits_added": 0
+    },
+    "CDP": {
+      "reachable": 1465,
+      "knn_hits": 376,
+      "added_by_cdp": 0,
+      "lost_by_cdp": 0,
+      "hits_added": 0,
+      "grid_hits_added": 0
+    },
+    "popularity_rank_cutoff": 74,
+    "top10": {
+      "targets": 304,
+      "knn_hits": 265,
+      "common_hits": 265,
+      "equal_hits": 69,
+      "equal_outside": 292
+    },
+    "below": {
+      "targets": 1451,
+      "knn_hits": 363,
+      "common_hits": 359,
+      "equal_hits": 171,
+      "equal_outside": 190
+    },
+    "through": {
+      "targets": 1467,
+      "knn_hits": 363,
+      "common_hits": 359,
+      "equal_hits": 171,
+      "equal_outside": 190
+    },
+    "profile": {
+      "C": {
+        "all": {
+          "pairs": 6932352,
+          "higher": 4527775,
+          "tied": 2,
+          "auc": 0.6531370593991765
+        },
+        "reachable": {
+          "pairs": 409464,
+          "higher": 141911,
+          "tied": 1,
+          "auc": 0.34657869800519703
+        },
+        "same_count": {
+          "pairs": 1444,
+          "higher": 1193,
+          "tied": 0,
+          "auc": 0.8261772853185596
+        },
+        "spearman_all": 0.0459689822589135,
+        "spearman_reachable": -0.6486298156604082
+      },
+      "D": {
+        "all": {
+          "pairs": 6932352,
+          "higher": 4663333,
+          "tied": 12,
+          "auc": 0.6726921829705127
+        },
+        "reachable": {
+          "pairs": 409464,
+          "higher": 134272,
+          "tied": 7,
+          "auc": 0.32792992790574993
+        },
+        "same_count": {
+          "pairs": 1444,
+          "higher": 1269,
+          "tied": 0,
+          "auc": 0.878808864265928
+        },
+        "spearman_all": 0.07063996067096377,
+        "spearman_reachable": -0.6709451704345305
+      }
+    }
+  },
+  "2020-07": {
+    "users": 27774,
+    "reachable": 2032,
+    "hits_by_weight": [
+      350,
+      425,
+      503,
+      518,
+      474
+    ],
+    "any_weight": 867,
+    "knn_hits": 480,
+    "CP": {
+      "reachable": 1907,
+      "knn_hits": 475,
+      "added_by_cdp": 125,
+      "lost_by_cdp": 0,
+      "hits_added": 2,
+      "grid_hits_added": 0
+    },
+    "DP": {
+      "reachable": 1944,
+      "knn_hits": 477,
+      "added_by_cdp": 88,
+      "lost_by_cdp": 0,
+      "hits_added": 0,
+      "grid_hits_added": 0
+    },
+    "CDP": {
+      "reachable": 2032,
+      "knn_hits": 477,
+      "added_by_cdp": 0,
+      "lost_by_cdp": 0,
+      "hits_added": 0,
+      "grid_hits_added": 0
+    },
+    "popularity_rank_cutoff": 81,
+    "top10": {
+      "targets": 405,
+      "knn_hits": 341,
+      "common_hits": 341,
+      "equal_hits": 84,
+      "equal_outside": 419
+    },
+    "below": {
+      "targets": 2030,
+      "knn_hits": 459,
+      "common_hits": 456,
+      "equal_hits": 225,
+      "equal_outside": 278
+    },
+    "through": {
+      "targets": 2041,
+      "knn_hits": 459,
+      "common_hits": 456,
+      "equal_hits": 225,
+      "equal_outside": 278
+    },
+    "profile": {
+      "C": {
+        "all": {
+          "pairs": 13101120,
+          "higher": 8507831,
+          "tied": 3,
+          "auc": 0.6493973416013288
+        },
+        "reachable": {
+          "pairs": 741735,
+          "higher": 247351,
+          "tied": 1,
+          "auc": 0.33347691561002246
+        },
+        "same_count": {
+          "pairs": 2494,
+          "higher": 1991,
+          "tied": 0,
+          "auc": 0.7983159582999199
+        },
+        "spearman_all": 0.04350524727979603,
+        "spearman_reachable": -0.6564422134890641
+      },
+      "D": {
+        "all": {
+          "pairs": 13101120,
+          "higher": 8636537,
+          "tied": 1,
+          "auc": 0.6592213108497594
+        },
+        "reachable": {
+          "pairs": 741735,
+          "higher": 233972,
+          "tied": 0,
+          "auc": 0.31543880226765625
+        },
+        "same_count": {
+          "pairs": 2494,
+          "higher": 2051,
+          "tied": 0,
+          "auc": 0.822373696872494
+        },
+        "spearman_all": 0.06890644800413222,
+        "spearman_reachable": -0.6778966379950807
+      }
+    }
+  },
+  "selection": {
+    "weighted_hit10": [
+      0.012945536746924613,
+      0.015482073388707811,
+      0.018268320891599202,
+      0.01872831458311429,
+      0.01707233729365997
+    ],
+    "weighted_ndcg10": [
+      0.007532751159940682,
+      0.00871562874421915,
+      0.00981463931509996,
+      0.009776355551515695,
+      0.008698356924865714
+    ],
+    "distinct_users": 38044,
+    "weights": [
+      1,
+      1,
+      2
+    ]
+  },
+  "2020-09": {
+    "users": 19444,
+    "reachable": 1368,
+    "hits_by_weight": [
+      265,
+      307,
+      328,
+      319,
+      269
+    ],
+    "any_weight": 531,
+    "selected_hits": 319,
+    "gained": 73,
+    "lost": 82,
+    "knn_hits": 252,
+    "CP": {
+      "reachable": 1266,
+      "knn_hits": 249,
+      "added_by_cdp": 102,
+      "lost_by_cdp": 0,
+      "hits_added": 0,
+      "grid_hits_added": 0
+    },
+    "DP": {
+      "reachable": 1297,
+      "knn_hits": 249,
+      "added_by_cdp": 71,
+      "lost_by_cdp": 0,
+      "hits_added": 0,
+      "grid_hits_added": 0
+    },
+    "CDP": {
+      "reachable": 1368,
+      "knn_hits": 249,
+      "added_by_cdp": 0,
+      "lost_by_cdp": 0,
+      "hits_added": 0,
+      "grid_hits_added": 0
+    },
+    "popularity_rank_cutoff": 85,
+    "top10": {
+      "targets": 216,
+      "knn_hits": 168,
+      "common_hits": 168,
+      "equal_hits": 36,
+      "equal_outside": 292
+    },
+    "below": {
+      "targets": 1359,
+      "knn_hits": 249,
+      "common_hits": 247,
+      "equal_hits": 149,
+      "equal_outside": 179
+    },
+    "through": {
+      "targets": 1372,
+      "knn_hits": 249,
+      "common_hits": 247,
+      "equal_hits": 152,
+      "equal_outside": 176
+    },
+    "profile": {
+      "C": {
+        "all": {
+          "pairs": 4836384,
+          "higher": 3200881,
+          "tied": 2,
+          "auc": 0.661833717091116
+        },
+        "reachable": {
+          "pairs": 278631,
+          "higher": 97474,
+          "tied": 2,
+          "auc": 0.3498354454457688
+        },
+        "same_count": {
+          "pairs": 1545,
+          "higher": 1184,
+          "tied": 0,
+          "auc": 0.7663430420711974
+        },
+        "spearman_all": 0.09016488986281856,
+        "spearman_reachable": -0.6503351144310925
+      },
+      "D": {
+        "all": {
+          "pairs": 4836384,
+          "higher": 3322702,
+          "tied": 3,
+          "auc": 0.6870222670491012
+        },
+        "reachable": {
+          "pairs": 278631,
+          "higher": 100721,
+          "tied": 3,
+          "auc": 0.3614906453337927
+        },
+        "same_count": {
+          "pairs": 1545,
+          "higher": 1258,
+          "tied": 0,
+          "auc": 0.8142394822006472
+        },
+        "spearman_all": 0.1080984509199513,
+        "spearman_reachable": -0.6625682226616721
+      }
+    }
+  }
+}
