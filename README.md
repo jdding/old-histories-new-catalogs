@@ -28,7 +28,7 @@ For the **19,444 held-out September shoppers**, we also compare frozen and learn
 
 Changes are in percentage points. The certificate covers equal fusion. kNN uses the closest past purchase and can retrieve items that the three-signal test blocks. With pre-return counts and the same catalog, the equal-fusion gain falls to +0.147 pp (95% CI −0.021 to +0.326).
 
-**How much can reweighting recover?** With frozen representations and completed-window counts, 1,368 September targets are reachable. A single setting selected on earlier windows hits **319**. In hindsight, **531** appear in the top ten under at least one of the five settings. The gap shows how much a per-purchase choice could gain within this grid.
+**How much can reweighting recover?** With frozen representations and completed-window counts, 1,368 September targets are reachable. Equal fusion hits 328. Of the 1,040 misses, **203 (19.52%)** appear in the top ten under at least one of four other settings. This gives 531 hits if we can choose separately for each purchase in hindsight. The one setting selected on May and July hits **319** in September, gaining 73 and losing 82 relative to equal fusion.
 
 ## Using the repository
 
@@ -64,4 +64,4 @@ Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff).
 
 ## License
 
-The code is released under the [MITNC-1.0](LICENSE). The dataset, pretrained models and paper retain their respective terms.
+The code is released under the [MITNC-1.0 license](LICENSE). The dataset, pretrained models and paper retain their respective terms.

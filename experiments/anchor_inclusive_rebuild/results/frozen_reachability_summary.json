@@ -1,5 +1,5 @@
 {
-  "schema": "ohnc.reviewer.frozen_reachability.v1",
+  "schema": "ohnc.frozen_reachability.v1",
   "history_boundary": "ordered mapped transaction events with t_dat <= g_u; duplicates retained",
   "rank_cutoff": 10,
   "windows": {

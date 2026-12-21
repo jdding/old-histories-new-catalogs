@@ -1,10 +1,19 @@
 """Small tests for direction, tie handling, grid selection and hit accounting."""
 import unittest
 import numpy as np
+from paper_results import recovery_counts
 from fixed_grid import choose_config, ranks_and_dom, coordinate_keys, report, pair_counts, same_article_pairs
 
 
 class GridTest(unittest.TestCase):
+    def test_recovery_counts_distinct_misses(self):
+        hits = [2, 3, 4, 3, 1]
+        self.assertEqual(recovery_counts(10, hits, 6), (2, 6))
+        self.assertEqual(recovery_counts(4, hits, 4), (0, 0))
+        for bad in (3, 11):
+            with self.assertRaises(ValueError):
+                recovery_counts(10, hits, bad)
+
     def test_strict_and_tied(self):
         keys = np.array([[3, 1, 1], [1, 1, 1], [1, 1, 1], [0, 1, 1]])
         ranks, dom = ranks_and_dom(keys, 2)

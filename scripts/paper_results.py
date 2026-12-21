@@ -23,6 +23,15 @@ def check(actual, expected, label):
         raise ValueError(f"{label}: calculated {actual}, expected {expected}")
 
 
+def recovery_counts(reachable, hits, union):
+    """Count distinct equal-fusion misses recovered anywhere on the five-setting grid."""
+    if len(hits) != 5 or not all(type(n) is int and n >= 0 for n in (reachable, union, *hits)):
+        raise ValueError("Expected five nonnegative integer hit counts and valid cohort sizes")
+    if not max(hits) <= union <= min(reachable, sum(hits)):
+        raise ValueError("Inconsistent union of reachable hits")
+    return union - hits[2], reachable - hits[2]
+
+
 def direct_gru(users, data):
     """Recompute the seed mean on the user-disjoint cohort, never the raw September cohort."""
     if (users, data["catalog_size"], data["excluded_users"]) != (19444, 40860, 11067):
@@ -194,6 +203,13 @@ def main():
     top, reachable = sept["through"], sept["reachable"]
     if not sept["below"]["targets"] < reachable <= top["targets"]:
         raise ValueError("Cutoff must bracket the September reachable count")
+    if grid["weights"] != [[4, 4, 1], [2, 2, 1], [1, 1, 1], [1, 1, 2], [1, 1, 4]]:
+        raise ValueError("Unexpected fusion grid or order")
+    recovered, misses = recovery_counts(reachable, sept["hits_by_weight"], sept["any_weight"])
+    selected = grid["weights"].index(grid["selection"]["weights"])
+    check(sept["selected_hits"], sept["hits_by_weight"][selected], "selected setting")
+    if not (0 <= sept["gained"] <= recovered and 0 <= sept["lost"] <= sept["hits_by_weight"][2]):
+        raise ValueError("Invalid gains or losses relative to equal fusion")
     check(sept["hits_by_weight"][2], day["first"]["equal_hits"], "equal hits")
     outside = day["first"]["equal_hits"] - top["equal_hits"]
     check(outside, top["equal_outside"], "equal hits outside the popularity cutoff")
@@ -214,6 +230,9 @@ def main():
         raise ValueError("Inconsistent May/July cohort sizes")
     print(f"May/July selection: {distinct:,} distinct users, {repeated:,} in both windows, "
           "equal total weight per user.")
+    fraction = f"{recovered / misses:.2%}" if misses else "no misses"
+    print(f"Reachable equal-fusion misses recovered by any alternative: {recovered:,}/{misses:,} ({fraction}).")
+    print(f"Shared setting vs equal fusion: {sept['gained']} gained, {sept['lost']} lost.")
     print(f"Shared weights {grid['selection']['weights']}: {sept['selected_hits']} hits. "
           f"Union: {sept['any_weight']} of {reachable:,} reachable targets.")
 

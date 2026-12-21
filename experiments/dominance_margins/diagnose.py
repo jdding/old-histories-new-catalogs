@@ -1,4 +1,4 @@
-"""Frozen September dominance decomposition; no training or paper admission."""
+"""Count near-ties among September dominators using frozen item embeddings."""
 
 import argparse
 import json
@@ -23,15 +23,15 @@ REFERENCE_SHA = "ba153205002bbb96185e692f7d18652f0ed69f180212ee5f61ad48e14b6e6c6
 EXPECTED_BINDINGS = {
     "manifest": "bd2f9933e4ca8fb40c33a88f2307991970cd4d95b45eb23ee1e3b62376e26537",
     "frozen_helper": "5d23adcd00822bdb5a6089054b6922d6336f640b0f1d1c0591901f2a099cd6ce",
-    "popularity_helper": "bd08c332b9fe0f24e33f5ccf63f27bc12735a28759210360f00e14c89594f9ff",
-    "neural_eval_dependency": "fc5306b535888fe4f94c769d6ce22cd782a8880f0d937cd6c71bda9d9fbf0212",
+    "popularity_helper": "5742fa49e3316a6e30467a50c1afb6b743942649afe4141a677fb86f8b4d4f9b",
+    "neural_eval_dependency": "c197fc81339a4d7fec4bc1ad1f61f843e0bd7043dd7a0a99dc865b856f0c526b",
 }
 
 
 def require_hash(path, expected):
     observed = sha256_file(path)
     if observed != expected:
-        raise ValueError(f"Reviewed source identity mismatch: {path}")
+        raise ValueError(f"Source checksum mismatch: {path}")
     return observed
 
 
@@ -220,7 +220,7 @@ def main():
     labels_differ = int(((old >= K) != (output["dominators"] >= K)).sum())
     counts_differ = int((old != output["dominators"]).sum())
     report = {
-        "schema": "ohnc.popularity_dominance_diagnosis.v1", "status": "INTERNAL_DIAGNOSIS_ONLY",
+        "schema": "ohnc.popularity_dominance_diagnosis.v1", "status": "DESCRIPTIVE_ANALYSIS",
         "mode": args.mode, "window": "2020-09", "protocol": "completed-window", "K": K, "sigma": 0.25,
         "quantization": 1 / Q, "epsilon_primary": .001, "batch_size": 16, "chunk_size": args.chunk_size,
         "profile": profile(output), "baseline_count_mismatches": counts_differ,
@@ -232,7 +232,7 @@ def main():
                          "neural_eval_dependency": sha256_file(Path(load_model_module.__code__.co_filename))},
         "environment": {"python": sys.version, "torch": torch.__version__, "numpy": np.__version__,
                         "gpu": torch.cuda.get_device_name(0)},
-        "scope": "Observed frozen September cohort. Fractions describe dominator pairs or blocked targets, not causal popularity effects. Removing specified pairs is certificate accounting, not a new scorer or a no-P ablation. Manuscript admission deferred."
+        "scope": "Observed frozen September cohort. Fractions describe dominator pairs or blocked targets, not causal popularity effects. Removing these pairs changes the dominance count only. All scoring rules and popularity values stay fixed."
     }
     for role, path in bindings.items():
         require_hash(path, EXPECTED_BINDINGS[role])
@@ -243,7 +243,7 @@ def main():
     atomic_json(args.output / "summary.json", report)
     print(json.dumps(report), flush=True)
     if labels_differ or (args.mode == "full" and report["profile"]["blocked_users"] != 18076):
-        raise RuntimeError("Primary frozen certificate labels did not replay; no admission")
+        raise RuntimeError("Recomputed blockage labels differ from the frozen September reference")
 
 
 if __name__ == "__main__":

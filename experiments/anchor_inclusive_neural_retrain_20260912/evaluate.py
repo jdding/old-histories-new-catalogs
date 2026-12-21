@@ -133,7 +133,7 @@ def validate_training_lineage(
     if receipt.get("september_outcomes_used_for_training_or_selection") is not False:
         raise ValueError("training receipt does not prove September exclusion")
     if full_requested and receipt.get("run_scope") != "full":
-        raise ValueError("smoke checkpoint cannot produce a paper-facing full result")
+        raise ValueError("full evaluation requires a checkpoint from a full training run")
     if full_requested and not receipt.get("run_contract"):
         raise ValueError("full training receipt lacks registered run contract")
 
@@ -434,7 +434,7 @@ def main() -> None:
         "model_py_sha256": model_py_sha256,
         "score_comparison": "round to 1e-6, then score descending and catalog index ascending",
         "seeds": seeds,
-        "claim_boundary": "Protocol-matched fixed-family representation intervention; conclusions remain conditional on this geometry, scorer, and dataset.",
+        "claim_boundary": "Results apply to the evaluated representation, scorer and dataset.",
         "september_used_for_model_or_checkpoint_selection": False,
     }
     atomic_json(summary_path, payload)

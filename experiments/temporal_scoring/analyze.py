@@ -129,7 +129,7 @@ def main():
         summary_path = args.results / kind / "summary.json"
         summary = json.loads(summary_path.read_text())
         if summary["code_sha256"] != sha256_file(Path(__file__).with_name("evaluate.py")):
-            raise ValueError("result source differs from current reviewed evaluator")
+            raise ValueError("evaluation summary and evaluate.py have different source checksums")
         sources[str(summary_path)] = sha256_file(summary_path)
         replay.extend(summary["reference_reconciliation"])
         for row in summary["rows"]:

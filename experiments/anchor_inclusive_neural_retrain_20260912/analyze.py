@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit AIR-01 paired outcomes and issue the registered headroom decision."""
+"""Compare frozen and projected item vectors on matched cohorts using paired intervals."""
 
 from __future__ import annotations
 
@@ -252,22 +252,22 @@ def main() -> None:
         interval_strictly_positive(september["geometry_minus_frozen_hit10"])
         and interval_strictly_positive(september["geometry_minus_frozen_ndcg10"])
     )
-    retrain_warranted = learned_reduces_all and september_retrieval_positive
-    if all_frozen_bottleneck and all_retrieval_headroom and retrain_warranted:
+    joint_improvement = learned_reduces_all and september_retrieval_positive
+    if all_frozen_bottleneck and all_retrieval_headroom and joint_improvement:
         verdict = "MATCHED_RETRAIN_POSITIVE"
     elif all_frozen_bottleneck and all_retrieval_headroom:
-        verdict = "MATCHED_RETRAIN_NO_PROMOTION"
+        verdict = "MATCHED_RETRAIN_INCONCLUSIVE"
     else:
         verdict = "FROZEN_DIAGNOSTIC_NOT_STABLE"
     payload = {
-        "schema": "ohnc_aigru02_decision.v1",
+        "schema": "ohnc_aigru02_decision.v2",
         "verdict": verdict,
         "checks": {
             "representation_headroom": all_frozen_bottleneck,
             "retrieval_headroom": all_retrieval_headroom,
             "matched_gru_reduces_dominance_all_windows_ci95_below_zero": learned_reduces_all,
             "matched_gru_selection_disjoint_september_retrieval_ci95_above_zero": september_retrieval_positive,
-            "paper_admission_gate": retrain_warranted,
+            "joint_improvement": joint_improvement,
         },
         "selection": selections,
         "windows": report,
@@ -277,7 +277,7 @@ def main() -> None:
             "learned_summary": str(learned_summary_path),
             "learned_summary_sha256": sha256_file(learned_summary_path),
         },
-        "claim_boundary": "This fixed-family anchor-inclusive retraining supports a paper-facing geometry intervention only when the paper-admission gate passes; it is not a new method or a broad neural comparison.",
+        "scope": "The comparison measures the combined effect of projection, normalization and training under the same evaluation protocol.",
     }
     atomic_json(Path(args.output).resolve(), payload)
     print(json.dumps(payload, indent=2))

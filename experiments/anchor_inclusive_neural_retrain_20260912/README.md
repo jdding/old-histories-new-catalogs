@@ -2,6 +2,8 @@
 
 The GRU4Rec training objective learns one 384-to-128 projection shared by history and candidate items. Training and checkpoint selection use May/July histories through each user's gap-start event. The learned item vectors are then used by both scoring rules. September reporting excludes every May/July user.
 
+The paired analysis reports separate checks for a drop in blockage across all windows and an increase in both September retrieval metrics. In the version 2 analysis output, `checks.joint_improvement` requires both checks to pass. The underlying per-window metrics and interval calculations are unchanged.
+
 ## From rebuilt H&M inputs
 
 Run the frozen steps in the [reproduction guide](../../ARTIFACT_QUICKSTART.md) first. Use the same virtual environment, the prepared cohort, and the embeddings from that run.

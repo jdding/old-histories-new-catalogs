@@ -1,6 +1,6 @@
 {
   "schema": "ohnc.popularity_dominance_diagnosis.v1",
-  "status": "INTERNAL_DIAGNOSIS_ONLY",
+  "status": "DESCRIPTIVE_ANALYSIS",
   "mode": "full",
   "window": "2020-09",
   "protocol": "completed-window",
@@ -119,6 +119,6 @@
     "numpy": "1.26.3",
     "gpu": "NVIDIA GeForce RTX 3090"
   },
-  "scope": "Observed frozen September cohort. Fractions describe dominator pairs or blocked targets, not causal popularity effects. Removing specified pairs is certificate accounting, not a new scorer or a no-P ablation. Manuscript admission deferred.",
+  "scope": "Observed frozen September cohort. Fractions describe dominator pairs or blocked targets, not causal popularity effects. Removing these pairs changes the dominance count only. All scoring rules and popularity values stay fixed.",
   "per_target_sha256": "e85286eab21810e5b4d0ddb1187b12eefe8dffe219894eaa414dfb54b8fcebf6"
 }

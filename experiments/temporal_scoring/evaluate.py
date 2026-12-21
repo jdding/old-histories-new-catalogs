@@ -274,7 +274,7 @@ def main():
     atomic_json(args.output / "summary.json", report)
     print(json.dumps(report), flush=True)
     if not report["reference_admission_pass"]:
-        raise RuntimeError("Replay disagrees with existing reporting labels or hit ranks; no admission")
+        raise RuntimeError("Recomputed blockage labels or hit ranks differ from the reference results")
 
 
 if __name__ == "__main__":

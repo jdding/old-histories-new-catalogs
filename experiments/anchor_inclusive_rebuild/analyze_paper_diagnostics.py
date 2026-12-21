@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paper-facing diagnostics for the anchor-inclusive AIR-01 artifacts."""
+"""Measure reachability and retrieval using histories through the last pre-gap purchase."""
 from __future__ import annotations
 
 import argparse

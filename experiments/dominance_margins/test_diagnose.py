@@ -70,7 +70,7 @@ class DiagnosisTests(unittest.TestCase):
     def test_source_hash_mismatch_fails(self):
         with TemporaryDirectory() as directory:
             source = Path(directory) / "fixture"
-            source.write_bytes(b"reviewed fixture")
+            source.write_bytes(b"checksum fixture")
             digest = sha256_file(source)
             self.assertEqual(require_hash(source, digest), digest)
             with self.assertRaises(ValueError):

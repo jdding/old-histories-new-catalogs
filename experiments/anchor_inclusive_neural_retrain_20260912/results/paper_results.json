@@ -1,5 +1,5 @@
 {
-  "schema": "ohnc.reviewer.protocol_matched_geometry.v1",
+  "schema": "ohnc.protocol_matched_geometry.v1",
   "history_boundary": "ordered mapped transaction events with t_dat <= g_u; duplicates retained",
   "training": {
     "return_targets_used": false,
