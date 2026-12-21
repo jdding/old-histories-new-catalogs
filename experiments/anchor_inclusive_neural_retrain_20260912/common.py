@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared data, hashing, and provenance utilities for AIGRU-02."""
+"""Read training inputs and check their identities against the GRU experiment configuration."""
 
 from __future__ import annotations
 
@@ -199,9 +199,9 @@ def require_exact_fields(actual: dict[str, Any], expected: dict[str, Any], label
 
 def registered_run_contract(family: str, seed: int, rebuilt_hashes: dict[str, str] | None = None) -> dict[str, Any]:
     if family not in REGISTERED_FAMILY_PROTOCOLS:
-        raise ValueError(f"unregistered model family: {family}")
+        raise ValueError(f"unsupported model family: {family}")
     if seed not in REGISTERED_GATE_SEEDS:
-        raise ValueError(f"unregistered full-run seed: {seed}")
+        raise ValueError(f"unsupported training seed: {seed}")
     shared = json.loads(json.dumps(REGISTERED_SHARED_PROTOCOL))
     if rebuilt_hashes is not None:
         shared["input"].update(rebuilt_hashes)
@@ -261,7 +261,7 @@ def validate_locked_r006_window(
 ) -> dict[str, Any]:
     lock = LOCKED_R006_WINDOWS.get(ref_date)
     if lock is None:
-        raise ValueError("reference date is not a registered R006 window")
+        raise ValueError("reference date is outside the three evaluation windows")
     observed = {
         "manifest_sha256": sha256_file(manifest_path),
         "bundle_sha256": sha256_file(bundle_path),
@@ -276,7 +276,7 @@ def validate_locked_r006_window(
     }
     if observed != lock:
         differing = sorted(key for key in lock if observed.get(key) != lock[key])
-        raise ValueError(f"R006 full-window lock mismatch: {','.join(differing)}")
+        raise ValueError(f"catalog window differs from the reference: {','.join(differing)}")
     expected_manifest = {
         "schema": "kde_r006_window_input.v1",
         "contract": "R006-LOCKED-COHORT-CATALOG-TARGET-HISTORY",
@@ -363,14 +363,14 @@ def load_embedding_assets(
 ) -> tuple[np.ndarray, dict[str, Any]]:
     manifest = json.loads(embedding_manifest_path.read_text(encoding="utf-8"))
     if manifest.get("representation") != EMBEDDING_REPRESENTATION:
-        raise ValueError("AIGRU-02 requires the locked rich-reserialized representation")
+        raise ValueError("expected the rich-reserialized MiniLM item representation")
     if manifest.get("embedding_sha256") != sha256_file(embedding_path):
         raise ValueError("embedding hash mismatch")
     embeddings = np.load(embedding_path, mmap_mode="r")
     if embeddings.ndim != 2 or embeddings.shape[0] < 2:
         raise ValueError("embedding matrix must contain padding plus item rows")
     if not smoke and embeddings.shape != (91512, 384):
-        raise ValueError("full AIGRU-02 run requires the locked 91512x384 embedding matrix")
+        raise ValueError("expected an embedding matrix with 91,512 rows and 384 columns")
     if rebuilt_inputs:
         fields = {k: v for k, v in LOCKED_EMBEDDING_FIELDS.items() if k not in {"hm_phase2_data_sha256", "embedding_sha256"}}
         fields.update(article_order_sha256="049a2d14fcacca855e82036770e031e77517f9376f8bd82530498d123df496cc",
@@ -380,9 +380,9 @@ def load_embedding_assets(
             raise ValueError("Rebuilt product embeddings must be normalized float32 rows")
     elif not smoke:
         if sha256_file(embedding_manifest_path) != LOCKED_EMBEDDING_MANIFEST_SHA256:
-            raise ValueError("rich embedding manifest file hash is not the registered lock")
+            raise ValueError("rich embedding manifest file hash differs from the original run. Use --rebuilt-inputs for local data")
         if sha256_file(embedding_path) != LOCKED_EMBEDDING_SHA256:
-            raise ValueError("rich embedding content hash is not the registered lock")
+            raise ValueError("rich embedding content hash differs from the original run. Use --rebuilt-inputs for local data")
         require_exact_fields(manifest, LOCKED_EMBEDDING_FIELDS, "rich embedding manifest")
     if not np.allclose(np.asarray(embeddings[0]), 0.0):
         raise ValueError("embedding row zero must be padding")
@@ -411,9 +411,9 @@ def load_prepared_sequences(
         require_exact_fields(manifest, portable, "rebuilt training cohort")
     elif not smoke:
         if sha256_file(prepared_manifest_path) != LOCKED_PREPARED_MANIFEST_SHA256:
-            raise ValueError("prepared manifest file hash is not the registered AIGRU-02 lock")
+            raise ValueError("prepared manifest file hash differs from the original run. Use --rebuilt-inputs for local data")
         if sha256_file(prepared_path) != LOCKED_PREPARED_NPZ_SHA256:
-            raise ValueError("prepared NPZ hash is not the registered AIGRU-02 lock")
+            raise ValueError("prepared NPZ hash differs from the original run. Use --rebuilt-inputs for local data")
         require_exact_fields(manifest, LOCKED_PREPARED_FIELDS, "prepared manifest")
     with np.load(prepared_path) as data:
         arrays = {

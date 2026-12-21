@@ -65,7 +65,7 @@ def prefix_counts(daily):
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--workspace", type=Path, help="Original evaluation workspace")
     source.add_argument("--manifest", type=Path, help="Manifest from prepare_rebuild.py")

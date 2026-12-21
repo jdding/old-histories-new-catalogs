@@ -3,7 +3,38 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out=outputs/hm
+usage() {
+    cat <<'HELP'
+Usage: bash scripts/reproduce.sh STAGE
+
+Local results (no H&M download)
+  results      Print the tables and diagnostics using standard Python 3
+  check        Regenerate Figure 2 and run the CPU tests (requires C++17)
+
+H&M data
+  frozen       Build cohorts and rank items under outputs/hm (set HM_DATA)
+
+After frozen, each of these stages writes aggregate JSON to stdout
+  conditioned  Compare hits at equal popularity or for the same article
+  grid         Compare five weight settings and compute conditional AUC
+  return-day   Compare the first purchase with the full return-day basket
+  matched      Compare shoppers with long and short gaps
+
+Model training and evaluation
+  learned      Train and score three seeds after frozen
+  temporal     Compare time protocols after learned (requires CUDA)
+
+The default stage is check. See REPRODUCING.md for dependencies and outputs.
+HELP
+}
+
 case "${1:-check}" in
+-h|--help|help)
+    usage
+    ;;
+results)
+    python3 scripts/paper_results.py
+    ;;
 check)
     python scripts/paper_results.py
     python figures/plot_gains.py
@@ -61,7 +92,7 @@ grid)
     python scripts/fixed_grid.py --run-dir "$out"
     ;;
 learned)
-    test -s "$out/frozen_summary.json"
+    test -s "$out/frozen_summary.json" || { echo "Run the frozen stage before learned." >&2; exit 1; }
     [[ ! -e "$out/training" && ! -e "$out/train" ]] || { echo "Training output exists" >&2; exit 1; }
 
     nn=experiments/anchor_inclusive_neural_retrain_20260912
@@ -87,11 +118,11 @@ learned)
     python scripts/paper_results.py --geometry "$out/geometry.json"
     ;;
 temporal)
-    test -s "$out/learned/learned_summary.json"
+    test -s "$out/learned/learned_summary.json" || { echo "Run the learned stage before temporal." >&2; exit 1; }
     python experiments/temporal_scoring/replay_gains.py --run-dir "$out"
     ;;
 *)
-    echo "Usage: bash scripts/reproduce.sh {check|frozen|conditioned|matched|grid|return-day|learned|temporal}" >&2
+    usage >&2
     exit 2
     ;;
 esac

@@ -18,7 +18,7 @@ WINDOWS = ("2020-05", "2020-07", "2020-09")
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--users-tsv", required=True)
     parser.add_argument("--catalog-tsv", required=True)
     parser.add_argument("--hm-phase2-data", required=True)

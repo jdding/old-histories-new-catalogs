@@ -1,9 +1,19 @@
-# Time protocols and scoring rules
+# When are popularity and catalog membership measured?
 
-The three arms share the same return targets. `window` uses the completed catalog and counts. `prior_pop` changes the counts to those observed strictly before each return day. `prior_seen` also restricts candidates to items already purchased. Unavailable targets contribute a miss to full-cohort retrieval and have no certificate label.
+All three protocols start with the same returning shoppers. A purchase outside the candidate set counts as a miss in full-cohort retrieval. Only in-catalog targets receive a reachability label.
 
-To recompute Table 1 from a rebuilt cohort, follow the [H&M commands](../../ARTIFACT_QUICKSTART.md). [prepare_time.py](prepare_time.py) checks that the daily purchases add up to the completed-window counts. [frozen_profiles.py](frozen_profiles.py) uses the same scorer as [evaluate.py](evaluate.py), including the September user exclusion.
+| Protocol | Popularity counts | Candidate items |
+| --- | --- | --- |
+| `window` | Entire window | Entire window |
+| `prior_pop` | Before the return day | Entire window |
+| `prior_seen` | Before the return day | Purchased before the return day in the window |
 
-The archived summaries preserve the original source hashes. The field `reference_admission_pass` records exact agreement of blocked labels, hits and hit ranks with the reference run. When recomputing results, use summaries and per-user files from the same run of the current evaluator.
+## Frozen and learned scores
 
-For the learned analysis, [analyze.py](analyze.py) verifies the input files, averages the three checkpoints per user and draws 2,000 paired-user bootstrap samples. [analysis_complete.json](results/analysis_complete.json) records both scoring rules, all three arms and the per-seed transition counts. To check Figure 2b with the aggregate data alone, run `python scripts/paper_results.py` from the repository root.
+The [frozen stage](../../REPRODUCING.md#rebuild-cohorts-and-frozen-scores-from-hm) generates the profiles for Table 1. [prepare_time.py](prepare_time.py) verifies that daily counts sum to the completed-window totals. [frozen_profiles.py](frozen_profiles.py) and [evaluate.py](evaluate.py) share the scoring rules and September exclusion.
+
+After the [learned stage](../anchor_inclusive_neural_retrain_20260912/README.md), run `bash scripts/reproduce.sh temporal` on CUDA. [analyze.py](analyze.py) averages three checkpoints per shopper and draws 2,000 paired-user bootstrap samples. The resulting file is `outputs/hm/time_results/analysis.json`. Use model outputs and per-user files from the same run.
+
+## Reading the included results
+
+[The aggregate analysis](results/analysis_complete.json) contains the two scorers, three protocols and per-seed transition counts. Run `python3 scripts/paper_results.py` to reproduce Figure 2b contributions from these counts. The [frozen](results/frozen_summary.json) and [learned](results/learned_summary.json) summaries record the original input hashes and the numbers of discrepancies in blocked labels, hits and hit ranks. All three counts must be zero for a successful replay.

@@ -23,8 +23,8 @@ REFERENCE_SHA = "ba153205002bbb96185e692f7d18652f0ed69f180212ee5f61ad48e14b6e6c6
 EXPECTED_BINDINGS = {
     "manifest": "bd2f9933e4ca8fb40c33a88f2307991970cd4d95b45eb23ee1e3b62376e26537",
     "frozen_helper": "5d23adcd00822bdb5a6089054b6922d6336f640b0f1d1c0591901f2a099cd6ce",
-    "popularity_helper": "5742fa49e3316a6e30467a50c1afb6b743942649afe4141a677fb86f8b4d4f9b",
-    "neural_eval_dependency": "c197fc81339a4d7fec4bc1ad1f61f843e0bd7043dd7a0a99dc865b856f0c526b",
+    "popularity_helper": "5aa29c6990e7f699e929ca9c3f79dc9e6e5cc4e5c0ab352cbe916339390423f1",
+    "neural_eval_dependency": "29475c6f661ba0c23d1f0a87f22f09950b0600f4ba8d498b4d2f72d4e33de5aa",
 }
 
 
@@ -140,7 +140,7 @@ def profile(arrays):
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-workspace", type=Path, required=True)
     parser.add_argument("--embeddings", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

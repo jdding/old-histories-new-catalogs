@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the shared AIGRU-02 validation candidate artifact."""
+"""Sample the validation candidates shared across training seeds."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from train import VALIDATION_SAMPLING, load_validation_candidates, write_validat
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepared-npz", required=True)
     parser.add_argument("--prepared-manifest", required=True)
     parser.add_argument("--rebuilt-inputs", action="store_true", help="Verify a locally rebuilt cohort by sequence content")

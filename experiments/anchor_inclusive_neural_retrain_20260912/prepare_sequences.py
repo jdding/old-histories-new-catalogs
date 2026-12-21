@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare user-disjoint t<=g calibration sequences from AIR-01 bundles."""
+"""Split May and July shoppers into training and validation sets and build next-item sequences."""
 
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ def unpack(rows: np.ndarray, offsets: np.ndarray, index: int) -> np.ndarray:
 def load_histories(manifest_path: Path) -> tuple[dict[str, np.ndarray], dict[str, str], int]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("schema") != "hm_anchor_inclusive_rebuild_input.v1":
-        raise ValueError("unexpected AIR-01 manifest schema")
+        raise ValueError("unexpected cohort manifest schema")
     histories: dict[str, np.ndarray] = {}
     bundle_hashes: dict[str, str] = {}
     window_users: list[set[str]] = []
@@ -55,16 +55,16 @@ def load_histories(manifest_path: Path) -> tuple[dict[str, np.ndarray], dict[str
         bundle_path = manifest_path.parent / row["bundle"]
         observed = sha256_file(bundle_path)
         if observed != row["bundle_sha256"]:
-            raise ValueError(f"AIR-01 bundle hash mismatch: {window}")
+            raise ValueError(f"cohort checksum mismatch: {window}")
         bundle_hashes[window] = observed
         with np.load(bundle_path, allow_pickle=False) as data:
             uids = np.asarray(data["user_ids"]).astype(str)
             rows = np.asarray(data["full_history_rows"], dtype=np.int32)
             offsets = np.asarray(data["full_history_offsets"], dtype=np.int64)
             if len(offsets) != len(uids) + 1 or offsets[0] != 0 or offsets[-1] != len(rows):
-                raise ValueError(f"invalid AIR-01 history offsets: {window}")
+                raise ValueError(f"invalid purchase history offsets: {window}")
             if len(np.unique(uids)) != len(uids):
-                raise ValueError(f"duplicate AIR-01 user: {window}")
+                raise ValueError(f"duplicate shopper in cohort: {window}")
             users = set(uids.tolist())
             window_users.append(users)
             for index, uid in enumerate(uids):
@@ -93,8 +93,8 @@ def atomic_json(path: Path, payload: dict[str, Any]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--air-manifest", required=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--air-manifest", required=True, help="Cohort manifest from the frozen stage (outputs/hm/prepared/manifest.json)")
     parser.add_argument("--output-npz", required=True)
     parser.add_argument("--output-json", required=True)
     parser.add_argument("--validation-percent", type=int, default=10)
@@ -104,7 +104,7 @@ def main() -> None:
     if not 1 <= args.validation_percent <= 50:
         raise ValueError("validation percent must be in [1, 50]")
     if args.max_seq_len != 50 or args.examples_per_user != 4:
-        raise ValueError("full AIGRU-02 preparation uses max_seq_len=50 and four examples per user")
+        raise ValueError("expected a history limit of 50 and up to four examples per shopper")
 
     source_manifest = Path(args.air_manifest).resolve()
     histories, bundle_hashes, overlap = load_histories(source_manifest)
@@ -131,7 +131,7 @@ def main() -> None:
     output_json = Path(args.output_json).resolve()
     output_npz.parent.mkdir(parents=True, exist_ok=True)
     if output_npz.exists() or output_json.exists():
-        raise FileExistsError("AIGRU-02 prepared output already exists")
+        raise FileExistsError("training sequence output already exists")
     temporary = output_npz.with_name(f".{output_npz.name}.{os.getpid()}.tmp.npz")
     np.savez_compressed(
         temporary,

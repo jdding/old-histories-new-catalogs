@@ -79,7 +79,7 @@ def load_npz(path: Path) -> dict[str, np.ndarray]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", default=str(Path(__file__).resolve().parents[2]))
     parser.add_argument("--output", required=True)
     args = parser.parse_args()

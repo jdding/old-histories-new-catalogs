@@ -1,35 +1,21 @@
-# Fixed September Robustness Checks
+# How much does the item encoder matter?
 
-The paper reports the BGE encoder comparison. This directory also contains
-supplementary fixed-scorer and density-bandwidth analyses. It also records the
-five positive C/D/P fusion settings evaluated in May, July, and September.
+The September comparison holds the 19,444 returning shoppers, 40,860 candidates and completed-window purchase counts fixed. Replacing MiniLM with BGE changes 735 reachability labels at the main bandwidth of 0.25. The [paired results](results/analysis.json) also report the effect of varying the bandwidth and scoring rule.
 
-Run the data-free synthetic and integrity tests from the repository root:
+| Results | Interpretation |
+| --- | --- |
+| [MiniLM](results/minilm_verified/summary.json) and [BGE](results/bge/summary.json) | Blockage, ranks and hit rates with each encoder |
+| [Five positive fusions](results/within_family_summary.json) | With frozen MiniLM vectors, none of the five weight settings retrieves a blocked target in any of the three windows. |
+| [Grid comparison](../anchor_inclusive_rebuild/results/grid.json) | Counts of purchases recovered by at least one setting or by the setting chosen on earlier windows |
 
-```bash
+## Running the comparison
+
+[encode.py](encode.py) encodes the 13 product fields with `sentence-transformers`. [provenance.py](provenance.py) verifies the BGE revision and [model files](model_tree.json). [evaluate.py](evaluate.py) scores the full catalog and counts dominators. [analyze.py](analyze.py) pairs each shopper’s results across encoders.
+
+Replaying the original comparison requires the H&M data and the exact September cohort, serialized item texts and embeddings identified by the input hashes. The repository distributes aggregate results. The [standard frozen stage](../../REPRODUCING.md#rebuild-cohorts-and-frozen-scores-from-hm) regenerates MiniLM inputs, which can differ from the original files.
+
+Run the synthetic scoring and file-integrity tests on CPU from the repository root.
+
+```sh
 python3 -m unittest discover experiments/encoder_sensitivity -p 'test_*.py'
 ```
-
-`evaluate.py` computes full-catalog C/D/P dominance and two external rankings
-on the same September cohort. `encode.py` implements the pinned BGE encoding;
-`provenance.py` and `model_tree.json` bind its model revision and assets.
-`analyze.py` reconstructs the aggregate arm metrics and paired transitions
-from user-level receipts. The encoder additionally requires
-`sentence-transformers` for a full run.
-
-The released `results/` files contain only aggregate rows:
-
-- `within_family_summary.json`: five fixed positive fusion settings and the
-  equal-weight Hit@10, with zero blocked hits in every setting/window.
-- `minilm_verified/summary.json` and `bge/summary.json`: all prespecified
-  bandwidth and scorer arms, including score denominators and source hashes.
-- `analysis.json`: reconstructed arm rows and MiniLM/BGE reachability
-  transitions.
-
-Full replay needs the public H&M data, the original 13-field serialization,
-the registered September cohort bundle, and the specified item embeddings.
-The bundle, product texts, user-level arrays, and model weights are not
-redistributed. The aggregate JSON files support checking the reported values,
-but do not independently reconstruct user-level transitions without those
-inputs. The provided tests exercise computation and input-integrity checks
-with synthetic data only.

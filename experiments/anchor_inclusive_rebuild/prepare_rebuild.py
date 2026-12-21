@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build ordered t<=g_u histories aligned to the audited anchor bundles."""
+"""Build ordered purchase histories through the last purchase date before each gap."""
 
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def flatten(sequences: list[list[int]]) -> tuple[np.ndarray, np.ndarray]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--anchor-manifest", required=True)
     parser.add_argument("--users-tsv", required=True)
     parser.add_argument("--catalog-tsv", required=True)

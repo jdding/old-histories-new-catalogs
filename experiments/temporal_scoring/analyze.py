@@ -1,4 +1,4 @@
-"""Source-bound paired analysis of time/scorer diagnostic sensitivity."""
+"""Estimate paired changes in retrieval and blockage under each time protocol."""
 
 import argparse
 import json
@@ -120,7 +120,7 @@ def learned_gain(base, learned, scorer, seed):
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -158,7 +158,7 @@ def main():
             [data[(seed, "2020-09", arm)] for seed in SEEDS], si, 20261009 + 10 * ai + si) for si, s in enumerate(SCORERS)}
     report["baseline_replay_pass"] = all(r["blocked_label_mismatches"] == r["hit_mismatches"] == r["hit_rank_mismatches"] == 0 for r in replay)
     report["status"] = "PASS" if report["baseline_replay_pass"] else "BASELINE_REPLAY_REQUIRES_INVESTIGATION"
-    report["claim_scope"] = "Within one H&M log and declared fixed scorer/representations; pre-return popularity versus completed-window diagnostic, and event-seen candidates rather than actual inventory. Missing targets remain in unconditional retrieval denominators."
+    report["claim_scope"] = "These results cover one H&M log. Prior purchases approximate item availability. Missing targets count as misses in full-cohort retrieval."
     atomic_json(args.output, report)
     print(json.dumps({"status": report["status"], "frozen": report["frozen"],
                       "september_hit_deltas": {a: {s: r["mean_hit10_delta_pp"] for s, r in v.items()} for a, v in report["learned_september"].items()}}, indent=2))

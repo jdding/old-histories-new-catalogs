@@ -1,60 +1,32 @@
-# Matched Dormancy Comparison
+# Comparing long and short purchase gaps
 
-This directory provides aggregate counts and an executable check for the
-paper's dormant-versus-short-gap comparison. It does not redistribute
-user-level pair lists or replace full-catalog evaluation.
+The [matched results](matched_summary.json) compare returns after at least 365 days with returns after 1–30 days. Long-gap shoppers have a higher blocked share in the matched pairs. The comparison covers only the shoppers who could be matched. It cannot isolate the causal effect of inactivity.
 
-## Matching
+## Matching protocol
 
-Within each H&M catalog window, pair >=365-day returns with 1--30-day returns
-one-to-one without replacement. Match exactly on mapped-history length capped
-at 50 events, target catalog purchase count, and return week. Weeks are
-seven-day bins from each window's start. Use the same mapped-first-raw-target,
-gap-start purchase, duplicate-retaining history, frozen embeddings, coordinate
-precision and full-catalog definitions as the paper.
+Within each window, match one long-gap shopper to one short-gap shopper without replacement. Both must have the same mapped history length (capped at 50), target purchase count and week of return. Weeks are seven-day intervals measured from the start of the catalog window. The two groups use the same first-item rule, histories through the last pre-gap purchase, repeated events, embeddings and rounding precision.
 
-Pairing is outcome-blind. Within each stratum, order dormant users by
-SHA-256(`20260912:user_id`) and controls by SHA-256(`seed:user_id`), resolving
-hash ties by user ID; pair up to the smaller stratum count. The primary seed
-is 20260912. Seeds 20260913 and 20260914 vary controls, retaining the same
-dormant subset. September dormant users exclude May/July selection users;
-September controls exclude the union of selected earlier controls across seeds.
+Matching uses no retrieval outcomes. Within a stratum, sort long-gap shoppers by the SHA-256 digest of `20260912:user_id` and controls by the digest of `seed:user_id`. Resolve ties by user ID and pair up to the smaller group size. The main seed is 20260912. Seeds 20260913 and 20260914 vary the control ordering while keeping the same long-gap shoppers. The resulting samples overlap.
 
-## Rebuild pairs from transactions
+The September long-gap cohort excludes May and July users. September controls exclude shoppers selected as controls in either earlier window under any of the three seeds.
 
-After the [frozen stage](../../ARTIFACT_QUICKSTART.md), run
-`bash scripts/reproduce.sh matched > outputs/matched.json` from the repository root.
-The [extractor](extract_short.cpp) finds short-gap candidates in the original log.
-The [matching script](../../scripts/matched_returns.py) reconstructs the pairings,
-scores the selected controls and reports the contrasts. The original log yielded
-19,611 candidates across windows. Keep the mapping, input log and all intermediate
-files local.
+## Rebuild from transactions
 
-## Summary Check
+After the [frozen stage](../../REPRODUCING.md#rebuild-cohorts-and-frozen-scores-from-hm), run this command from the repository root.
 
-From the repository root:
+```sh
+bash scripts/reproduce.sh matched > outputs/matched.json
+```
 
-```bash
+The [extractor](extract_short.cpp) found 19,611 short-gap candidates across windows in the original log. The [matching script](../../scripts/matched_returns.py) reconstructs the pairs and evaluates the selected controls. Keep the raw data and intermediate files local.
+
+## Recompute the intervals from counts
+
+```sh
 python3 experiments/matched_dormancy/check_summary.py
 python3 -m unittest discover experiments/matched_dormancy -p 'test_*.py'
 ```
 
-Expected: nine aggregate comparisons and intervals at paper precision pass, followed by
-three passing synthetic tests. This takes seconds and requires only NumPy.
+The [calculation](check_summary.py) uses only NumPy and the aggregate pair counts. It checks all nine window–seed combinations. For each pair the difference in blockage is −1, 0 or +1. Multinomial sampling over these three values reproduces a whole-pair bootstrap conditional on the matched sample and catalog. Each interval uses 2,000 draws.
 
-`matched_summary.json` contains the exact group and discordant-pair counts,
-coverage, and all three pairing seeds. The intervals use 2,000 whole-pair
-bootstrap resamples conditional on the selected pairs and catalog. A multinomial
-draw over differences -1, 0 and +1 reproduces this empirical bootstrap exactly
-for the binary blockage contrast.
-
-Point estimates are checked to numerical precision; interval endpoints are
-checked at the paper's two decimal places. NumPy 1.26.4 reproduces the retained
-full-precision intervals. With NumPy 2.3.5, one July upper endpoint differed by 0.00037
-percentage points. Both values round to 13.64 at paper precision. Full-precision original results remain in the JSON.
-
-The reported differences are conditional associations in the matched samples,
-not causal effects or estimates for unmatched users. Pairing sensitivities
-share users and are not independent replications. The aggregate check verifies
-statistics and uncertainty; rebuilding matches and certificates additionally
-requires the non-redistributed H&M input/cohort artifacts.
+The calculation checks point estimates at numerical precision and interval endpoints at two decimal places. NumPy 1.26.4 reproduces the archived intervals at full precision. Under NumPy 2.3.5 one July upper endpoint differed by 0.00037 percentage points. Both round to 13.64.

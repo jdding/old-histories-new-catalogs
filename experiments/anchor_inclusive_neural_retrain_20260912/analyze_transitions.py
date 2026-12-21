@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compute complete blocked/reachable gain accounting for AIGRU-02."""
+"""Break down the change in Hit@10 by reachability before and after training."""
 
 from __future__ import annotations
 
@@ -83,7 +83,7 @@ def bootstrap(values: np.ndarray, seed: int, draws: int) -> np.ndarray:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frozen-dir", required=True)
     parser.add_argument("--learned-dir", required=True)
     parser.add_argument("--decision", required=True)

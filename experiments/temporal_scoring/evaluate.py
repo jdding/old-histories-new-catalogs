@@ -1,4 +1,4 @@
-"""Fixed-representation strict-time arms and equal-CDP scorer evaluation."""
+"""Compare kNN and equal fusion under three popularity and catalog protocols."""
 
 import argparse
 import json
@@ -152,7 +152,7 @@ def score_window(bundle, embeddings, model, prefixes, canary=False, batch_size=1
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--prefix-dir", type=Path)
     parser.add_argument("--output", type=Path, required=True)

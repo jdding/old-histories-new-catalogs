@@ -1,9 +1,11 @@
-# Frozen Reachability Pipeline
+# Reachability with frozen item vectors
 
-Use the [frozen stage](../../ARTIFACT_QUICKSTART.md#rebuild-cohorts-and-frozen-scores-from-hm) to build purchase histories, score the full catalog and count dominators. Each history ends with the last purchase date before the gap.
+The [frozen stage](../../REPRODUCING.md#rebuild-cohorts-and-frozen-scores-from-hm) builds purchase histories, scores the full catalog and counts dominators. Each history includes all mapped purchases on the last day before the gap. The similarity calculations use up to 50 recent items, including repeats.
 
-The [window summaries](results/frozen_reachability_summary.json) report results for frozen item vectors. The [five-setting comparison](results/grid.json) records the hit counts, their union and the gains and losses from selecting one setting on earlier windows.
+| Analysis | Included data | Local output after running the stage |
+| --- | --- | --- |
+| Blockage and retrieval | [Window summaries](results/frozen_reachability_summary.json) | `outputs/hm/frozen_summary.json` |
+| Coordinate AUC among reachable purchases | [Hit–miss pairs](results/reachable_pairs.csv) | `outputs/hm/reachable_pairs.csv` |
+| Weight selection and popularity coverage | [Five settings](results/grid.json) | `outputs/grid.json` from the separate [grid stage](../../REPRODUCING.md#analyses-with-frozen-vectors) |
 
-The full run expects the public H&M transaction/article files and the mapped
-384-dimensional item embedding matrix. Large inputs and user-level receipts
-are not redistributed.
+Use the same article mapping and 384-dimensional MiniLM embeddings for every stage. The [temporal profiles](../temporal_scoring/README.md) reuse this cohort to measure the effect of restricting purchase counts or catalog membership.

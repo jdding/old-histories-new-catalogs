@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed GRU checkpoint replay on ordered t<=g_u histories."""
+"""Rank the catalog for each returning shopper using trained GRU checkpoints and pre-gap histories."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ EXPECTED_SEEDS = {42, 43, 44}
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--embeddings", required=True)
     parser.add_argument("--embedding-manifest", required=True)
@@ -381,14 +381,14 @@ def main() -> None:
             checkpoint, receipt, embedding_manifest_sha256, model_py_sha256, full_requested
         )
         if receipt.get("model_family") != "gru4rec-sbert":
-            raise ValueError("AIGRU-02 requires GRU4Rec-SBERT checkpoints")
+            raise ValueError("expected GRU4Rec-SBERT checkpoints")
         if full_requested and receipt.get("run_scope") != "full":
-            raise ValueError("full AIGRU-02 evaluation requires full training receipts")
+            raise ValueError("full evaluation requires metadata from full training runs")
         validated.append((receipt_path, receipt, checkpoint_path, checkpoint))
 
     observed_seeds = [int(checkpoint["seed"]) for _, _, _, checkpoint in validated]
     if len(observed_seeds) != len(set(observed_seeds)) or set(observed_seeds) != EXPECTED_SEEDS:
-        raise ValueError(f"AIGRU-02 requires exact seed set {sorted(EXPECTED_SEEDS)}")
+        raise ValueError(f"full evaluation requires the seed set {sorted(EXPECTED_SEEDS)}")
 
     for receipt_path, receipt, checkpoint_path, checkpoint in validated:
         model = model_module.build_model(checkpoint["model_family"], **checkpoint["model_config"])

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train the fixed AIGRU-02 family on anchor-inclusive calibration histories."""
+"""Train GRU4Rec on pre-gap histories. Use --rebuilt-inputs with locally generated data."""
 
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def build_resume_lineage(
     manifest_hash = os.environ.get("AIGRU02_RUN_MANIFEST_SHA256")
     rebuilt = getattr(args, "rebuilt_inputs", False)
     if not args.smoke and not rebuilt and not all((bundle_hash, control_hash, manifest_hash)):
-        raise ValueError("full run requires runner-injected launch identities")
+        raise ValueError("original-run metadata missing. For locally rebuilt data, use --rebuilt-inputs")
     protocol = run_contract or {
         "scope": "smoke",
         "model_family": args.model_family,
@@ -276,13 +276,13 @@ def validate_registered_full_parameters(args: argparse.Namespace) -> None:
     }
     for field, value in expected.items():
         if getattr(args, field) != value:
-            raise ValueError(f"unregistered full-run parameter: {field}")
+            raise ValueError(f"unexpected full training parameter: {field}")
     if args.seed not in REGISTERED_GATE_SEEDS:
-        raise ValueError("full run seed is not registered")
+        raise ValueError("full training requires seed 42, 43 or 44")
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-family", required=True, choices=("gru4rec-sbert",))
     parser.add_argument("--prepared-npz", required=True)
     parser.add_argument("--prepared-manifest", required=True)
@@ -324,7 +324,7 @@ def main() -> None:
     if args.stop_after_epoch is not None and not args.smoke:
         raise ValueError("controlled interruption is allowed only for smoke runs")
     if not args.smoke and not args.validation_candidates:
-        raise ValueError("full runs require a pre-generated shared validation-candidate artifact")
+        raise ValueError("full training requires --validation-candidates from make_validation_candidates.py")
     if not args.smoke:
         validate_registered_full_parameters(args)
     seed_everything(args.seed)
@@ -348,7 +348,7 @@ def main() -> None:
         if bool((flat < 1).any()) or bool((flat >= len(embeddings)).any()):
             raise ValueError(f"{split} history contains an invalid embedding row")
     if int(prepared_manifest["max_seq_len"]) != 50 and not args.smoke:
-        raise ValueError("full AIGRU-02 run requires max_seq_len=50")
+        raise ValueError("training requires max_seq_len=50")
 
     train_targets = arrays["train_targets"]
     train_offsets = arrays["train_offsets"]
@@ -376,9 +376,9 @@ def main() -> None:
     marker_path = output_dir / "checkpoint_ready.json"
     resuming = args.resume_state is not None
     if receipt_path.exists():
-        raise FileExistsError("AIGRU-02 training receipt already exists")
+        raise FileExistsError("training results already exist in the output directory")
     if not resuming and (checkpoint_path.exists() or state_path.exists() or marker_path.exists()):
-        raise FileExistsError("AIGRU-02 checkpoint or state already exists")
+        raise FileExistsError("checkpoint or training state already exists in the output directory")
 
     if args.validation_candidates:
         candidate_path = Path(args.validation_candidates)
@@ -396,7 +396,7 @@ def main() -> None:
         candidate_path, val_targets, len(embeddings)
     )
     if candidate_seed != args.validation_candidate_seed:
-        raise ValueError("validation candidate seed differs from registered seed")
+        raise ValueError("validation candidate seed differs from the sampling configuration")
     if candidates.shape[1] - 1 != args.validation_negatives:
         raise ValueError("validation candidate width differs from requested negatives")
     rebuilt_hashes = None

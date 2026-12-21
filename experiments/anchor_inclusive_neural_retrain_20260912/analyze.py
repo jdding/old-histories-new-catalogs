@@ -133,7 +133,7 @@ def load_learned(summary_path: Path) -> tuple[dict[str, Any], dict[str, dict[str
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frozen-summary", required=True)
     parser.add_argument("--learned-summary", required=True)
     parser.add_argument("--output", required=True)

@@ -48,7 +48,7 @@ def bootstrap_auc(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", default=str(Path(__file__).resolve().parents[2]))
     parser.add_argument("--receipts", type=Path, help="Directory containing the three frozen_YYYY-MM.npz files")
     parser.add_argument("--counts-csv", type=Path, help="Export aggregate hit/miss comparisons for the Section 4 AUC analysis")
