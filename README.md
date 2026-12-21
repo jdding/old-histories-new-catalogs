@@ -3,7 +3,7 @@
 **[Jiandong Ding](https://jdding.github.io/)** · Fudan University  
 **[WSDM 2027](https://wsdm-conference.org/2027/)** · Accepted short paper
 
-[Results](#key-findings) · [Reproduction guide](ARTIFACT_QUICKSTART.md) · [Citation](#citation) · [MIT license](LICENSE)
+[Results](#key-findings) · [Reproduction guide](ARTIFACT_QUICKSTART.md) · [Citation](#citation) · [MITNC-1.0](LICENSE)
 
 A shopper returns after a year away. The catalog has changed, and the item they buy falls outside the recommender’s top ten. **Could a different balance of similarity and popularity have recovered that purchase?**
 
@@ -64,4 +64,4 @@ Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff).
 
 ## License
 
-The code is released under the [MIT License](LICENSE). The dataset, pretrained models and paper retain their respective terms.
+The code is released under the [MITNC-1.0](LICENSE). The dataset, pretrained models and paper retain their respective terms.

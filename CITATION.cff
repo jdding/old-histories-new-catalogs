@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the WSDM 2027 short paper when using this software."
 title: "Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation"
 type: software
-license: MIT
+license-url: "https://github.com/jdding/old-histories-new-catalogs/blob/main/LICENSE"
 authors:
   - family-names: Ding
     given-names: Jiandong
