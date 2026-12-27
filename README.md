@@ -6,6 +6,8 @@
 
 [arXiv preprint](https://arxiv.org/abs/2612.34130) · [Research digest](https://jdding.github.io/onhc/) · [CPU quickstart](https://jdding.github.io/resources/#onhc) · [Citation](#citation)
 
+Research guide: [Can a different weighting bring the target into the top ten?](https://jdding.github.io/research/returning-users/)
+
 [Results](#key-findings) · [Reproduction guide](REPRODUCING.md) · [MITNC-1.0](LICENSE)
 
 A shopper returns after a year away. The catalog has changed, and the item they buy falls outside the recommender’s top ten. **Could a different balance of similarity and popularity have recovered that purchase?**
