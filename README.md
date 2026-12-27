@@ -1,13 +1,16 @@
 # Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation
 
-**[Jiandong Ding](https://jdding.github.io/)** · Fudan University  
+**[Jiandong Ding](https://jdding.github.io/)** · Fudan University (paper affiliation)
+
 **[WSDM 2027](https://wsdm-conference.org/2027/)** · Accepted short paper
 
-[Results](#key-findings) · [Reproduction guide](REPRODUCING.md) · [Citation](#citation) · [MITNC-1.0](LICENSE)
+[arXiv preprint](https://arxiv.org/abs/2612.34130) · [Research digest](https://jdding.github.io/onhc/) · [CPU quickstart](https://jdding.github.io/resources/#onhc) · [Citation](#citation)
+
+[Results](#key-findings) · [Reproduction guide](REPRODUCING.md) · [MITNC-1.0](LICENSE)
 
 A shopper returns after a year away. The catalog has changed, and the item they buy falls outside the recommender’s top ten. **Could a different balance of similarity and popularity have recovered that purchase?**
 
-We study this question one purchase at a time. This repository contains the implementation, aggregate results and figure data for the paper.
+**ONHC** checks each purchase against the catalog the shopper faced. This repository contains the implementation, aggregate results and figure data for the paper.
 
 ## How the diagnosis works
 
@@ -52,13 +55,16 @@ Run `bash scripts/reproduce.sh --help` for the available stages and their prereq
 
 ## Citation
 
+Assigned DOI `10.1145/3862322.3877426` is pending activation. Read the [preprint on arXiv](https://arxiv.org/abs/2612.34130).
+
 ```bibtex
 @inproceedings{ding2027old,
   author = {Ding, Jiandong},
   title = {Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation},
   booktitle = {Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining},
   year = {2027},
-  note = {Short paper, accepted}
+  note = {Short paper, accepted},
+  url = {https://arxiv.org/abs/2612.34130}
 }
 ```
 
